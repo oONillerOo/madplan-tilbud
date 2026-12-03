@@ -25,6 +25,9 @@ I madplanen, fanen **Opskrifter**, kan du tilføje opskriftssider under *Opskrif
 - Programmet respekterer robots.txt, venter mellem hver side og henter højst 200 nye sider pr. kilde pr. nat. Store sider fyldes derfor op over flere nætter.
 - Det virker kun på sider med opskrifter i standardformat (schema.org Recipe eller itemprop-markering). Sider, der indlæser opskrifterne med JavaScript, eller som blokerer robotter, virker ikke.
 
+## Invitér andre
+I madplanen, fanen Butikker, afsnittet «Live deling uden Claude», kan du skrive en mailadresse og trykke **Opret invitation**. Madplanen åbner en færdig mail i dit mailprogram med invitationskoden. Du sender den selv. Selve madplanen ligger ikke i dette arkiv. Her ligger kun natjobbet.
+
 ## Det skal du vide
 - Tilbuddene hentes fra tilbudsavisernes offentlige API. Det er ikke officielt dokumenteret og kan ændre sig. Går hentningen i stå, beholder programmet de gamle tilbud og viser fejlen i Actions.
 - Programmet kender 17 vare-grupper (kylling, hakket oksekød, kartofler, æg osv.). Andre tilbud bruges ikke i beregningen.
