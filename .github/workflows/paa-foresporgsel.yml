@@ -1,0 +1,64 @@
+name: Opdater på forespørgsel
+
+# Madplanens knap "Opdater nu" skriver en anmodning i Firebase. Dette job kigger efter den cirka hver 15. minut.
+# Hvis der er en ny anmodning, og der er gået mindst en time siden sidste kørsel, henter det tilbud og opskrifter.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hent
+  cancel-in-progress: false
+
+jobs:
+  tjek:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_URL: ${{ secrets.FIREBASE_URL }}
+      FIREBASE_ROOM: ${{ secrets.FIREBASE_ROOM }}
+    steps:
+      - name: Tjek anmodning
+        id: chk
+        run: |
+          echo "kor=nej" >> "$GITHUB_OUTPUT"
+          if [ -z "$FIREBASE_URL" ] || [ -z "$FIREBASE_ROOM" ]; then echo "Ingen Firebase-hemmeligheder."; exit 0; fi
+          URL="${FIREBASE_URL%/}/madplan/${FIREBASE_ROOM}_refresh.json"
+          J=$(curl -s --max-time 20 "$URL" || echo null)
+          REQ=$(echo "$J" | jq -r '.req // 0' 2>/dev/null || echo 0)
+          DONE=$(echo "$J" | jq -r '.done // 0' 2>/dev/null || echo 0)
+          LAST=$(echo "$J" | jq -r '.last // 0' 2>/dev/null || echo 0)
+          NOW=$(( $(date +%s) * 1000 ))
+          echo "req=$REQ done=$DONE last=$LAST"
+          if [ "$REQ" -gt "$DONE" ] && [ $(( NOW - LAST )) -ge 3600000 ]; then
+            echo "kor=ja" >> "$GITHUB_OUTPUT"
+            echo "req=$REQ" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.kor == 'ja'
+      - uses: actions/setup-node@v4
+        if: steps.chk.outputs.kor == 'ja'
+        with:
+          node-version: 20
+      - name: Hent tilbud
+        if: steps.chk.outputs.kor == 'ja'
+        run: node fetch-offers.js offers.json
+      - name: Hent opskrifter
+        if: steps.chk.outputs.kor == 'ja'
+        continue-on-error: true
+        run: node fetch-recipes.js recipes.json recipes-cache.json
+      - name: Gem ændringer
+        if: steps.chk.outputs.kor == 'ja'
+        run: |
+          git config user.name "tilbud-bot"
+          git config user.email "tilbud-bot@users.noreply.github.com"
+          git add offers.json recipes.json recipes-cache.json 2>/dev/null || git add offers.json
+          git diff --cached --quiet || (git commit -m "Opdater efter anmodning" && git pull --rebase -q && git push)
+      - name: Meld færdig
+        if: steps.chk.outputs.kor == 'ja'
+        run: |
+          NOW=$(( $(date +%s) * 1000 ))
+          curl -s --max-time 20 -X PATCH "${FIREBASE_URL%/}/madplan/${FIREBASE_ROOM}_refresh.json" -d "{\"done\":${{ steps.chk.outputs.req }},\"last\":$NOW}"
