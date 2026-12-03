@@ -87,7 +87,22 @@ function microRecipes(html) {
   let name = (/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html) ||/<meta property=["']og:title["'] content=["']([^"']*)/i.exec(html) || [])[1];
   const tt = /itemprop=["']totalTime["'][^>]*?(?:content|datetime)=["']([^"']+)/i.exec(html) || /(?:content|datetime)=["'](PT[^"']+)["'][^>]*itemprop=["']totalTime/i.exec(html);
   const cat = (/itemprop=["']recipeCategory["'][^>]*>([\s\S]*?)<\//i.exec(html) || [])[1] || "";
-  return [{ name: dec(name || "").replace(/\s*[|–]\s*[^|–]*$/, ""), recipeIngredient: ing, totalTime: tt ? tt[1] : "", recipeCategory: dec(cat) }];
+  const im = /<(div|ol|ul)[^>]*itemprop=["']recipeInstructions["'][^>]*>([\s\S]*?)<\/\1>/i.exec(html);
+  const instr = im ? im[2].split(/<\/p>|<\/li>|<br\s*\/?>/i) : [];
+  return [{ recipeInstructions: instr, name: dec(name || "").replace(/\s*[|–]\s*[^|–]*$/, ""), recipeIngredient: ing, totalTime: tt ? tt[1] : "", recipeCategory: dec(cat) }];
+}
+function stepsOf(ri) {
+  const o = [];
+  const walk = (n) => {
+    if (!n) return;
+    if (typeof n === "string") { const t = dec(n); if (t) o.push(t); return; }
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (n.itemListElement) return walk(n.itemListElement);
+    if (n.text) { const t = dec(n.text); if (t) o.push(t); return; }
+    if (n.name) { const t = dec(n.name); if (t) o.push(t); }
+  };
+  walk(ri);
+  return o.map((t) => t.replace(/\s+/g, " ").trim()).filter(Boolean);
 }
 const iso = (s) => {
   const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?/.exec(s || "");
@@ -120,7 +135,7 @@ function toRecipe(r, url, src) {
   const notDinner = /dessert|kage|bagværk|morgenmad|brunch|snack|drik|cocktail|småkager|slik|marmelade|dressing|smoothie|brød|boller/.test(cat + " " + name.toLowerCase()) && !/aftensmad|hovedret|middag/.test(cat);
   return {
     i: crypto.createHash("sha1").update(url).digest("hex").slice(0, 10), t: name, m: mins > 0 ? mins : 45,
-    c: notDinner ? 0 : 1, k: /børn|barn|unger|børnevenlig|familie/.test(all) ? 1 : 0, g: ing.join("\n"), u: url, s: src,
+    c: notDinner ? 0 : 1, k: /børn|barn|unger|børnevenlig|familie/.test(all) ? 1 : 0, g: ing.join("\n"), p: stepsOf(r.recipeInstructions).join("\n"), u: url, s: src,
   };
 }
 
@@ -151,6 +166,20 @@ function toRecipe(r, url, src) {
   const done = new Set(cache.done);
   const names = new Set(sources.map((s) => s.name));
   recipes = recipes.filter((r) => names.has(r.s)); // fjern opskrifter fra kilder, der ikke længere er på listen
+
+  // Opskrifter hentet før trinene blev med: hent siden igen og tilføj fremgangsmåden (højst 400 pr. kørsel)
+  let filled = 0;
+  for (const r of recipes) {
+    if (r.p !== undefined || !r.u || filled >= 400) continue;
+    try {
+      const h = await get(r.u);
+      const f = h ? recipesIn(h).map((x) => toRecipe(x, r.u, r.s)).filter(Boolean)[0] : null;
+      r.p = f ? f.p : "";
+      filled++;
+    } catch (e) {}
+    await sleep(250);
+  }
+  if (filled) console.log("Fremgangsmåde tilføjet til", filled, "ældre opskrifter");
 
   for (const src of sources) {
     let origin;
