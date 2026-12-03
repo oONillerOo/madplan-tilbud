@@ -357,7 +357,7 @@
   {
    "store": "SuperBrugsen",
    "g": "okse",
-   "label": "Coop hakket oksekød 14-18%, 400 g. Kg-pris 62,50. 1 pakke",
+   "label": "Coop hakket oksekød 14-18%, 400 g. Kg-pris 62,50. 1 pakke.",
    "price": 25,
    "amt": 0.4,
    "from": "2026-12-04",
@@ -393,7 +393,7 @@
   {
    "store": "SuperBrugsen",
    "g": "kylling",
-   "label": "Frijsenborg hel kylling, kyllingebrystfilet eller hakket kylling 3-7%, På Frijsenborg gårde vokser herregårds-",
+   "label": "Frijsenborg hel kylling, kyllingebrystfilet eller hakket kylling 3-7%, 550-1350 g. Kg-pris maks. 136,36. 1 stk",
    "price": 75,
    "amt": 0.95,
    "from": "2026-12-04",
@@ -420,7 +420,7 @@
   {
    "store": "SuperBrugsen",
    "g": "ost",
-   "label": "Coop revet ost, 150-200 g. Kg-pris maks. 93,33. 1 stk.",
+   "label": "Coop revet ost , 150-200 g. Kg-pris maks. 93,33. 1 stk.",
    "price": 14,
    "amt": 0.175,
    "from": "2026-12-04",
@@ -456,7 +456,7 @@
   {
    "store": "SuperBrugsen",
    "g": "gulerod",
-   "label": "Irma økologiske gulerødder fra Lammefjorden, Danmark, kl. I. 800 g. Kg-pris 20,00. 1 bakke.",
+   "label": "Irma økologiske gulerødder fra Lammefjorden \n, Danmark, kl. I. 800 g. Kg-pris 20,00. 1 bakke",
    "price": 16,
    "amt": 0.8,
    "from": "2026-12-04",
@@ -465,7 +465,7 @@
   {
    "store": "SuperBrugsen",
    "g": "kylling",
-   "label": "Xtra! marineret kyllingebryst med citron/rosmarin eller bbq, 375 g. Kg-pris 93,33. 1 pakke",
+   "label": "Xtra! marineret kyllingebryst med citron/rosmarin eller bbq, 375 g. Kg-pris 93,33. 1 pakke.",
    "price": 35,
    "amt": 0.375,
    "from": "2026-12-04",
@@ -707,21 +707,21 @@
   },
   {
    "store": "Meny",
-   "g": "kylling",
-   "label": "HIMMERLAND HELE LÅR UDEN RYGBEN ELLER INDERFILET AF DANSK KYLLING, Max. kg pris 208,13.",
-   "price": 49.95,
-   "amt": 0.395,
-   "from": "2026-11-27",
-   "to": "2026-12-03"
-  },
-  {
-   "store": "Meny",
    "g": "ost",
    "label": "CASTELLO AGED HAVARTI ELLER CHEDDAR, Cheddar: Ekstra Lagret eller Lagret. Max. kg pris 157,14. BEGRÆNSET PARTI",
    "price": 55,
    "amt": 0.375,
    "from": "2026-12-04",
    "to": "2026-12-10"
+  },
+  {
+   "store": "Meny",
+   "g": "kylling",
+   "label": "HIMMERLAND HELE LÅR UDEN RYGBEN ELLER INDERFILET AF DANSK KYLLING, Max. kg pris 208,13.",
+   "price": 49.95,
+   "amt": 0.395,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
   },
   {
    "store": "Meny",
@@ -798,7 +798,7 @@
   {
    "store": "365discount",
    "g": "fløde",
-   "label": "Cremefine*, 250 ml. Literpris 40,00. 1 stk.",
+   "label": "Cremefine, 250 ml. Literpris 40,00. 1 stk.",
    "price": 10,
    "amt": 0.25,
    "from": "2026-12-03",
@@ -816,7 +816,7 @@
   {
    "store": "365discount",
    "g": "frik",
-   "label": "Coop cevapcici, frikadeller eller hakket gris & kalv 8-12%, 300-500 g. Kg-pris maks. 96,67. 1 pakke",
+   "label": "Coop cevapcici, frikadeller eller hakket gris & kalv 8-12%, 300-500 g. Kg-pris maks. 96,67. 1 pakke.",
    "price": 29,
    "amt": 0.4,
    "from": "2026-12-03",
@@ -825,7 +825,7 @@
   {
    "store": "365discount",
    "g": "avocado",
-   "label": "Spisemodne avocadoer, Udenlandske, kl. I. 3 stk.",
+   "label": "Spisemodne avocadoer, 3 stk. pr. bakke",
    "price": 20,
    "amt": 3,
    "from": "2026-12-03",
