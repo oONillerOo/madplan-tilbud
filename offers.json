@@ -1,0 +1,862 @@
+{
+ "fetched": "2026-12-03",
+ "stores": {
+  "Rema 1000": {
+   "fetched": "2026-12-03"
+  },
+  "Netto": {
+   "fetched": "2026-12-03"
+  },
+  "SuperBrugsen": {
+   "fetched": "2026-12-03"
+  },
+  "Kvickly": {
+   "fetched": "2026-12-03"
+  },
+  "Meny": {
+   "fetched": "2026-12-03"
+  },
+  "365discount": {
+   "fetched": "2026-12-03"
+  }
+ },
+ "entries": [
+  {
+   "store": "Rema 1000",
+   "g": "æg",
+   "label": "Æg, Økologiske 10 stk. Str. M/L",
+   "price": 25,
+   "amt": 10,
+   "from": "2026-12-06",
+   "to": "2026-12-12"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "kartof",
+   "label": "Kartofler, Danske 2 kg",
+   "price": 10,
+   "amt": 2,
+   "from": "2026-11-29",
+   "to": "2026-12-05"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "pølse",
+   "label": "Steff Houlberg Pølser eller bacon i skiver, Ved køb af flere end 6 stk. pr. variant pr. dag er prisen 24.95 pr",
+   "price": 20,
+   "amt": 0.338,
+   "from": "2026-12-10",
+   "to": "2026-12-12"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "frik",
+   "label": "REMA 1000 Frikadeller, karbonader eller middagskødboller, Frost",
+   "price": 25,
+   "amt": 0.45,
+   "from": "2026-11-29",
+   "to": "2026-12-05"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "fløde",
+   "label": "Cremefine Madlavning eller piskning, Ved køb af flere end 6 stk. pr. variant pr. dag er prisen 15.95 pr. stk. ",
+   "price": 9,
+   "amt": 0.25,
+   "from": "2026-12-06",
+   "to": "2026-12-12"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "pølse",
+   "label": "REMA 1000 Frilandsgris Pølser, 375 g",
+   "price": 25,
+   "amt": 0.375,
+   "from": "2026-11-29",
+   "to": "2026-12-05"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "ost",
+   "label": "Arla fraiche 13%, friskost naturel eller Ambrosi mozzarella, Laktosefri",
+   "price": 9,
+   "amt": 0.163,
+   "from": "2026-12-06",
+   "to": "2026-12-12"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "frik",
+   "label": "REMA 1000 Frilandsgris Frikadeller eller gyros, Frost 300-360 g",
+   "price": 25,
+   "amt": 0.33,
+   "from": "2026-11-29",
+   "to": "2026-12-05"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "flødeost",
+   "label": "BUKO Pisket flødeost, 125 g",
+   "price": 8,
+   "amt": 0.125,
+   "from": "2026-12-06",
+   "to": "2026-12-12"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "kylling",
+   "label": "REMA 1000 Dansk kyllingebrystfilet, inderfilet eller hakket kyllingekød 4-7%, 600-800 g",
+   "price": 49,
+   "amt": 0.7,
+   "from": "2026-12-06",
+   "to": "2026-12-12"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "kartof",
+   "label": "Gram Slot Kartofler, Økologiske",
+   "price": 10,
+   "amt": 1,
+   "from": "2026-12-06",
+   "to": "2026-12-12"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "gulerod",
+   "label": "Snackgulerødder, Økologiske",
+   "price": 6,
+   "amt": 0.2,
+   "from": "2026-12-06",
+   "to": "2026-12-12"
+  },
+  {
+   "store": "Netto",
+   "g": "æg",
+   "label": "Dava skrabeæg, 8 stk. Str. M/L.",
+   "price": 10,
+   "amt": 8,
+   "from": "2026-12-05",
+   "to": "2026-12-11"
+  },
+  {
+   "store": "Netto",
+   "g": "kylling",
+   "label": "Dansk kyllingefilet, -inderfilet eller -lårfilet, 900-1000 g.",
+   "price": 69,
+   "amt": 0.95,
+   "from": "2026-11-28",
+   "to": "2026-12-04"
+  },
+  {
+   "store": "Netto",
+   "g": "okse",
+   "label": "Netto hakket oksekød 7-10% eller ØGO økologisk hakket oksekød 8-12%, PRISEN GÆLDER HELE DECEMBER",
+   "price": 89,
+   "amt": 0.8,
+   "from": "2026-12-01",
+   "to": "2026-12-31"
+  },
+  {
+   "store": "Netto",
+   "g": "fisk",
+   "label": "Fiskedisken paneret fisk, 400 g.",
+   "price": 12,
+   "amt": 0.4,
+   "from": "2026-12-05",
+   "to": "2026-12-11"
+  },
+  {
+   "store": "Netto",
+   "g": "pølse",
+   "label": "Langelænder storkøbspølser, 560-630 g.",
+   "price": 35,
+   "amt": 0.595,
+   "from": "2026-11-28",
+   "to": "2026-12-04"
+  },
+  {
+   "store": "Netto",
+   "g": "okse",
+   "label": "Netto hakket oksekød 8-12%, 400 g.",
+   "price": 35,
+   "amt": 0.4,
+   "from": "2026-11-28",
+   "to": "2026-12-04"
+  },
+  {
+   "store": "Netto",
+   "g": "fløde",
+   "label": "Arla Lactofree piskefløde, 250 ml. 36%. Pr. liter 48,00",
+   "price": 12,
+   "amt": 0.25,
+   "from": "2026-12-05",
+   "to": "2026-12-11"
+  },
+  {
+   "store": "Netto",
+   "g": "flødeost",
+   "label": "Buko flødeost eller Puck labneh, 200 g. Pr. kg 50,00",
+   "price": 10,
+   "amt": 0.2,
+   "from": "2026-11-28",
+   "to": "2026-12-04"
+  },
+  {
+   "store": "Netto",
+   "g": "kylling",
+   "label": "Dansk kyllingebrystfilet eller -inderfilet, 1000 g.",
+   "price": 69,
+   "amt": 1,
+   "from": "2026-12-05",
+   "to": "2026-12-11"
+  },
+  {
+   "store": "Netto",
+   "g": "gulerod",
+   "label": "Danske gulerødder, 1 kg. Danmark.",
+   "price": 5,
+   "amt": 1,
+   "from": "2026-11-28",
+   "to": "2026-12-04"
+  },
+  {
+   "store": "Netto",
+   "g": "salsiccia",
+   "label": "Salling Princip salsiccia, 200 g. Italiensk eller chili.",
+   "price": 25,
+   "amt": 0.2,
+   "from": "2026-11-28",
+   "to": "2026-12-04"
+  },
+  {
+   "store": "Netto",
+   "g": "avocado",
+   "label": "ØGO økologiske spisemodne avocadoer, 3 stk. Udenlandske.",
+   "price": 25,
+   "amt": 3,
+   "from": "2026-12-05",
+   "to": "2026-12-11"
+  },
+  {
+   "store": "Netto",
+   "g": "kartof",
+   "label": "Samsø kartofler, PR. POSE",
+   "price": 18,
+   "amt": 1.5,
+   "from": "2026-11-28",
+   "to": "2026-12-04"
+  },
+  {
+   "store": "Netto",
+   "g": "pølse",
+   "label": "Pølsemesteren pølser, 400-500 g. Pr. kg max. 55,00",
+   "price": 22,
+   "amt": 0.45,
+   "from": "2026-12-05",
+   "to": "2026-12-11"
+  },
+  {
+   "store": "Netto",
+   "g": "frik",
+   "label": "Næmt frikadeller, 200-250 g. Pr. kg max. 60,00",
+   "price": 12,
+   "amt": 0.225,
+   "from": "2026-12-05",
+   "to": "2026-12-11"
+  },
+  {
+   "store": "Netto",
+   "g": "kartof",
+   "label": "ØGO økologiske danske kartofler, 1 kg. Danmark.",
+   "price": 14,
+   "amt": 1,
+   "from": "2026-12-05",
+   "to": "2026-12-11"
+  },
+  {
+   "store": "Netto",
+   "g": "flødeost",
+   "label": "Montberg brie 60+ eller flødeost rosette, 90-150 g. Pr. kg max. 222,22",
+   "price": 20,
+   "amt": 0.12,
+   "from": "2026-12-05",
+   "to": "2026-12-11"
+  },
+  {
+   "store": "Netto",
+   "g": "ost",
+   "label": "Salling Princip cheddar, 200 g. Pr. kg 100,00",
+   "price": 20,
+   "amt": 0.2,
+   "from": "2026-12-05",
+   "to": "2026-12-11"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "æg",
+   "label": "Änglamark økologiske æg, Str. M/L. 10 stk. Stk.-pris 2,80. 1 bakke.",
+   "price": 28,
+   "amt": 10,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "æg",
+   "label": "Dueholm økologiske æg, Str. L. 4 stk. Stk-pris 3,75. 1 bakke",
+   "price": 15,
+   "amt": 4,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "kylling",
+   "label": "Rose kyllingebrystfilet, -inderfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 69,00. 1 pakke.",
+   "price": 69,
+   "amt": 1.5,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "ost",
+   "label": "Kerrygold cheddar, Port Salut eller Saint Agur, Flere varianter. 115-200 g. Kg-pris maks. 217,39. 1 stk.",
+   "price": 25,
+   "amt": 0.158,
+   "from": "2026-11-27",
+   "to": "2026-12-24"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "fløde",
+   "label": "Thise økologisk piskefløde, 500 ml. Literpris 38,00. 1 stk.",
+   "price": 19,
+   "amt": 0.5,
+   "from": "2026-12-04",
+   "to": "2026-12-05"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "fisk",
+   "label": "Fiskefileter, Dybfrost. 400 g. Kg-pris 62,50. 1 pose",
+   "price": 25,
+   "amt": 0.4,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "kartof",
+   "label": "Danske kartofler fra Storøhage, Danmark, kl. I. 2 kg. Kg-pris 6,00. 1 pose.",
+   "price": 12,
+   "amt": 2,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "okse",
+   "label": "Coop hakket oksekød 14-18%, 400 g. Kg-pris 62,50. 1 pakke",
+   "price": 25,
+   "amt": 0.4,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "kylling",
+   "label": "Frijsenborg kyllingebrystfilet, 550 g. Kg-pris 136,36. 1 pakke",
+   "price": 75,
+   "amt": 0.55,
+   "from": "2026-11-27",
+   "to": "2026-12-24"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "fløde",
+   "label": "Arla laktosefri piskefløde eller fraiche, 250 ml/200 g. Literpris 56,00/Kg-pris 70,00. 1 stk.",
+   "price": 14,
+   "amt": 0.25,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "kylling",
+   "label": "Rose hel kylling, kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 stk.",
+   "price": 75,
+   "amt": 1.5,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "kylling",
+   "label": "Frijsenborg hel kylling, kyllingebrystfilet eller hakket kylling 3-7%, På Frijsenborg gårde vokser herregårds-",
+   "price": 75,
+   "amt": 0.95,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "fløde",
+   "label": "Karolines Køkken madlavningsfløde, 250 ml. Literpris 48,00. 1 stk.",
+   "price": 12,
+   "amt": 0.25,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "frik",
+   "label": "Steff Houlberg maxiretter eller Tulip minifrikadeller\n, Dybfrost. Flere varianter. 420-450 g. Kg-pris maks. 83",
+   "price": 35,
+   "amt": 0.435,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "ost",
+   "label": "Coop revet ost, 150-200 g. Kg-pris maks. 93,33. 1 stk.",
+   "price": 14,
+   "amt": 0.175,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "frik",
+   "label": "Xtra! frikadeller, 200-250 g. Kg-pris maks. 90,00. 1 pakke.",
+   "price": 18,
+   "amt": 0.225,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "ost",
+   "label": "Thise økologisk revet ost, 140 g. Kg-pris 114,29. 1 pose.",
+   "price": 16,
+   "amt": 0.14,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "gulerod",
+   "label": "Änglamark økologiske små snackgulerødder fra Gl. Estrup, Danmark, kl. I. 250 g. Kg-pris 40,00. 1 pose.",
+   "price": 10,
+   "amt": 0.25,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "gulerod",
+   "label": "Irma økologiske gulerødder fra Lammefjorden, Danmark, kl. I. 800 g. Kg-pris 20,00. 1 bakke.",
+   "price": 16,
+   "amt": 0.8,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "kylling",
+   "label": "Xtra! marineret kyllingebryst med citron/rosmarin eller bbq, 375 g. Kg-pris 93,33. 1 pakke",
+   "price": 35,
+   "amt": 0.375,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Kvickly",
+   "g": "æg",
+   "label": "Änglamark økologiske æg, Str. M/L. 10 stk. Stk-pris 2,80. 1 bakke",
+   "price": 28,
+   "amt": 10,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Kvickly",
+   "g": "æg",
+   "label": "Dueholm økologiske æg, Str. L. 4 stk. Stk-pris 3,75. 1 bakke",
+   "price": 15,
+   "amt": 4,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Kvickly",
+   "g": "kylling",
+   "label": "Rose hel kylling, kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 stk.",
+   "price": 75,
+   "amt": 1.5,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Kvickly",
+   "g": "fløde",
+   "label": "Thise økologisk piskefløde, 500 ml. Literpris 38,00. 1 stk.",
+   "price": 19,
+   "amt": 0.5,
+   "from": "2026-12-04",
+   "to": "2026-12-05"
+  },
+  {
+   "store": "Kvickly",
+   "g": "ost",
+   "label": "Kerrygold cheddar, Port Salut eller Saint Agur, Flere varianter. 115-200 g. Kg-pris maks. 217,39. 1 stk.",
+   "price": 25,
+   "amt": 0.158,
+   "from": "2026-11-27",
+   "to": "2026-12-24"
+  },
+  {
+   "store": "Kvickly",
+   "g": "okse",
+   "label": "Coop hakket oksekød 14-18%, 400 g. Kg-pris 62,50. 1 pakke",
+   "price": 25,
+   "amt": 0.4,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Kvickly",
+   "g": "fisk",
+   "label": "Fiskefileter, Dybfrost. 400 g. Kg-pris 62,50. 1 pose.",
+   "price": 25,
+   "amt": 0.4,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Kvickly",
+   "g": "kartof",
+   "label": "Danske kartofler fra Storøhage , Danmark, kl. I. 2 kg. Kg-pris 6,00. 1 pose",
+   "price": 12,
+   "amt": 2,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Kvickly",
+   "g": "kylling",
+   "label": "Frijsenborg kyllingebrystfilet, 550 g. Kg-pris 136,36. 1 pakke",
+   "price": 75,
+   "amt": 0.55,
+   "from": "2026-11-27",
+   "to": "2026-12-24"
+  },
+  {
+   "store": "Kvickly",
+   "g": "fløde",
+   "label": "Arla laktosefri piskefløde eller fraiche, 250 ml/200 g. Literpris 56,00/Kg-pris 70,00. 1 stk.",
+   "price": 14,
+   "amt": 0.25,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Kvickly",
+   "g": "kylling",
+   "label": "Rose kyllingebrystfilet, -inderfilet eller -hele lår , 1000-2000 g. Kg-pris maks. 69,00. 1 pakke",
+   "price": 69,
+   "amt": 1.5,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Kvickly",
+   "g": "kylling",
+   "label": "Frijsenborg hel kylling, kyllingebrystfilet eller hakket kylling 3-7%, På Frijsenborg gårde vokser herregårds-",
+   "price": 75,
+   "amt": 0.95,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Kvickly",
+   "g": "frik",
+   "label": "Steff Houlberg maxiretter eller Tulip minifrikadeller\n, Dybfrost. Flere varianter. 420-450 g. Kg-pris maks. 83",
+   "price": 35,
+   "amt": 0.435,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Kvickly",
+   "g": "ost",
+   "label": "Thise økologisk revet ost, 140 g. Kg-pris 114,29. 1 pose.",
+   "price": 16,
+   "amt": 0.14,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Kvickly",
+   "g": "fløde",
+   "label": "Karolines Køkken madlavningsfløde, 250 ml. Literpris 48,00. 1 stk.",
+   "price": 12,
+   "amt": 0.25,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Kvickly",
+   "g": "gulerod",
+   "label": "Änglamark økologiske små snackgulerødder fra Gl. Estrup, Danmark, kl. I. 250 g. Kg-pris 40,00. 1 pose",
+   "price": 10,
+   "amt": 0.25,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Kvickly",
+   "g": "ost",
+   "label": "Coop revet ost, 150-200 g. Kg-pris maks. 93,33. 1 stk.",
+   "price": 14,
+   "amt": 0.175,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Kvickly",
+   "g": "gulerod",
+   "label": "Irma økologiske gulerødder fra Lammefjorden \n, Danmark, kl. I. 800 g. Kg-pris 20,00. 1 bakke",
+   "price": 16,
+   "amt": 0.8,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Kvickly",
+   "g": "frik",
+   "label": "Xtra! frikadeller, 200-250 g. Kg-pris maks. 90,00. 1 pakke",
+   "price": 18,
+   "amt": 0.225,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Kvickly",
+   "g": "kylling",
+   "label": "Xtra! marineret kyllingebryst med citron/rosmarin eller bbq, 375 g. Kg-pris 93,33. 1 pakke.",
+   "price": 35,
+   "amt": 0.375,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Meny",
+   "g": "æg",
+   "label": "DAVA DANSKE FRILANDSÆG, Str. S/M/L. 10 stk. Stk. pris 2,50.",
+   "price": 25,
+   "amt": 10,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Meny",
+   "g": "fløde",
+   "label": "CREMEFINE, Madlavning 15 %, Piske 19 % eller Madlavning 7 %. 250 ml. Literpris 40,00.",
+   "price": 10,
+   "amt": 0.25,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Meny",
+   "g": "pølse",
+   "label": "STEFF HOULBERG PØLSER, Flere varianter. 300-450 g. Max. kg pris 83,17. PR. PAKKE",
+   "price": 24.95,
+   "amt": 0.375,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Meny",
+   "g": "avocado",
+   "label": "3 STK. SPISEKLAR AVOCADO, Udenlandsk. Stk. pris 7,33.",
+   "price": 22,
+   "amt": 3,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Meny",
+   "g": "ost",
+   "label": "KAROLINES KØKKEN ELLER CHEASY REVET OST, Mozzarella & Cheddar Tex Mex, Mozzarella 15% eller Cheasy 13%. 150-20",
+   "price": 14,
+   "amt": 0.175,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Meny",
+   "g": "kartof",
+   "label": "OMHU DANSKE ASPARGESKARTOFLER ELLER BABYKARTOFLER, 650 g. Kg pris 23,08.",
+   "price": 15,
+   "amt": 0.65,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Meny",
+   "g": "kylling",
+   "label": "HIMMERLAND HELE LÅR UDEN RYGBEN ELLER INDERFILET AF DANSK KYLLING, Max. kg pris 208,13.",
+   "price": 49.95,
+   "amt": 0.395,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Meny",
+   "g": "ost",
+   "label": "CASTELLO AGED HAVARTI ELLER CHEDDAR, Cheddar: Ekstra Lagret eller Lagret. Max. kg pris 157,14. BEGRÆNSET PARTI",
+   "price": 55,
+   "amt": 0.375,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Meny",
+   "g": "kylling",
+   "label": "GESTUS DANSK KYLLINGEBRYSTFILET ELLER KYLLINGEINDERFILET, Kg pris 79,98.",
+   "price": 159.95,
+   "amt": 2,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Meny",
+   "g": "ost",
+   "label": "WYKE RØD CHEDDAR, 200 g. Kg pris 125,00.",
+   "price": 25,
+   "amt": 0.2,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Meny",
+   "g": "kartof",
+   "label": "AARSTIDERNE DANSKE ØKOLOGISKE KARTOFLER FRA NJORD, 650 g. Kg pris 23,08.",
+   "price": 15,
+   "amt": 0.65,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
+  },
+  {
+   "store": "Meny",
+   "g": "flødeost",
+   "label": "BUKO SMELTEOST ELLER FLØDEOST, Flere varianter. 200 g. Kg pris 75,00.",
+   "price": 15,
+   "amt": 0.2,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Meny",
+   "g": "gulerod",
+   "label": "AARSTIDERNE DANSKE ØKOLOGISKE HÅNDSORTEREDE GULERØDDER, 800 g. Kg pris 18,75. Prøv saftige, søde og sprøde gul",
+   "price": 15,
+   "amt": 0.8,
+   "from": "2026-12-04",
+   "to": "2026-12-10"
+  },
+  {
+   "store": "Meny",
+   "g": "fisk",
+   "label": "OVNKLAR PANERET FISK, STOR KASSE",
+   "price": 69.95,
+   "amt": 1.5,
+   "from": "2026-12-01",
+   "to": "2026-12-31"
+  },
+  {
+   "store": "365discount",
+   "g": "kylling",
+   "label": "Xtra! kyllingebryst med lage, -inderfilet. -lårmix eller Rose hakket kylling       7-10%, 800-1500 g. Kg-pris",
+   "price": 55,
+   "amt": 1.15,
+   "from": "2026-12-03",
+   "to": "2026-12-09"
+  },
+  {
+   "store": "365discount",
+   "g": "cf",
+   "label": "Coop creme fraiche eller fraiche, 500 g. Kg-pris 30,00. 1 bæger.",
+   "price": 15,
+   "amt": 0.5,
+   "from": "2026-12-03",
+   "to": "2026-12-09"
+  },
+  {
+   "store": "365discount",
+   "g": "fløde",
+   "label": "Cremefine*, 250 ml. Literpris 40,00. 1 stk.",
+   "price": 10,
+   "amt": 0.25,
+   "from": "2026-12-03",
+   "to": "2026-12-09"
+  },
+  {
+   "store": "365discount",
+   "g": "kartof",
+   "label": "Coop kartofler fra Storøhage, Danmark, kl. I. 2 kg. Kg-pris 5,00. 1 pose.",
+   "price": 10,
+   "amt": 2,
+   "from": "2026-12-03",
+   "to": "2026-12-09"
+  },
+  {
+   "store": "365discount",
+   "g": "frik",
+   "label": "Coop cevapcici, frikadeller eller hakket gris & kalv 8-12%, 300-500 g. Kg-pris maks. 96,67. 1 pakke",
+   "price": 29,
+   "amt": 0.4,
+   "from": "2026-12-03",
+   "to": "2026-12-09"
+  },
+  {
+   "store": "365discount",
+   "g": "avocado",
+   "label": "Spisemodne avocadoer, Udenlandske, kl. I. 3 stk.",
+   "price": 20,
+   "amt": 3,
+   "from": "2026-12-03",
+   "to": "2026-12-09"
+  },
+  {
+   "store": "365discount",
+   "g": "okse",
+   "label": "Coop entrecote, ribeye eller hakket oksekød 8-12%, 400-1000 g. Kg-pris maks. 247,50. 1 pakke.",
+   "price": 99,
+   "amt": 0.7,
+   "from": "2026-12-03",
+   "to": "2026-12-09"
+  },
+  {
+   "store": "365discount",
+   "g": "frik",
+   "label": "Xtra! frikadeller, 200-250 g. Kg-pris maks. 75,00. 1 pakke.",
+   "price": 15,
+   "amt": 0.225,
+   "from": "2026-12-03",
+   "to": "2026-12-09"
+  },
+  {
+   "store": "365discount",
+   "g": "kylling",
+   "label": "Coop kyllingebryst, 280 g. Kg-pris 89,29. 1 pakke.",
+   "price": 25,
+   "amt": 0.28,
+   "from": "2026-12-03",
+   "to": "2026-12-09"
+  }
+ ]
+}
