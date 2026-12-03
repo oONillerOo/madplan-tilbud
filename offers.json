@@ -126,38 +126,11 @@
   {
    "store": "Rema 1000",
    "g": "gulerod",
-   "label": "Gulerødder, Danske",
-   "price": 6,
-   "amt": 1,
-   "from": "2026-12-13",
-   "to": "2026-12-19"
-  },
-  {
-   "store": "Rema 1000",
-   "g": "gulerod",
    "label": "Snackgulerødder, Økologiske",
    "price": 6,
    "amt": 0.2,
    "from": "2026-12-06",
    "to": "2026-12-12"
-  },
-  {
-   "store": "Rema 1000",
-   "g": "kartof",
-   "label": "REMA 1000 Kartofler i glas, 425 g/drænet",
-   "price": 7,
-   "amt": 0.425,
-   "from": "2026-12-13",
-   "to": "2026-12-19"
-  },
-  {
-   "store": "Rema 1000",
-   "g": "kylling",
-   "label": "REMA 1000 Dansk kyllingebrystfilet eller hakket oksekød 15-18%, Ved køb af flere end 6 stk. pr. variant pr. da",
-   "price": 29,
-   "amt": 0.425,
-   "from": "2026-12-13",
-   "to": "2026-12-19"
   },
   {
    "store": "Netto",
@@ -224,21 +197,21 @@
   },
   {
    "store": "Netto",
-   "g": "flødeost",
-   "label": "Buko flødeost eller Puck labneh, 200 g. Pr. kg 50,00",
-   "price": 10,
-   "amt": 0.2,
-   "from": "2026-11-28",
-   "to": "2026-12-04"
-  },
-  {
-   "store": "Netto",
    "g": "kylling",
    "label": "Dansk kyllingebrystfilet eller -inderfilet, 1000 g.",
    "price": 69,
    "amt": 1,
    "from": "2026-12-05",
    "to": "2026-12-11"
+  },
+  {
+   "store": "Netto",
+   "g": "flødeost",
+   "label": "Buko flødeost eller Puck labneh, 200 g. Pr. kg 50,00",
+   "price": 10,
+   "amt": 0.2,
+   "from": "2026-11-28",
+   "to": "2026-12-04"
   },
   {
    "store": "Netto",
@@ -324,7 +297,7 @@
   {
    "store": "SuperBrugsen",
    "g": "æg",
-   "label": "Änglamark økologiske æg, Str. M/L. 10 stk. Stk-pris 2,80. 1 bakke",
+   "label": "Änglamark økologiske æg, Str. M/L. 10 stk. Stk.-pris 2,80. 1 bakke.",
    "price": 28,
    "amt": 10,
    "from": "2026-12-04",
@@ -386,17 +359,8 @@
   },
   {
    "store": "SuperBrugsen",
-   "g": "kylling",
-   "label": "Frijsenborg kyllingebrystfilet, 550 g. Kg-pris 136,36. 1 pakke",
-   "price": 75,
-   "amt": 0.55,
-   "from": "2026-11-27",
-   "to": "2026-12-24"
-  },
-  {
-   "store": "SuperBrugsen",
    "g": "okse",
-   "label": "Coop hakket oksekød 14-18%, 400 g. Kg-pris 62,50. 1 pakke.",
+   "label": "Coop hakket oksekød 14-18%, 400 g. Kg-pris 62,50. 1 pakke",
    "price": 25,
    "amt": 0.4,
    "from": "2026-12-04",
@@ -404,12 +368,12 @@
   },
   {
    "store": "SuperBrugsen",
-   "g": "fløde",
-   "label": "Arla laktosefri piskefløde eller fraiche, 250 ml/200 g. Literpris 56,00/Kg-pris 70,00. 1 stk.",
-   "price": 14,
-   "amt": 0.25,
-   "from": "2026-12-04",
-   "to": "2026-12-10"
+   "g": "kylling",
+   "label": "Frijsenborg kyllingebrystfilet, 550 g. Kg-pris 136,36. 1 pakke",
+   "price": 75,
+   "amt": 0.55,
+   "from": "2026-11-27",
+   "to": "2026-12-24"
   },
   {
    "store": "SuperBrugsen",
@@ -441,7 +405,7 @@
   {
    "store": "SuperBrugsen",
    "g": "frik",
-   "label": "Steff Houlberg maxiretter eller Tulip minifrikadeller, Dybfrost. Flere varianter. 420-450 g. Kg-pris maks. 83,",
+   "label": "Steff Houlberg maxiretter eller Tulip minifrikadeller\n, Dybfrost. Flere varianter. 420-450 g. Kg-pris maks. 83",
    "price": 35,
    "amt": 0.435,
    "from": "2026-11-27",
@@ -459,7 +423,7 @@
   {
    "store": "SuperBrugsen",
    "g": "frik",
-   "label": "Xtra! frikadeller, 200-250 g. Kg-pris maks. 90,00. 1 pakke",
+   "label": "Xtra! frikadeller, 200-250 g. Kg-pris maks. 90,00. 1 pakke.",
    "price": 18,
    "amt": 0.225,
    "from": "2026-12-04",
@@ -477,7 +441,7 @@
   {
    "store": "SuperBrugsen",
    "g": "gulerod",
-   "label": "Änglamark økologiske små snackgulerødder fra Gl. Estrup, Danmark, kl. I. 250 g. Kg-pris 40,00. 1 pose",
+   "label": "Änglamark økologiske små snackgulerødder fra Gl. Estrup, Danmark, kl. I. 250 g. Kg-pris 40,00. 1 pose.",
    "price": 10,
    "amt": 0.25,
    "from": "2026-11-27",
@@ -495,7 +459,7 @@
   {
    "store": "SuperBrugsen",
    "g": "kylling",
-   "label": "Xtra! marineret kyllingebryst med citron/rosmarin eller bbq, 375 g. Kg-pris 93,33. 1 pakke.",
+   "label": "Xtra! marineret kyllingebryst med citron/rosmarin eller bbq, 375 g. Kg-pris 93,33. 1 pakke",
    "price": 35,
    "amt": 0.375,
    "from": "2026-12-04",
@@ -710,21 +674,21 @@
   },
   {
    "store": "Meny",
-   "g": "avocado",
-   "label": "3 STK. SPISEKLAR AVOCADO, Udenlandsk. Stk. pris 7,33.",
-   "price": 22,
-   "amt": 3,
-   "from": "2026-11-27",
-   "to": "2026-12-03"
-  },
-  {
-   "store": "Meny",
    "g": "ost",
    "label": "CASTELLO AGED HAVARTI ELLER CHEDDAR, Cheddar: Ekstra Lagret eller Lagret. Max. kg pris 157,14. BEGRÆNSET PARTI",
    "price": 55,
    "amt": 0.375,
    "from": "2026-12-04",
    "to": "2026-12-10"
+  },
+  {
+   "store": "Meny",
+   "g": "avocado",
+   "label": "3 STK. SPISEKLAR AVOCADO, Udenlandsk. Stk. pris 7,33.",
+   "price": 22,
+   "amt": 3,
+   "from": "2026-11-27",
+   "to": "2026-12-03"
   },
   {
    "store": "Meny",
@@ -828,7 +792,7 @@
   {
    "store": "365discount",
    "g": "fløde",
-   "label": "Cremefine, 250 ml. Literpris 40,00. 1 stk.",
+   "label": "Cremefine*, 250 ml. Literpris 40,00. 1 stk.",
    "price": 10,
    "amt": 0.25,
    "from": "2026-12-03",
@@ -837,7 +801,7 @@
   {
    "store": "365discount",
    "g": "frik",
-   "label": "Coop cevapcici, frikadeller eller hakket gris & kalv 8-12%, 300-500 g. Kg-pris maks. 96,67. 1 pakke.",
+   "label": "Coop cevapcici, frikadeller eller hakket gris & kalv 8-12%, 300-500 g. Kg-pris maks. 96,67. 1 pakke",
    "price": 29,
    "amt": 0.4,
    "from": "2026-12-03",
@@ -855,7 +819,7 @@
   {
    "store": "365discount",
    "g": "avocado",
-   "label": "Spisemodne avocadoer, 3 stk. pr. bakke",
+   "label": "Spisemodne avocadoer, Udenlandske, kl. I. 3 stk.",
    "price": 20,
    "amt": 3,
    "from": "2026-12-03",
@@ -1043,6 +1007,15 @@
   },
   {
    "store": "Lidl",
+   "g": "ost",
+   "label": "MILBONA Revet mozzarella, Fast lav pris",
+   "price": 29.95,
+   "amt": 0.5,
+   "from": "2026-05-03",
+   "to": "2026-12-31"
+  },
+  {
+   "store": "Lidl",
    "g": "cf",
    "label": "KAROLINES KØKKEN Creme fraiche, 18 % fedt.",
    "price": 10,
@@ -1058,15 +1031,6 @@
    "amt": 1,
    "from": "2026-12-06",
    "to": "2026-12-12"
-  },
-  {
-   "store": "Lidl",
-   "g": "ost",
-   "label": "MILBONA Revet mozzarella, Fast lav pris",
-   "price": 29.95,
-   "amt": 0.5,
-   "from": "2026-05-03",
-   "to": "2026-12-31"
   },
   {
    "store": "Lidl",
@@ -1205,6 +1169,15 @@
   },
   {
    "store": "Lidl",
+   "g": "kartof",
+   "label": "Danske Lammefjordskartofler, Klasse 1. 1,5 kg. Pr. kg 6,66",
+   "price": 10,
+   "amt": 1.5,
+   "from": "2026-12-06",
+   "to": "2026-12-12"
+  },
+  {
+   "store": "Lidl",
    "g": "ost",
    "label": "MILBONA Mozzarella light, Fast lav pris",
    "price": 7.95,
@@ -1229,15 +1202,6 @@
    "amt": 0.5,
    "from": "2026-11-29",
    "to": "2026-12-05"
-  },
-  {
-   "store": "Lidl",
-   "g": "kartof",
-   "label": "Danske Lammefjordskartofler, Klasse 1. 1,5 kg. Pr. kg 6,66",
-   "price": 10,
-   "amt": 1.5,
-   "from": "2026-12-06",
-   "to": "2026-12-12"
   },
   {
    "store": "Lidl",
