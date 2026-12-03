@@ -137,7 +137,7 @@ function toRecipe(r, url, src) {
   if (process.env.FIREBASE_URL && process.env.FIREBASE_ROOM) {
     try {
       const u = process.env.FIREBASE_URL.replace(/\/+$/, "") + "/madplan/" + encodeURIComponent(process.env.FIREBASE_ROOM) + ".json";
-      const d = JSON.parse(await get(u));
+      const d = JSON.parse(await get(u)); if (!d) throw new Error("rummet er tomt endnu (slå deling til i madplanen)");
       const st = JSON.parse(d.json);
       (st.sources || []).forEach(add);
       console.log("Kilder fra madplanen:", (st.sources || []).length);

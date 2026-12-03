@@ -81,7 +81,7 @@ function classify(store, o) {
       const u = process.env.FIREBASE_URL.replace(/\/+$/, "") + "/madplan/" + encodeURIComponent(process.env.FIREBASE_ROOM) + ".json";
       const r = await fetch(u, { signal: AbortSignal.timeout(20000) });
       if (!r.ok) throw new Error("HTTP " + r.status);
-      const st = JSON.parse((await r.json()).json), p = st.prefs || {};
+      const dd = await r.json(); if (!dd) throw new Error("rummet er tomt endnu (slå deling til i madplanen)"); const st = JSON.parse(dd.json), p = st.prefs || {};
       const have = Object.keys(stores).map((s) => s.toLowerCase());
       const add = [...(p.custom || []), ...(p.stores || [])].map((s) => String(s).trim()).filter(Boolean);
       for (const n of add) {
