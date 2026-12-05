@@ -1,0 +1,1289 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ugens Madplan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky toppanel med ugevalg + faner. Ugeplan = 7 dagskort; Indkøb = liste pr. butik (max 2) med store afkrydsningsfelter til brug i butikken. */
+:root{
+  --bg:#f1f5f2; --surface:#ffffff; --surface2:#e6eee9; --ink:#1b2a24; --muted:#5d6f66; --line:#d3ded7;
+  --accent:#1f6b4f; --accent-ink:#ffffff; --rye:#b7791f; --rye-bg:#f6ead0; --left:#2f6f9a; --left-bg:#dcebf5;
+  --warn:#a4561c; --warn-bg:#f8e6d6; --ok:#1f6b4f; --ok-bg:#d9eee3; --deal:#8a2f5b; --deal-bg:#f6e0ec;
+  --f-head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif; --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111a16; --surface:#1a2620; --surface2:#233229; --ink:#e6efe9; --muted:#9db0a5; --line:#2e4036;
+  --accent:#4fb887; --accent-ink:#0d1b14; --rye:#e0a94a; --rye-bg:#3a2f18; --left:#7db6dd; --left-bg:#1f3342;
+  --warn:#e8a06b; --warn-bg:#3d2a1b; --ok:#6fd0a0; --ok-bg:#1c3a2b; --deal:#f0a3c7; --deal-bg:#3d1f30; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111a16; --surface:#1a2620; --surface2:#233229; --ink:#e6efe9; --muted:#9db0a5; --line:#2e4036;
+  --accent:#4fb887; --accent-ink:#0d1b14; --rye:#e0a94a; --rye-bg:#3a2f18; --left:#7db6dd; --left-bg:#1f3342;
+  --warn:#e8a06b; --warn-bg:#3d2a1b; --ok:#6fd0a0; --ok-bg:#1c3a2b; --deal:#f0a3c7; --deal-bg:#3d1f30; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance;line-height:1.15}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 0 0;border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;justify-content:space-between}
+.weeknav{display:flex;align-items:center;gap:10px;min-width:0}
+.weeknav h1{font-size:1.6rem}
+.weeknav small{display:block;color:var(--muted);font-family:var(--f-body);font-size:.85rem;font-weight:400}
+.iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:1.1rem;line-height:1}
+.iconbtn:hover{border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:10px;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{padding:6px 11px;font-size:.85rem;border-radius:8px}
+.btn.ghost{background:transparent}
+.tabs{display:flex;gap:2px;margin-top:12px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab .n{display:inline-block;min-width:1.5em;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--surface2);font-size:.78rem;color:var(--muted)}
+main{padding-top:20px}
+.summary{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 18px;color:var(--muted);font-size:.92rem}
+.summary b{color:var(--ink);font-variant-numeric:tabular-nums}
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:.9rem}
+.notice.ok{background:var(--ok-bg);color:var(--ok)}
+.notice.bad{background:var(--warn-bg);color:var(--warn);border:1px solid currentColor}
+.sharechip{cursor:pointer;border:0;margin-left:auto;align-self:center;font:inherit;font-size:.75rem}
+.notice button{background:none;border:0;color:inherit;text-decoration:underline;padding:0}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  .wrap>*:not(.modal){display:none!important}
+  .wrap{padding:0!important;max-width:none!important}
+  .modal{position:static!important;display:block!important;background:none!important;padding:0!important;overflow:visible!important;inset:auto!important}
+  .modal .sheet{border:none!important;box-shadow:none!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important}
+  .no-print{display:none!important}
+  .kid{-webkit-print-color-adjust:exact;print-color-adjust:exact;gap:10px}
+  .kid h2{font-size:22pt}
+  .kid .step,.kid .tile,.kid .tip{break-inside:avoid;page-break-inside:avoid}
+  .kid .tiles{grid-template-columns:repeat(4,1fr)}
+}
+.day.past{filter:grayscale(1);opacity:.6;background:var(--surface2)}
+.day.past .day-h h3::after{content:" · passeret";font-weight:400;font-size:.8rem;color:var(--muted)}
+.kid{display:grid;gap:14px}
+.kid h2{font-size:1.5rem;line-height:1.2}
+.kid .intro{font-size:1.05rem}
+.kid .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.kid .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;display:grid;gap:4px;font-size:.9rem}
+.kid .tile .em{font-size:2rem;line-height:1}
+.kid .step{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kid .num{width:34px;height:34px;border-radius:50%;background:var(--accent,#2f6f4e);color:#fff;display:grid;place-items:center;font-weight:700}
+.kid .step .em{font-size:2.2rem;line-height:1}
+.kid .step p{margin:4px 0;font-size:1.05rem}
+.kid .who{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--surface2);color:var(--muted)}
+.kid .tip{background:var(--surface2);border-radius:12px;padding:12px}
+.day.rye{background:var(--rye-bg);border-color:transparent}
+.day.left{background:var(--left-bg);border-color:transparent}
+.day-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day-h h3{font-size:1.1rem}
+.day-h span{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg button{border:0;background:none;padding:7px 2px;font-size:.82rem;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button[data-t="b"][aria-pressed="true"]{background:var(--rye);color:#fff}
+.seg button[data-t="x"][aria-pressed="true"]{background:var(--left);color:#fff}
+.dish{display:flex;flex-direction:column;gap:8px;flex:1}
+.dish .title{font-family:var(--f-head);font-weight:500;font-size:1.05rem;line-height:1.25;overflow-wrap:anywhere}
+.dish .title a{color:var(--ink);text-decoration-color:var(--accent)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.deal{background:var(--deal-bg);color:var(--deal)}
+.empty-dish{color:var(--muted);flex:1;font-size:.92rem}
+.free{flex:1;font-size:.92rem;color:var(--muted)}
+.long{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
+.long input{width:18px;height:18px;accent-color:var(--accent)}
+.pickl{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
+.day select{width:100%;font-size:.88rem}
+select,input[type=text],input[type=url],input[type=number],input[type=date],textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;max-width:100%}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+.cols.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.shopbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin-bottom:14px}
+.shopbar label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
+.store{margin:0 0 22px}
+.store-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--surface2);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.store-h h2{margin:0;font-size:1.15rem}
+.store-h span{font-size:.85rem;color:var(--muted)}
+.cat{margin:0 0 14px}
+.cat h3{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;font-family:var(--f-body);font-weight:600}
+.item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.item input[type=checkbox]{width:26px;height:26px;margin-top:0;accent-color:var(--accent);flex:none}
+.item .name{flex:1;min-width:0}
+.item .name b{font-weight:500;overflow-wrap:anywhere}
+.item .src{display:block;color:var(--muted);font-size:.78rem}
+.item .dealtxt{display:block;color:var(--deal);font-size:.8rem;font-weight:500}
+.item .qty{font-variant-numeric:tabular-nums;white-space:nowrap}
+.item .price{min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--deal)}
+.item .qty{min-width:3.2em;text-align:right;color:var(--muted)}
+.steps{white-space:pre-wrap;font-size:.85rem;color:var(--muted);margin-top:6px}
+details summary{cursor:pointer;font-size:.85rem;color:var(--accent)}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,20,15,.55);display:flex;align-items:flex-start;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow-y:auto}
+.modal[hidden]{display:none}
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:16px;width:100%;max-width:760px;padding:16px;margin-top:4vh;display:grid;gap:12px;min-width:0}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sheet-h h2{margin:0}
+.pkres{display:grid;gap:8px;max-height:52vh;overflow-y:auto;padding-right:2px}
+.pk{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.pk .tt{min-width:0;display:grid;gap:4px}
+.pk .tt b{font-weight:500;overflow-wrap:anywhere}
+.chk{display:flex;gap:6px;align-items:center;font-size:.85rem}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.item.have,.item.done{opacity:.55}
+.item.have .name b,.item.done .name b{text-decoration:line-through}
+.addrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.addrow input{flex:1;min-width:140px}
+h2{font-size:1.25rem;margin-bottom:10px}
+.hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.rc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rc h3{font-size:1rem;font-weight:500;overflow-wrap:anywhere}
+.rc a.ext{font-size:.85rem}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
+.form textarea{min-height:110px;resize:vertical}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.filters input{flex:1;min-width:180px}
+.srcs{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}.srcs li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.srcs .meta{font-size:.8rem;opacity:.75;overflow-wrap:anywhere}
+.hist{display:grid;gap:12px}
+.hw{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.hw h3{font-size:1.05rem;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hw ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 16px}
+.hw li{font-size:.9rem;display:flex;gap:8px}
+.hw li i{font-style:normal;color:var(--muted);width:2.4em;flex:none}
+.status{font-size:.8rem;color:var(--muted)}
+.empty{color:var(--muted);padding:18px 0}
+.dealbox{background:var(--deal-bg);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:.92rem}
+.dealbox b{color:var(--deal)}
+.dealbox small{display:block;color:var(--muted);margin-top:4px;font-size:.78rem}
+@media(prefers-reduced-motion:no-preference){.day{transition:background .2s}}
+
+/* ---------- Blødere design: afrundede knapper, tydelige afsnit ---------- */
+:root{--r:18px;--shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.07)}
+:root[data-theme="dark"]{--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35)}}
+.btn,.iconbtn,.tab,.sharechip{border-radius:999px;-webkit-appearance:none;appearance:none}
+.btn{padding:10px 18px;font-weight:600;transition:background .15s,border-color .15s,transform .1s;min-height:40px}
+.btn.small{padding:7px 14px;border-radius:999px;min-height:34px}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.primary:hover{filter:brightness(1.07)}
+.iconbtn{width:40px;height:40px;border-radius:50%;box-shadow:var(--shadow)}
+.top{padding:14px 0 12px;border-bottom:0;background:var(--bg)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+.tabs{gap:6px;margin-top:14px;padding:5px;background:var(--surface2);border-radius:999px;align-items:center;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border-bottom:0;padding:9px 16px}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tab .n{background:var(--bg)}
+.sharechip{margin-right:4px;padding:5px 12px}
+main{padding-top:24px;display:flex;flex-direction:column;gap:18px}
+main>*{margin-top:0!important;margin-bottom:0!important}
+.panel{border-radius:var(--r);padding:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.panel>h2:first-child{padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.cols{gap:18px}
+.day{border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.day-h{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.day.rye .day-h,.day.left .day-h{border-bottom-color:rgba(0,0,0,.08)}
+.seg{border-radius:999px;padding:3px;gap:3px;background:var(--surface2);border:0}
+.seg button{border-radius:999px;padding:7px 4px}
+.chip{border-radius:999px}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 20px;box-shadow:var(--shadow)}
+.dealbox,.notice{border-radius:var(--r);padding:14px 18px}
+.shopbar{align-items:end;gap:14px 20px}
+.store{background:var(--bg);border-radius:var(--r);padding:12px;margin:0 0 18px;border:1px solid var(--line)}
+.store-h{border-radius:14px;padding:12px 16px;background:var(--accent);color:var(--accent-ink)}
+.store-h h2{color:inherit}.store-h span{color:inherit;opacity:.85}
+.store .addrow{margin:4px 0 10px}
+.cat{background:var(--surface);border-radius:14px;padding:8px 14px 2px;margin:0 0 10px}
+.cat h3{padding-top:4px}
+.item:last-child{border-bottom:0}
+.listbar{margin:0 0 14px}
+select,input[type=text],input[type=url],input[type=number],input[type=date],input[type=email],textarea{border-radius:12px;padding:9px 12px;font-size:16px}
+.sheet{border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.pk,.rc,.hw{border-radius:16px}
+.rc,.hw{box-shadow:var(--shadow)}
+.kid .step,.kid .tile,.kid .tip{border-radius:16px}
+
+
+
+/* Ugeplan: i dag øverst, passerede dage nederst */
+.day.today{outline:2px solid var(--accent);outline-offset:-1px}
+.day.today .day-h h3::after{content:" · i dag";font-weight:600;font-size:.8rem;color:var(--accent)}
+.pasth{margin:26px 0 12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;gap:12px}
+.pasth::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* Personer pr. dag */
+.pers{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--muted)}
+.stepper{display:inline-flex;align-items:center;background:var(--surface2);border-radius:999px;padding:3px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:0;background:var(--surface);font-size:1.1rem;font-weight:700;line-height:1;color:var(--ink);box-shadow:var(--shadow)}
+.stepper button:disabled{opacity:.4;cursor:default}
+.stepper input{width:3em;text-align:center;border:0!important;background:transparent!important;font-weight:700;font-size:16px;padding:4px 0!important;-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ingl{list-style:none;margin:6px 0 0;padding:0;font-size:.85rem}
+.ingl li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.ingl li b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Info-knap: forklaringen om priser er gemt bag en knap */
+.info{align-self:flex-start;max-width:100%}
+.info summary{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;padding:8px 16px 8px 8px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:.9rem;font-weight:600;box-shadow:var(--shadow);min-height:40px}
+.info summary::-webkit-details-marker{display:none}
+.info summary::marker{content:""}
+.info summary:hover{border-color:var(--accent)}
+.info .i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 .85rem/1 Georgia,serif;font-style:italic}
+.info[open] summary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.info[open] .i{background:var(--accent-ink);color:var(--accent)}
+.info p.hint{margin:10px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink);box-shadow:var(--shadow)}
+/* ---------- Varekategorier: hver sin farve og en tydelig overskrift ---------- */
+.cat{--c:#5d6f66;--cb:#eef1ef;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 14px 2px;margin:0 0 14px;overflow:hidden}
+.cat h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 -14px 2px;padding:10px 14px;background:var(--cb);color:var(--c);
+  font-family:var(--f-head);font-size:1rem;letter-spacing:0;text-transform:none;font-weight:700;border-bottom:2px solid var(--c)}
+.cat h3 .cnt{font-family:var(--f-body);font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--c);color:#fff;white-space:nowrap}
+.cat .item input[type=checkbox]{accent-color:var(--c)}
+.cat[data-c="0"]{--c:#9a5b12;--cb:#fbefdc}
+.cat[data-c="1"]{--c:#7a4a25;--cb:#f3e8de}
+.cat[data-c="2"]{--c:#25784a;--cb:#e1f2e7}
+.cat[data-c="3"]{--c:#a83232;--cb:#f9e3e1}
+.cat[data-c="4"]{--c:#23679a;--cb:#e0eef8}
+.cat[data-c="5"]{--c:#5249a8;--cb:#e9e7f8}
+.cat[data-c="6"]{--c:#5d6f66;--cb:#eceeed}
+.cat[data-c="kurv"]{--c:#5d6f66;--cb:#eceeed;opacity:.85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cat[data-c]{--cb:#24302a}
+  :root:not([data-theme="light"]) .cat[data-c="0"]{--c:#e7a94f}:root:not([data-theme="light"]) .cat[data-c="1"]{--c:#d4a27a}
+  :root:not([data-theme="light"]) .cat[data-c="2"]{--c:#6fcf97}:root:not([data-theme="light"]) .cat[data-c="3"]{--c:#f08a84}
+  :root:not([data-theme="light"]) .cat[data-c="4"]{--c:#7db6dd}:root:not([data-theme="light"]) .cat[data-c="5"]{--c:#a9a2f0}
+  :root:not([data-theme="light"]) .cat[data-c="6"],:root:not([data-theme="light"]) .cat[data-c="kurv"]{--c:#9db0a5}
+  :root:not([data-theme="light"]) .cat h3 .cnt{color:#111a16}}
+:root[data-theme="dark"] .cat[data-c]{--cb:#24302a}
+:root[data-theme="dark"] .cat[data-c="0"]{--c:#e7a94f}:root[data-theme="dark"] .cat[data-c="1"]{--c:#d4a27a}
+:root[data-theme="dark"] .cat[data-c="2"]{--c:#6fcf97}:root[data-theme="dark"] .cat[data-c="3"]{--c:#f08a84}
+:root[data-theme="dark"] .cat[data-c="4"]{--c:#7db6dd}:root[data-theme="dark"] .cat[data-c="5"]{--c:#a9a2f0}
+:root[data-theme="dark"] .cat[data-c="6"],:root[data-theme="dark"] .cat[data-c="kurv"]{--c:#9db0a5}
+:root[data-theme="dark"] .cat h3 .cnt{color:#111a16}
+@media(max-width:600px){.summary{border-radius:var(--r)}.panel{padding:16px}.tabs{border-radius:16px}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="bar">
+      <div class="weeknav">
+        <button class="iconbtn" id="prev" aria-label="Forrige uge">‹</button>
+        <h1 id="wtitle">Uge</h1>
+        <button class="iconbtn" id="next" aria-label="Næste uge">›</button>
+        <button class="btn small ghost" id="today">I dag</button>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="suggest">Foreslå ugens aftensmad</button>
+        <button class="btn" id="clear" title="Fjerner ugens retter. Varer uden hak bliver på indkøbssedlen.">Ryd ugen</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </header>
+  <main id="main"></main>
+  <div class="modal" id="modal" hidden></div>
+</div>
+
+<script>
+"use strict";
+/* ---------- Opskrifter ---------- */
+const MB="https://mambeno.dk/opskrifter/", VR="https://www.valdemarsro.dk/";
+const SEED=[
+ {id:"m1",t:"Cremet pasta med salsiccia og mascarpone",u:MB+"max-15-min-cremet-pasta-med-salsiccia-og-mascarpone/",min:15,src:"Mambeno",ing:"300 g rigatonipasta\n300 g salsicciafars\n1 dåse hakkede tomater med hvidløg\n2 dl vand\n1 terning grøntsagsbouillon\n150 g mascarpone\nolivenolie\nsalt\npeber"},
+ {id:"m2",t:"Kødboller i tomatsauce med pasta og salat",u:MB+"max-15-min-oksekodboller-i-tomatsauce-med-pasta-hertil-salat/",min:15,src:"Mambeno",ing:"400 g pasta (penne)\n280 g kalvegrillsticks\n4 dl tomatsauce\n1 avocado\n2 tomater\n0,5 icebergsalat\n50 g parmesan\ndressing\nolivenolie\nsalt\npeber"},
+ {id:"m3",t:"Nemme karbonader med ris og karrysauce",u:MB+"max-15-min-nemme-krebinetter-med-ris-med-karrysauce-hertil-salat/",min:15,src:"Mambeno",ing:"300 g ris i kogepose\n440 g færdiglavede karbonader\n2 dl vand\n1 spsk karry\n1 terning hønsebouillon\n1 spsk majsstivelse\n2 dl piskefløde\n3 æbler\n50 g mandler\nsalat\ndressing\nolivenolie\nsalt\npeber"},
+ {id:"m4",t:"Mini frikadeller med ris, tomatsauce og stegt broccoli",u:MB+"max-15-min-mini-frikadeller-ris-tomatsauce-og-stegt-broccoli/",min:15,src:"Mambeno",ing:"300 g ris\n480 g færdige frikadeller\n1 broccoli\n10 g dukkah krydderimix\n140 g tomatpuré\n1 fed hvidløg\n0,5 spsk tørret oregano\n1 terning grøntsagsbouillon\n1,5 dl madlavningsfløde\n3 dl vand\nsalt\npeber\nolivenolie\nsukker"},
+ {id:"m5",t:"Lynhurtig karrysuppe med grøntsager og nudler",u:MB+"lynhurtig-karrysuppe-med-groentsager-og-nudler/",min:15,src:"Mambeno",ing:"2 fed hvidløg\n2 spsk karry\n500 g frossen grøntsagsbund\n7 dl kokosmælk\n5 dl vand\n2 terning grøntsagsbouillon\n2 spsk soya\n250 g nudler\n100 g peanuts\nolivenolie"},
+ {id:"m6",t:"Salsicciapasta med parmesan og tomatsalat",u:MB+"max-15-min-salsiccia-gryde-med-pasta-parmesanost-hertil-tomatsalat/",min:15,src:"Mambeno",ing:""},
+ {id:"m7",t:"Lynhurtige deller på rugbrød med grov remoulade",u:MB+"max-15-min-lynhurtige-deller-med-rugbrod-og-grov-remoulade/",min:15,src:"Mambeno",ing:""},
+ {id:"m8",t:"Karbonader med pasta i flødesauce og appelsiner",u:MB+"max-15-min-karbonader-med-pasta-i-flodesauce-og-revet-parmesan-hertil-appelsiner/",min:15,src:"Mambeno",ing:""},
+ {id:"m9",t:"Gratineret cafésandwich med ost og chorizo",u:MB+"gratineret-cafesandwich-med-ost-og-chorizo/",min:15,src:"Mambeno",ing:""},
+ {id:"m10",t:"Pasta med kylling i cremet ostesauce, melon og focaccia",u:MB+"max-15-min-kylling-i-fetacreme-og-pasta-hertil-melon-og-foccacia/",min:15,src:"Mambeno",ing:""},
+ {id:"m11",t:"Bagels med paneret kylling, gulerødder og hummus",u:MB+"max-15-min-bagels-med-paneret-kyllingekod-hertil-gulerodder-og-humus/",min:15,src:"Mambeno",ing:""},
+ {id:"m12",t:"Grillede koteletter med kartoffelsalat",u:MB+"max-15-min-grillede-koteletter-med-kartoffelsalat-hertil-salat/",min:15,src:"Mambeno",ing:""},
+ {id:"m13",t:"Pasta i cremet pestosauce med pinjekerner og rucola",u:MB+"max-15-min-pasta-i-cremet-pestosauce-med-ristede-pinjekerner-og-rucola/",min:15,src:"Mambeno",ing:""},
+ {id:"m14",t:"Pastasalat med kylling og croutoner",u:MB+"max-15-min-pastasalat-med-kylling-og-croutoner/",min:15,src:"Mambeno",ing:""},
+ {id:"m15",t:"Wok med grillost, grønt og forårsruller",u:MB+"max-15-min-wok-med-grillost-gront-og-forarsruller/",min:15,src:"Mambeno",ing:""},
+ {id:"m16",t:"Nem fiskepasta med børnevenlig mornaysauce",u:MB+"nem-fiskepasta-med-boernevenlig-mornaysauce/",min:25,src:"Mambeno",ing:""},
+ {id:"m17",t:"Pasta Alfredo med bacon",u:MB+"max-15-min-pasta-alfredo-med-bacon/",min:15,src:"Mambeno",ing:""},
+ {id:"m18",t:"Hurtig pastaret med hakket kylling i flødesauce",u:MB+"max-15-min-pasta-med-cremet-kyllingesauce-og-pinjekerner/",min:15,src:"Mambeno",ing:""},
+ {id:"v1",t:"Pasta med squash og hvidløg",u:VR+"pasta-med-squash/",min:15,src:"Valdemarsro",ing:"400 g pasta\n1 stk løg\n4 fed hvidløg\n1 stk squash\n0,5 dl piskefløde\n1 spsk olivenolie\nsalt\npeber\n50 g parmesan\n1 håndfuld basilikum"},
+ {id:"v2",t:"One pot pasta med bacon og kylling",u:VR+"one-pot-pasta-med-bacon-og-kylling/",min:25,src:"Valdemarsro",ing:"1 l grøntsagsbouillon\n2 stk kyllingebryst\n400 g pasta\n75 g bacon\n2 stk løg\n3 fed hvidløg\n100 g cherrytomater\n1 stk squash\n2 tsk tørret timian\n1 tsk tørret oregano\n1 dl piskefløde\nsalt\npeber\n50 g parmesan\n1 håndfuld basilikum"},
+ {id:"v3",t:"Spaghetti carbonara",u:VR+"carbonara_opskrift/",min:25,src:"Valdemarsro",ing:"140 g bacon\n1 tsk smør\n1 stk løg\n1 dl piskefløde\n3 stk æg\n100 g parmesan\npeber\n400 g spaghetti"},
+ {id:"v4",t:"Kylling med tomat, karry og kokos",u:VR+"kylling-karry-kokos/",min:25,src:"Valdemarsro",ing:"2 spsk karry\n300 g kyllingefilet\n2 stk rød peberfrugt\n50 g haricots verts\n4 stk tomater\n400 ml kokosmælk\n1 stk lime\n1 spsk olivenolie\nsalt\npeber\n3 dl basmatiris\n40 g cashewnødder\n1 håndfuld persille"},
+ {id:"v5",t:"Pølsegryde med grøntsager og pasta",u:VR+"poelsegryde/",min:30,src:"Valdemarsro",ing:"6 stk wienerpølser\n30 g chorizo\n1 stk løg\n3 fed hvidløg\n300 g squash\n2 stk gulerødder\n1 dl grøntsagsbouillon\n400 g hakkede tomater\n25 g tomatpuré\n1,5 dl piskefløde\n1 tsk tørret timian\n1 tsk sød paprika\n1 tsk tørret oregano\n50 g parmesan\nolivenolie\nsalt\npeber\n400 g pastaskruer\n1 håndfuld basilikum"},
+ {id:"v6",t:"Pita med kylling",u:VR+"pita-med-kylling/",min:30,src:"Valdemarsro",ing:"400 g kyllingefilet\n1 stk citron\n0,5 tsk røget paprika\n1 tsk sød paprika\n2 fed hvidløg\n1 tsk olivenolie\nsalt\npeber\n1 dl creme fraiche\n1 spsk mayonnaise\n50 g parmesan\n1 spsk pesto\n4 stk pitabrød\n100 g blandet salat\n100 g rucola\n0,5 stk agurk\n2 stk tomater"},
+ {id:"v7",t:"Fisketacos med torsk og mangosalsa",u:VR+"tacos-med-torsk/",min:30,src:"Valdemarsro",ing:"1 stk mango\n5 stk cherrytomater\n0,5 stk agurk\n1 stk forårsløg\n1 håndfuld koriander\n0,5 stk rød chili\n1 stk lime\n800 g torskefilet\n25 g rasp\n0,5 stk citron\n1 tsk mynte\nsalt\npeber\n8 stk tortillas\n60 g babyspinat\n2 stk avocado"},
+ {id:"v8",t:"Wok med kylling og grøntsager",u:VR+"wok-med-kylling/",min:30,src:"Valdemarsro",ing:"3 stk æg\n3 spsk vand\n400 g kyllingebryst\n1 spsk gul karrypasta\n1 stk løg\n1 tsk ingefær\n3 fed hvidløg\n200 g broccoli\n1 stk rød peberfrugt\n150 g gulerødder\n400 ml kokosmælk\n300 g nudler\n100 g babyspinat\n4 spsk sesamolie\nsalt\npeber\n3 stk forårsløg\n40 g cashewnødder\n1 håndfuld koriander"},
+ {id:"v9",t:"Kylling i paprikasauce med ris og grøntsager",u:VR+"kylling-i-paprikasauce/",min:30,src:"Valdemarsro",ing:"50 g hvedemel\n35 g smør\n3 dl grøntsagsbouillon\n2,5 dl piskefløde\n25 g tomatpuré\n3 fed hvidløg\n0,5 stk løg\n4 tsk sød paprika\n1 knivspids cayennepeber\n1 tsk brun farin\nsalt\npeber\n400 g kyllingefilet\n1 spsk olivenolie\n3 dl basmatiris\n100 g grønne bønner\n1 stk broccoli\n1 dl persille"},
+ {id:"v10",t:"Fiskefingre med kartofler og agurk",u:VR+"fiskefingre/",min:30,src:"Valdemarsro",ing:"1 dl rasp\n1 stk citron\n1 spsk persille\n2 stk æg\n50 g hvedemel\n500 g torskefilet\nsalt\npeber\n1 kg kartofler\n1 spsk olivenolie\n1 stk agurk\n50 g remoulade"},
+ {id:"v11",t:"Vegetar bolognese",u:VR+"vegetar-bolognese/",min:30,src:"Valdemarsro",ing:"1 stk løg\n2 fed hvidløg\n250 g champignon\n1 tsk tørret timian\n1 tsk røget paprika\n1 stk squash\n3 stk bladselleri\n75 g soltørrede tomater\n400 g hakkede tomater\n2 spsk rød balsamico\n50 g røde linser\n1 dl grøntsagsbouillon\n1 spsk rosmarin\nsalt\npeber\n1 tsk olivenolie\n400 g spaghetti\n2 spsk timian\n50 g parmesan"},
+ {id:"v12",t:"Fried rice med kylling",u:VR+"fried-rice-med-kylling/",min:30,src:"Valdemarsro",ing:"1 stk rødløg\n2 fed hvidløg\n400 g kyllingebryst\n6 dl ris\n1 spsk sukker\n1 spsk soja\n3 spsk fishsauce\n2 stk gulerødder\n1 stk tomat\n1 stk rød peberfrugt\n2 spsk sesamolie\n1 stk lime\n2 stk forårsløg\n1 håndfuld cashewnødder\n1 håndfuld koriander\n1 stk rød chili"},
+ {id:"v13",t:"Pasta med mørbrad i tomatflødesauce",u:VR+"pasta-med-moerbrad-i-tomatfloedesauce/",min:30,src:"Valdemarsro",ing:"70 g bacon\n500 g svinemørbrad\n1 spsk hvedemel\n1 stk løg\n2 fed hvidløg\n400 g hakkede tomater\n1 spsk tomatpuré\n1,5 dl piskefløde\n1 tsk tørret oregano\n1 tsk tørret timian\n400 g pasta\n80 g babyspinat\n3 spsk olivenolie\nsalt\npeber\n75 g parmesan\n2 stk frisk oregano"},
+ {id:"v14",t:"Nem kødsauce med grøntsager",u:VR+"nem-koedsauce-med-groentsager/",min:30,src:"Valdemarsro",ing:"400 g hakket oksekød\n1 stk løg\n4 fed hvidløg\n200 g gulerødder\n200 g squash\n400 g hakkede tomater\n30 g soltørrede tomater\n40 g tomatpuré\n2 tsk tørret oregano\n2 tsk tørret timian\n1 dl grøntsagsbouillon\n0,5 dl piskefløde\n1 spsk olivenolie\nsalt\npeber\n400 g pasta\n50 g parmesan\n4 stk frisk timian"},
+ {id:"v15",t:"Fiskefilet med tatarsauce og krydrede kartofler",u:VR+"fiskefilet-med-tatarsauce/",min:35,src:"Valdemarsro",ing:"1 kg kartofler\n2 spsk olivenolie\nflagesalt\n0,5 dl mayonnaise\n1 dl creme fraiche\n2 spsk kapers\n4 stk cornichoner\n1 tsk dijonsennep\n1 stk citron\n1 håndfuld dild\n1 håndfuld persille\n1 håndfuld purløg\nsalt\npeber\n8 stk rødspættefilet\n2 stk æg\n50 g hvedemel\n20 g smør\n1 stk agurk"},
+ {id:"v16",t:"One pot pasta med kødsovs",u:VR+"koedsovs-onepotpasta/",min:35,src:"Valdemarsro",ing:"50 g bacon\n400 g hakket oksekød\n350 g pasta\n2 stk løg\n800 g hakkede tomater\n2 stk gulerødder\n1 stk squash\n10 stk cherrytomater\n2 stk bladselleri\n2 spsk soltørrede tomater\n1 tsk tørret timian\n2 fed hvidløg\n2 spsk rød balsamico\n5 dl grøntsagsbouillon\n2 spsk olivenolie\nsalt\npeber\n50 g parmesan\n1 håndfuld timian"},
+ {id:"v17",t:"Lasagnesuppe",u:VR+"lasagnesuppe/",min:45,src:"Valdemarsro",ing:"2 fed hvidløg\n1 stk løg\n400 g hakket oksekød\n4 stk gulerødder\n4 stk bladselleri\n1 stk squash\n800 g hakkede tomater\n3 spsk tomatpuré\n2 dl grøntsagsbouillon\n4 stk lasagneplader\n1 spsk olivenolie\nsalt\npeber\n125 g mozzarella\n50 g parmesan\n1 håndfuld timian"},
+ {id:"v18",t:"Cheeseburgersuppe med grøntsager",u:VR+"cheeseburgersuppe-med-groentsager/",min:45,src:"Valdemarsro",ing:"75 g bacon\n1 stk løg\n400 g hakket oksekød\n2 tsk stødt spidskommen\n1 tsk røget paprika\n1 tsk sød paprika\n300 g spidskål\n200 g gulerødder\n200 g squash\n3 fed hvidløg\n100 g cherrytomater\n400 g hakkede tomater\n1 l grøntsagsbouillon\n100 g flødeost\n1 spsk olivenolie\nsalt\npeber\n200 g cheddar\n50 g cornichoner\n1 dl persille"},
+ {id:"v19",t:"Vegetar quesadillas med stegte bønner og cheddar",u:VR+"vegetar-quesadillas-med-stegte-boenner/",min:45,src:"Valdemarsro",ing:"1 stk løg\n2 fed hvidløg\n0,5 tsk chiliflager\n1 tsk stødt spidskommen\n1 tsk tørret oregano\n1 dåse sorte bønner\n150 g hakkede tomater\n3 spsk olivenolie\nsalt\npeber\n8 stk tortillas\n200 g cheddar\n100 g babyspinat\n1 håndfuld koriander"},
+ {id:"v20",t:"Fiskekager i bowl med kokosris og asiatisk mayo",u:VR+"fiskekager-i-bowl-med-ris-asiatisk-mayo-og-groent/",min:45,src:"Valdemarsro",ing:"10 g ingefær\n3 dl basmatiris\n400 ml kokosmælk\n1 dl vand\n0,5 tsk salt\n1 tsk sesamolie\n500 g torskefilet\n50 g pankorasp\n2 spsk rød karrypasta\n1 tsk ingefær\n1 fed hvidløg\n1 spsk fishsauce\n2 stk æg\n1 stk forårsløg\n1 tsk salt\n400 g pak choi\n2 stk gulerødder\n1 stk squash\n2 fed hvidløg\n1 tsk soja\npeber\n2 spsk sesamolie\n75 g mayonnaise\n1 tsk fishsauce\n1 fed hvidløg\n1 tsk ingefær\n1 stk lime\n20 g sesamfrø\n1 håndfuld persille"},
+ {id:"e1",t:"Pølsepasta med tomatsauce",u:"",min:20,src:"Forslag",ing:"300 g pasta\n6 stk wienerpølser\n1 dåse hakkede tomater\n2 stk gulerødder\n1 stk løg\n2 spsk tomatpuré\nolivenolie\nsalt\npeber"},
+ {id:"e2",t:"Kyllingequesadillas med agurk",u:"",min:20,src:"Forslag",ing:"4 stk tortillas\n300 g kyllingebryst\n150 g revet ost\n1 stk peberfrugt\n2 dl creme fraiche\n1 stk agurk\nolivenolie\nsalt"},
+ {id:"e3",t:"Æggekage med bacon og tomat",u:"",min:20,src:"Forslag",ing:"8 stk æg\n100 g bacon\n2 stk tomater\n1 dl mælk\nsmør\nsalt\npeber"},
+ {id:"e4",t:"Tacos med hakket oksekød",u:"",min:25,src:"Forslag",ing:"400 g hakket oksekød\n1 pk tacokrydderi\n8 stk tacoskaller\n0,5 icebergsalat\n2 stk tomater\n150 g revet ost\n2 dl creme fraiche\n1 dåse majs"},
+ {id:"e5",t:"Fiskefilet med kartoffelmos og ærter",u:"",min:30,src:"Forslag",ing:"500 g paneret fiskefilet\n1 kg kartofler\n2 dl mælk\n1 spsk smør\n300 g frosne ærter\n1 stk citron\n1 glas remoulade\nsalt"},
+ {id:"e6",t:"Kyllingenuggets med ris og grøntsagsstave",u:"",min:30,src:"Forslag",ing:"500 g kyllingebryst\n2 stk æg\n1 dl rasp\n300 g ris\n1 stk agurk\n2 stk gulerødder\nolivenolie\nsalt"},
+ {id:"e7",t:"Spaghetti med kødsovs",u:"",min:30,src:"Forslag",ing:"400 g spaghetti\n400 g hakket oksekød\n1 dåse hakkede tomater\n1 stk løg\n2 stk gulerødder\n2 spsk tomatpuré\n50 g parmesan\nolivenolie\nsalt\npeber"}
+];
+const DAYS=["Mandag","Tirsdag","Onsdag","Torsdag","Fredag","Lørdag","Søndag"];
+const MON=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
+
+/* ---------- Tilbud (hentet fra etilbudsavis.dk den 2. dec 2026) ---------- */
+/* Rækkefølge = prioritet for varer uden pris: Rema 1000, Netto, SuperBrugsen, Kvickly, Meny (365discount sidst) */
+const ALLSTORES=["Rema 1000","Netto","SuperBrugsen","Kvickly","Meny","365discount"];
+/* Brugerens valg og prioritet (fanen Butikker); standard er rækkefølgen ovenfor */
+const knownStores=()=>[...ALLSTORES,...((S.prefs&&S.prefs.custom)||[]).filter(s=>!ALLSTORES.includes(s))];
+const prefStores=()=>{const kn=knownStores();const p=((S.prefs&&S.prefs.stores)||[]).filter((s,i,a)=>kn.includes(s)&&a.indexOf(s)===i);return p.length?p:ALLSTORES.slice()};
+/* Er den ønskede indkøbsdag efter butikkens seneste avis, bruges den seneste avis */
+const MAXTO={};
+function eff(store,date){
+  if(!(store in MAXTO)){let m="";OFF.forEach(o=>{if(o.store===store&&o.to>m)m=o.to});
+    if(PR&&PR.stores[store])Object.values(PR.stores[store]).forEach(e=>[e.c,...(e.up||[])].forEach(x=>{if(x&&x.t>m)m=x.t}));MAXTO[store]=m}
+  const m=MAXTO[store];return m&&date>m?m:date}
+let OFFER_FROM="2026-11-25", OFFER_TO="2026-12-12", OFFER_FETCHED="2. dec 2026";
+/* offers.json opdateres hver nat kl. 01.00 af en planlagt opgave. Findes filen, erstatter den tilbudslisten herunder. */
+let OFFMETA={stores:{}};
+/* Adresse til en offers.json, som et natligt GitHub-job opdaterer (uden Claude). Kun GitHub-adresser tillades. */
+const FEEDOK=/^https:\/\/(raw\.githubusercontent\.com|[a-z0-9-]+\.github\.io)\/[^\s]+\.json$/i;
+/* Indbygget adresse til det natlige GitHub-job. Bruges, medmindre man selv har valgt en anden adresse i fanen Butikker. */
+const DEFAULT_FEED="https://raw.githubusercontent.com/oONillerOo/madplan-tilbud/main/offers.json";
+let OFFSRC="fil",FEED=DEFAULT_FEED;try{const f=localStorage.getItem("madplan-feed");if(f&&FEEDOK.test(f))FEED=f}catch(e){}
+async function loadOffers(){
+  try{let j=null;
+    OFFSRC="fil";
+    if(FEED){try{const r=await fetch(FEED+(FEED.includes("?")?"&":"?")+"t="+Date.now());if(r.ok){j=await r.json();if(j&&Array.isArray(j.entries)&&j.entries.length)OFFSRC="feed";else j=null}}catch(e){}}
+    if(!j)j=await getJSON("offers.json");
+    if(Array.isArray(j.entries)&&j.entries.length){
+      OFF.length=0;j.entries.forEach(e=>OFF.push(e));OFFMETA={stores:j.stores||{},fetched:j.fetched};
+      Object.keys(MAXTO).forEach(k=>delete MAXTO[k]);
+      OFFER_FROM=OFF.reduce((m,o)=>o.from<m?o.from:m,"9999");OFFER_TO=OFF.reduce((m,o)=>o.to>m?o.to:m,"0000");
+      if(j.fetched){const [y,mo,d]=j.fetched.split("-");OFFER_FETCHED=(+d)+". "+["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"][+mo-1]+" "+y}
+    }}catch(e){}
+}
+/* SuperBrugsen og Kvickly har samme tilbudsavis (Coop). Tilbud gælder begge, og de tæller som én butik. */
+const COOP=["SuperBrugsen","Kvickly"];
+const same=(a,b)=>a===b||(COOP.includes(a)&&COOP.includes(b));
+const hasPaper=s=>COOP.includes(s)?COOP.some(c=>OFFMETA.stores[c]||OFF.some(o=>o.store===c)||(PR&&PR.stores&&PR.stores[c])):!!(OFFMETA.stores[s]||OFF.some(o=>o.store===s)||(PR&&PR.stores&&PR.stores[s]));
+/* g = vare-gruppe. ref = skønnet normalpris pr. enhed (kr/kg, kr/l, kr/stk, kr/dåse). Er ikke en målt pris. */
+const G=[
+ {id:"okse",re:/hakket oksekød|hakket okse/i,u:"kg",ref:110,t:"hakket oksekød"},
+ {id:"kylling",re:/kyllingebryst|kyllingefilet/i,u:"kg",ref:85,stkKg:.2,t:"kyllingebryst"},
+ {id:"frik",re:/frikadeller|karbonader/i,u:"kg",ref:80,t:"frikadeller"},
+ {id:"bacon",re:/^bacon/i,u:"kg",ref:120,t:"bacon"},
+ {id:"pølse",re:/pølser/i,u:"kg",ref:70,stkKg:.05,t:"pølser"},
+ {id:"salsiccia",re:/salsiccia/i,u:"kg",ref:140,t:"salsiccia"},
+ {id:"fisk",re:/fiskefilet/i,u:"kg",ref:95,t:"paneret fisk"},
+ {id:"æg",re:/^æg$/i,u:"stk",ref:2.3,t:"æg"},
+ {id:"fløde",re:/piskefløde|madlavningsfløde/i,u:"l",ref:45,t:"fløde"},
+ {id:"cf",re:/creme ?fraiche/i,u:"kg",ref:56,t:"creme fraiche"},
+ {id:"ost",re:/revet ost|cheddar|mozzarella/i,u:"kg",ref:110,t:"revet ost"},
+ {id:"tomat",re:/hakkede tomater/i,u:"dåse",ref:9,t:"hakkede tomater"},
+ {id:"gulerod",re:/^gulerødder/i,u:"kg",ref:15,stkKg:.1,t:"gulerødder"},
+ {id:"kartof",re:/^kartofler/i,u:"kg",ref:12,t:"kartofler"},
+ {id:"avocado",re:/^avocado/i,u:"stk",ref:11,t:"avocado"},
+ {id:"mørbrad",re:/svinemørbrad/i,u:"kg",ref:95,t:"svinemørbrad"},
+ {id:"flødeost",re:/flødeost/i,u:"kg",ref:75,t:"flødeost"}
+];
+const OFF=[];
+function O(stores,g,label,price,amt,from,to){(Array.isArray(stores)?stores:[stores]).forEach(s=>OFF.push({store:s,g,label,price,amt,from:"2026-"+from,to:"2026-"+to}))}
+const BK=["SuperBrugsen","Kvickly"];
+O("Netto","okse","Hakket okse 8–12 %, 400 g",35,.4,"11-28","12-04");
+O(BK,"okse","Coop hakket okse 14–18 %, 400 g",25,.4,"12-04","12-10");
+O("Netto","kylling","Kyllingebryst/inderfilet, 900–1000 g",69,.95,"11-28","12-04");
+O("Netto","kylling","Kyllingebryst/inderfilet, 1000 g",69,1,"12-05","12-11");
+O("SuperBrugsen","kylling","Rose kyllingebryst, 1–2 kg",69,1.5,"12-04","12-10");
+O("Kvickly","kylling","Rose kyllingebryst, 1–2 kg",75,1.5,"11-27","12-10");
+O("365discount","kylling","Xtra kyllingebryst/inderfilet, 0,8–1,5 kg",55,1.15,"12-03","12-09");
+O("Rema 1000","frik","Middagsfrikadeller, 480 g",25,.48,"11-29","12-05");
+O("Netto","bacon","Egelykke baconskiver, 300 g",19,.3,"11-28","12-04");
+O("Rema 1000","bacon","Steff Houlberg baconskiver, 100 g",5,.1,"11-29","12-05");
+O("Netto","pølse","Langelænder storkøbspølser, 560–630 g",35,.6,"11-27","12-04");
+O("Rema 1000","pølse","Frilandsgris pølser, 375 g",25,.375,"11-28","12-05");
+O("Meny","pølse","Steff Houlberg pølser, 300–450 g",24.95,.375,"12-04","12-10");
+O("Netto","salsiccia","Princip salsiccia, 200 g",25,.2,"11-27","12-04");
+O(BK,"fisk","Fiskefileter (frost), 400 g",25,.4,"11-27","12-03");
+O("365discount","fisk","Fiskefileter (frost), 200–400 g",25,.3,"11-26","12-02");
+O("Netto","fisk","Fiskedisken paneret fisk, 400 g",12,.4,"12-05","12-11");
+O("Netto","æg","Dava skrabeæg, 8 stk",10,8,"12-05","12-11");
+O("Netto","fløde","AMA madlavningsfløde, 330 ml",8,.33,"11-28","12-04");
+O("Meny","fløde","Cremefine, 250 ml",10,.25,"11-27","12-03");
+O("365discount","fløde","Cremefine, 250 ml",10,.25,"12-03","12-09");
+O("Rema 1000","fløde","Cremefine, 250 ml",9,.25,"12-06","12-12");
+O("Rema 1000","cf","Karolines Køkken creme fraiche 18 %, 250 g",12,.25,"11-29","12-05");
+O("365discount","cf","Coop creme fraiche, 500 g",15,.5,"12-03","12-09");
+O(BK.concat("Meny"),"ost","Revet ost, 150–200 g",14,.175,"12-03","12-10");
+O("365discount","ost","Coop revet ost, 150–200 g",14,.175,"11-25","12-02");
+O("365discount","tomat","Øko hakkede tomater, 400 g",7,1,"11-26","12-02");
+O("Netto","gulerod","Danske gulerødder, 1 kg",5,1,"11-28","12-04");
+O("Rema 1000","kartof","Danske kartofler, 2 kg",10,2,"11-29","12-05");
+O(BK,"kartof","Storøhage kartofler, 2 kg",12,2,"11-27","12-03");
+O("365discount","kartof","Coop kartofler, 2 kg",10,2,"12-03","12-09");
+O("Meny","avocado","Spiseklar avocado, 3 stk",22,3,"11-27","12-03");
+O("365discount","avocado","Modne avocado, 3 stk",20,3,"12-03","12-09");
+O("Netto","avocado","ØGO økologisk avocado, 3 stk",25,3,"12-05","12-11");
+O("Netto","mørbrad","Dansk svinemørbrad, 1,1–1,45 kg",89,1.275,"12-04","12-11");
+O("365discount","mørbrad","Coop mørbrad af gris, 1,9–2,5 kg",99,2.2,"11-26","12-02");
+O("Netto","flødeost","Buko flødeost, 200 g",10,.2,"11-28","12-04");
+O("365discount","flødeost","Coop flødeost, 200 g",10,.2,"11-29","12-02");
+
+/* ---------- Tilstand ---------- */
+let S={weeks:{},custom:[],ov:{}};   // weeks[key]={days:[{t,r,long}],have:{},done:{},extra:[]}; ov[id]={u,min,ing,hidden}
+let cur=null, tab="plan", editId=null, dbDoc=null, saveT=null, saveState="";
+let mode="plan", shopDate=null, maxStores=2;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayIso=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const up=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return{y,w}}
+const wkey=o=>o.y+"-W"+String(o.w).padStart(2,"0");
+function monday(o){const j4=new Date(Date.UTC(o.y,0,4));const n=j4.getUTCDay()||7;const m=new Date(j4);m.setUTCDate(j4.getUTCDate()-n+1+(o.w-1)*7);return new Date(m.getUTCFullYear(),m.getUTCMonth(),m.getUTCDate())}
+function shift(o,k){const m=monday(o);m.setDate(m.getDate()+7*k);return isoWeek(m)}
+const fmt=d=>d.getDate()+". "+MON[d.getMonth()];
+function week(k){if(!S.weeks[k])S.weeks[k]={days:DAYS.map(()=>({t:"r",r:null,long:false})),have:{},done:{},extra:[]};const w=S.weeks[k];w.done=w.done||{};return w}
+
+/* Kartotek: egne forslag + Valdemarsro + hele Mambeno (hentes fra mambeno.json) + brugerens egne */
+let STEPS={}, MBR=[], EXR=[], EXSTATE="", MBSTATE="henter", RC=null, RMAP=null;
+const LEGACY=Object.fromEntries(SEED.filter(r=>/^m\d+$/.test(r.id)).map(r=>[r.id,"mb:"+r.u.replace(MB,"").replace(/\/$/,"")]));
+function recipes(){
+  if(RC)return RC;
+  const seed=SEED.filter(r=>!/^m\d+$/.test(r.id)).map(r=>({...r,k:true,dinner:true,steps:STEPS[r.id]||r.steps||""}));
+  const all=seed.concat(MBR,EXR).map(r=>{const o=S.ov[r.id]||{};return{...r,u:o.u??r.u,min:o.min??r.min,ing:o.ing??r.ing,pers:+(o.pers??r.pers)||4,hidden:!!o.hidden}});
+  RC=all.concat(S.custom.map(c=>({...c,pers:+c.pers||4,custom:true,k:c.k!==false,dinner:true}))).filter(r=>!r.hidden);
+  RMAP=new Map(RC.map(r=>[r.id,r]));
+  return RC;
+}
+const byId=id=>{recipes();return RMAP.get(id)||RMAP.get(LEGACY[id])};
+function fixLegacy(){Object.values(S.weeks).forEach(w=>w.days.forEach(d=>{if(d.r&&LEGACY[d.r])d.r=LEGACY[d.r]}))}
+/* Datafiler: indlejret i den selvstændige udgave (window.__DATA), ellers hentet ved siden af siden */
+async function getJSON(n){if(window.__DATA&&window.__DATA[n])return window.__DATA[n];const r=await fetch(n);if(!r.ok)throw 0;return r.json()}
+/* Opskrifter fra de sider, man selv har tilføjet. Natjobbet henter dem og skriver recipes.json ved siden af offers.json. */
+async function loadExtra(){
+  let a=null;
+  if(FEED){try{const r=await fetch(FEED.replace(/[^\/?]*(\?.*)?$/,"recipes.json")+"?t="+Date.now());if(r.ok){a=await r.json();EXSTATE="feed"}}catch(e){}}
+  if(!Array.isArray(a)){try{a=await getJSON("recipes.json");EXSTATE="fil"}catch(e){a=[];EXSTATE=""}}
+  EXR=(Array.isArray(a)?a:[]).filter(o=>o&&o.i&&o.t&&o.g).map(o=>({id:"ex:"+o.i,t:String(o.t),u:/^https?:\/\//.test(o.u||"")?o.u:"",min:+o.m||45,src:String(o.s||"Egne sider"),ing:String(o.g),steps:String(o.p||""),k:!!o.k,dinner:!!o.c}));
+  RC=null;
+}
+async function loadMambeno(){
+  try{const a=await getJSON("mambeno.json");
+    let st={};try{st=await getJSON("steps.json")}catch(e){}
+    STEPS=st;
+    MBR=a.map(o=>({id:"mb:"+o.i,t:o.t,u:"https://mambeno.dk/opskrifter/"+o.i+"/",min:o.m,src:"Mambeno",ing:o.g,steps:st[o.i]||"",k:!!o.k,dinner:!!o.c}));MBSTATE="ok"}
+  catch(e){MBSTATE="fejl"}
+  RC=null;fixLegacy();
+}
+
+/* ---------- Ingredienser ---------- */
+const UNITS={g:"g",kg:"kg",dl:"dl",l:"l",ml:"ml",spsk:"spsk",tsk:"tsk",stk:"stk",dåse:"dåse",dåser:"dåse",fed:"fed",pk:"pk",glas:"glas",terning:"terning",terninger:"terning",bundt:"bundt",skiver:"skiver"};
+function parseIng(text){
+  return String(text||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+    const m=l.match(/^(\d+(?:[.,]\d+)?)\s*([A-Za-zæøåÆØÅ]+)?\s+(.+)$/);
+    if(m){const q=parseFloat(m[1].replace(",","."));const u=UNITS[(m[2]||"").toLowerCase()];
+      if(u)return{q,u,n:m[3]};
+      return{q,u:"",n:((m[2]||"")+" "+m[3]).trim()};}
+    return{q:null,u:"",n:l};
+  });
+}
+const BASIC=/^(salt|flagesalt|peber|olivenolie|sukker|smør|dressing|olie|sesamolie|hvedemel|brun farin|soja|soya|karry|sød paprika|røget paprika|stødt spidskommen|tørret .+|vand)$/i;
+/* Rækkefølge i butikken: brød, konserves, grøntsager, kød, frost, køl */
+const ORDER=["Brød","Konserves og tørvarer","Grøntsager","Kød og fisk","Frostvarer","Kølevarer","Øvrigt"];
+const CATS=[
+ ["Konserves og tørvarer",/(hakkede tomater|flåede tomater|soltørrede|tomatpuré|tomatsauce|pastasauce|passata|bouillon|kokosmælk|havremælk|mandelmælk|sojamælk|fishsauce|fiskesauce|sauce|pickles|peanutbutter|cornflakes|hvidvin|bagepapir|fryseposer|spyd|spisepinde|bambusmåtte|dipmix|dåse|konserves)/i],
+ ["Frostvarer",/(frost|frosne|frossen|grøntsagsbund|grøntsagsblanding|fiskefinger|fiskefilet|fiskepinde|bladspinat|pommes frites|falafel|forårsruller|wings)/i],
+ ["Brød",/(brød|tortilla|wrap|focaccia|bagel|bolle|tacoskaller|pizzabund|flatbread|toast|baguette|rundstykke|ciabatta|lasagneplader|flute|pizzadej|tarteletter|tærtedej)/i],
+ ["Grøntsager",/(tomat|gulerød|agurk|løg|hvidløg|broccoli|blomkål|peberfrugt|avocado|salat|spinat|kål|squash|aubergine|kartof|porre|selleri|champignon|svampe|majs|ærter|rødbede|pastinak|græskar|rucola|basilikum|persille|koriander|dild|purløg|mynte|timian|rosmarin|ingefær|chili|citron|lime|æble|appelsin|banan|mango|vindrue|melon|jordbær|blåbær|bær|frugt|pære|ananas|kiwi|forårsløg|radise|asparges|haricots|grønne bønner|peberrod|salvie|fennikel|jordskok|bambusskud|rabarber|blommer|ferskner|nektarin|bønnespirer|guacamole|abrikos|svesker)/i],
+ ["Kød og fisk",/(kød|frikadel|fars|salsiccia|karbonad|kylling|kalkun|bacon|pølse|skinke|flæsk|svine|okse|lam|fisk|laks|torsk|rødspætte|sej|tun|rejer|medister|koteletter|bøf|steg|mørbrad|schnitzel|chorizo|spegepølse|pålæg|leverpostej|nuggets|andebryst|hakket)/i],
+ ["Kølevarer",/(mælk|fløde|ost|smør|æg|yoghurt|skyr|creme|fraiche|mascarpone|parmesan|mozzarella|feta|ricotta|kvark|hytteost|margarine|kefir|tofu|kærnemælk|ymer|rømme|hummus|aioli|tzatziki|pepperoni|burrata|gær)/i],
+ ["Konserves og tørvarer",/(pasta|spaghetti|penne|fusilli|rigatoni|nudler|ris$|^ris|bulgur|couscous|quinoa|linser|bønner|kikærter|mel$|^mel|rasp|havregryn|sukker|honning|olie|eddike|soja|soya|sennep|ketchup|mayonnaise|remoulade|pesto|kapers|cornichon|oliven|nødder|mandler|peanuts|cashew|kerner|sesam|rosiner|chokolade|kakao|salt|peber|krydder|paprika|spidskommen|karry|kanel|oregano|timian|bagepulver|vand|tørret|dressing|sirup|marmelade|sylt|knækbrød|müsli|gryn|vanilje|majsstivelse|dukkah)/i]
+];
+function catOf(n){if(BASIC.test(n))return"Konserves og tørvarer";for(const[c,re]of CATS)if(re.test(n))return c;return"Øvrigt"}
+const num=q=>(Math.round(q*100)/100).toString().replace(".",",");
+/* Personer: standard 4. Mængder ganges med (dagens personer / opskriftens personer) og rundes pænt af */
+const DEFP=4,persOf=d=>Math.min(30,Math.max(1,+(d&&d.pers)||DEFP));
+function scaleQ(q,u,f){
+  if(q==null||f===1)return q;const v=q*f;
+  if(u==="g"||u==="ml")return v>=100?Math.round(v/10)*10:Math.max(5,Math.round(v/5)*5);
+  if(u==="kg"||u==="l"||u==="dl")return Math.max(.1,Math.round(v*10)/10);
+  return Math.max(.5,Math.round(v*2)/2);
+}
+const scaled=(r,pers)=>{const f=pers/(r.pers||DEFP);return parseIng(r.ing).map(i=>({...i,q:scaleQ(i.q,i.u,f)}))};
+function shopping(k){
+  const w=week(k),map=new Map(),missing=[];
+  w.days.forEach(d=>{
+    if(d.t!=="r"||!d.r)return;const r=byId(d.r);if(!r)return;
+    const list=scaled(r,persOf(d));if(!list.length){if(!missing.includes(r))missing.push(r);return}
+    list.forEach(i=>{const key=i.n.toLowerCase()+"|"+i.u;let e=map.get(key);
+      if(!e){e={key,n:i.n,u:i.u,q:i.q,src:[]};map.set(key,e)}else if(i.q!=null)e.q=(e.q||0)+i.q;
+      if(!e.src.includes(r.t))e.src.push(r.t)});
+  });
+  (w.keep||[]).forEach(x=>{let e=map.get(x.key);
+    if(!e){map.set(x.key,{key:x.key,n:x.n,u:x.u,q:x.q,src:(x.src||[]).slice()})}
+    else{if(x.q!=null)e.q=(e.q||0)+x.q;(x.src||[]).forEach(t=>{if(!e.src.includes(t))e.src.push(t)})}});
+  w.extra.forEach((x,ix)=>{const o=typeof x==="string"?{n:x,s:null}:x;map.set("x|"+ix,{key:"x|"+ix,n:o.n,u:"",q:null,src:[],extra:ix,xs:o.s})});
+  w.gone=w.gone||{};
+  const items=[...map.values()].filter(e=>!w.gone[e.key]).map(e=>({...e,cat:catOf(e.n),have:!!w.have[e.key],done:!!w.done[e.key]}));
+  return{items,missing};
+}
+
+/* Ryd liste: afkrydsede varer fjernes, varer uden hak bliver stående */
+function dropChecked(w,items){
+  const drop=new Set(items.filter(i=>(i.have||i.done)&&i.extra!=null).map(i=>i.extra));
+  w.extra=w.extra.filter((x,ix)=>!drop.has(ix));
+  w.gone=w.gone||{};
+  items.filter(i=>(i.have||i.done)&&i.extra==null).forEach(i=>{w.gone[i.key]=true});
+  w.keep=(w.keep||[]).filter(x=>!w.gone[x.key]);
+  w.have={};w.done={};
+}
+function clearList(k){const w=week(k);dropChecked(w,shopping(k).items)}
+/* Slet markerede (Handl): kun varer med flueben i kurven slettes. Andre hak bevares. */
+function deleteMarked(k){
+  const w=week(k),del=shopping(k).items.filter(i=>i.done&&!i.have);
+  const xs=new Set(del.filter(i=>i.extra!=null).map(i=>i.extra));
+  w.gone=w.gone||{};
+  del.filter(i=>i.extra==null).forEach(i=>{w.gone[i.key]=true;delete w.done[i.key]});
+  w.keep=(w.keep||[]).filter(x=>!w.gone[x.key]);
+  const mv=o=>{const n={};Object.keys(o||{}).forEach(key=>{const m=/^x\|(\d+)$/.exec(key);
+    if(!m){n[key]=o[key];return}const ix=+m[1];if(xs.has(ix))return;
+    let sh=0;xs.forEach(d=>{if(d<ix)sh++});n["x|"+(ix-sh)]=o[key]});return n};
+  w.have=mv(w.have);w.done=mv(w.done);
+  w.extra=w.extra.filter((x,ix)=>!xs.has(ix));
+  return del.length;
+}
+/* Ryd ugen: retterne fjernes, men varer uden hak bliver på indkøbssedlen */
+function clearWeek(k){
+  const w=week(k),before=shopping(k).items;
+  const keep=before.filter(i=>!i.have&&!i.done&&i.extra==null).map(i=>({key:i.key,n:i.n,u:i.u,q:i.q,src:i.src.slice()}));
+  w.days.forEach((d,j)=>{if(!isPast(j))d.r=null});
+  w.keep=[];
+  const left=new Set();
+  w.days.forEach(d=>{if(d.t!=="r"||!d.r)return;const r=byId(d.r);if(r)parseIng(r.ing).forEach(i=>left.add(i.n.toLowerCase()+"|"+i.u))});
+  w.keep=keep.filter(x=>!left.has(x.key));
+  dropChecked(w,before.filter(i=>i.extra!=null||left.has(i.key)));
+}
+
+/* ---------- Tilbudsmotor: højst 2 butikker ---------- */
+const groupOf=n=>G.find(g=>g.re.test(n));
+function need(i,g){const q=i.q,u=i.u;if(q==null)return null;
+  if(g.u==="kg"){if(u==="g")return q/1000;if(u==="kg")return q;if(u==="dl")return q/10;if(u==="ml")return q/1000;if(u==="l")return q;if(u==="stk"&&g.stkKg)return q*g.stkKg;return null}
+  if(g.u==="l"){if(u==="dl")return q/10;if(u==="l")return q;if(u==="ml")return q/1000;return null}
+  if(g.u==="stk")return(u==="stk"||u==="")?q:null;
+  if(g.u==="dåse"){if(u==="dåse")return q;if(u==="g")return q/400;return null}
+  return null}
+function optimise(items,date,maxN){
+  const sav=items.map(i=>{const out={};const g=groupOf(i.n);if(!g)return out;const n=need(i,g);if(!n)return out;
+    OFF.filter(o=>o.g===g.id&&o.from<=eff(o.store,date)&&eff(o.store,date)<=o.to).forEach(o=>{const s=(g.ref-o.price/o.amt)*n;
+      if(s>=0.5&&(!out[o.store]||s>out[o.store].s))out[o.store]={s,o}});
+    /* samme avis: det bedste Coop-tilbud gælder både SuperBrugsen og Kvickly */
+    const cb=COOP.map(c=>out[c]).filter(Boolean).sort((a,b)=>b.s-a.s)[0];if(cb)COOP.forEach(c=>{out[c]=cb});
+    return out});
+  const PS=prefStores();
+  const combos=[];PS.forEach((a,x)=>{combos.push([a]);if(maxN>1)PS.forEach((b,y)=>{if(y>x&&!same(a,b))combos.push([a,b])})});
+  let best={total:0,combo:[]};
+  combos.forEach(c=>{const t=sav.reduce((acc,o)=>acc+Math.max(0,...c.map(s=>o[s]?o[s].s:0)),0);
+    if(t>best.total+.01||(Math.abs(t-best.total)<=.01&&t>0&&c.length<best.combo.length))best={total:t,combo:c}});
+  const assign=items.map((i,ix)=>{let b=null;best.combo.forEach(s=>{const e=sav[ix][s];if(e&&(!b||e.s>b.s))b={store:s,s:e.s,o:e.o}});return b});
+  /* varer uden pris købes i den højest prioriterede af de valgte butikker; uden tilbud overhovedet: Rema 1000 */
+  const primary=best.combo.length?best.combo.slice().sort((x,y)=>PS.indexOf(x)-PS.indexOf(y))[0]:PS[0];
+  return{combo:best.combo,total:best.total,primary,assign};
+}
+
+/* ---------- Valg af retter ---------- */
+function usedIn(k){const w=S.weeks[k];return new Set(w?w.days.filter(d=>d.t==="r"&&d.r).map(d=>d.r):[])}
+function lastUsed(id,k){let best=null;for(const wk of Object.keys(S.weeks)){if(wk===k)continue;if(usedIn(wk).has(id)&&(best==null||wk>best))best=wk}return best}
+function blocked(){return new Set([...usedIn(wkey(shift(cur,-1))),...usedIn(wkey(shift(cur,1)))])}
+/* Forslag vælger kun børnevenlige aftensmadsretter med ingredienser; «Vælg selv» kan vælge alt i kartoteket */
+const normT=t=>t.toLowerCase().replace(/[^a-zæøå0-9]+/g," ").trim();
+function dayIso(i){const d=new Date(monday(cur));d.setDate(d.getDate()+i);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+const isPast=i=>dayIso(i)<todayIso();
+/* udelukker valgte retter i ugen, retter fra ugen før og efter, og retter med samme titel som en af dem */
+function eligible(k,exclude,long){const bl=blocked();
+  const titles=new Set([...bl,...exclude].map(id=>byId(id)).filter(Boolean).map(r=>normT(r.t)));
+  return recipes().filter(r=>r.dinner&&r.k&&r.ing.trim()&&(long||r.min<=30)&&!bl.has(r.id)&&!exclude.has(r.id)&&!titles.has(normT(r.t)))}
+/* Hovedingrediens pr. dag: opskriftens ingredienser eller titel skal matche */
+const MAIN=[["kylling","Kylling",/kylling/],["oksekoed","Hakket oksekød",/oksekød|hakket (okse|kalv)/],["svin","Svinekød og flæsk",/svine|flæsk|medister|mørbrad|skinke|nakkefilet/],["fisk","Fisk og skaldyr",/laks|torsk|\bfisk|rejer|\bsej\b|rødspætte|fiskefilet|fiskefrikadelle/],["pasta","Pasta",/pasta|spaghetti|penne|fusilli|rigatoni|tagliatelle|lasagne|makaroni|fettuccine/],["kartofler","Kartofler",/kartof|kartoffel/],["ris","Ris",/\bris\b|basmati|jasmin/],["nudler","Nudler",/nudler|nudel/],["polser","Pølser",/pølse/],["frikadeller","Frikadeller",{test:t=>/frikadelle|karbonade|kødboller/.test(t.replace(/(fiske?|lakse?|torske?|kyllinge?|grøntsags|vegetar|bønne)frikadelle/g,""))}],["aeg","Æg",/\bæg\b|omelet|æggekage/],["wraps","Tortilla og wraps",/tortilla|wrap|taco|fajita/],["bacon","Bacon",/bacon/],["vegetar","Vegetarisk (ingen kød eller fisk)",null]];
+const MEAT=/kylling|oksekød|hakket|svine|flæsk|medister|mørbrad|skinke|nakkefilet|laks|torsk|fisk|rejer|sej|rødspætte|pølse|frikadelle|bacon|kød|tun\b|kalv|lam\b|and\b|bøf/;
+function matchMain(r,key){
+  if(!key)return true;const m=MAIN.find(x=>x[0]===key);if(!m)return true;
+  const txt=(r.t+"\n"+r.ing).toLowerCase();
+  return m[2]?m[2].test(txt):!MEAT.test(txt);
+}
+function pick(k,exclude,long,main){
+  let pool=eligible(k,exclude,long).filter(r=>matchMain(r,main));if(!pool.length)return null;
+  if(long){const over=pool.filter(r=>r.min>30);if(over.length)pool=over}   // dage med ekstra tid får de længere retter først
+  const lu=r=>lastUsed(r.id,k)||"";
+  pool.sort((a,b)=>lu(a)<lu(b)?-1:lu(a)>lu(b)?1:0);
+  const lo=pool.filter(r=>lu(r)===lu(pool[0]));
+  return lo[Math.floor(Math.random()*lo.length)].id;
+}
+
+/* ---------- Gem ---------- */
+let readOnly=false,remoteJson=null;
+function persist(){
+  if(readOnly){   /* kun læseadgang: ændringen kan ikke gemmes, så vis igen det delte indhold */
+    try{if(remoteJson)S=Object.assign({weeks:{},custom:[],ov:{}},JSON.parse(remoteJson))}catch(e){}
+    RC=null;setStatus("Du har kun læseadgang. Ændringen blev ikke gemt.");render();return}
+  RC=null;
+  try{localStorage.setItem("madplan-state",JSON.stringify(S))}catch(e){}
+  if(!dbDoc&&!SYNC){setStatus("Gemt kun i denne browser. Ikke delt med andre.");return}
+  setStatus("Gemmer…");clearTimeout(saveT);dirty=true;
+  saveT=setTimeout(async()=>{try{const at=Date.now();lastSeen=at;const p={json:JSON.stringify(S),at,by:CLIENT};
+    const jobs=[];if(dbDoc)jobs.push(dbDoc.set(p));if(SYNC)jobs.push(fbPut(p));await Promise.all(jobs);dirty=false;setStatus("Gemt og delt live")}
+    catch(e){dirty=false;setStatus("Kunne ikke gemme på den delte server. Gemt i denne browser.")}},400);
+}
+/* ---------- Live deling uden Claude: Firebase Realtime Database (REST + EventSource) ---------- */
+let SYNC=null,es=null;
+const FBHOST=/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebasedatabase\.app|firebaseio\.com)\/?$/i;
+const ROOMOK=/^[A-Za-z0-9_-]{20,}$/;
+function loadSync(){try{const j=JSON.parse(localStorage.getItem("madplan-sync")||"null");SYNC=j&&FBHOST.test(j.url||"")&&ROOMOK.test(j.room||"")?j:null}catch(e){SYNC=null}}
+const syncPath=()=>SYNC.url.replace(/\/+$/,"")+"/madplan/"+encodeURIComponent(SYNC.room)+".json";
+async function fbGet(){const r=await fetch(syncPath());if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+async function fbPut(p){const r=await fetch(syncPath(),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});if(!r.ok)throw new Error("HTTP "+r.status)}
+/* Manuel opdatering: madplanen skriver kun en anmodning. Et GitHub-job tjekker den cirka hver 15. minut og henter tilbud og opskrifter. */
+/* Henter en Claude-funktion (db, user, sample, downloads), hvis siden kører i Claude. Ellers null. Må aldrig kaste fejl. */
+const cuse=async n=>{try{const c=window.claude;return c&&typeof c.use==="function"?await c.use(n):null}catch(e){return null}};
+let REFMSG="";
+const refPath=()=>SYNC.url.replace(/\/+$/,"")+"/madplan/"+encodeURIComponent(SYNC.room+"_refresh")+".json";
+const hhmm=t=>new Date(t).toLocaleTimeString("da-DK",{hour:"2-digit",minute:"2-digit"});
+async function refreshAsk(){
+  try{const r=await fetch(refPath(),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({req:Date.now()})});if(!r.ok)throw 0;
+    REFMSG="Anmodning sendt kl. "+hhmm(Date.now())+". Jobbet tjekker cirka hver 15. minut. Tryk på «Tjek status» lidt senere."}
+  catch(e){REFMSG="Anmodningen kunne ikke sendes. Tjek forbindelsen og reglerne i Firebase."}
+  render();
+}
+async function refreshCheck(){
+  try{const r=await fetch(refPath());const d=r.ok?await r.json():null;
+    if(!d||!d.req)REFMSG="Der er ingen anmodning endnu.";
+    else if(d.done&&d.done>=d.req){REFMSG="Opdateringen blev færdig kl. "+hhmm(d.done)+". Tilbud og opskrifter er hentet igen.";await loadOffers();await loadExtra();RC=null}
+    else REFMSG="Anmodningen fra kl. "+hhmm(d.req)+" afventer. Jobbet kører højst én gang i timen. Prøv igen om lidt."}
+  catch(e){REFMSG="Status kunne ikke hentes."}
+  render();
+}
+function stopStream(){if(es){try{es.close()}catch(e){}es=null}}
+function startStream(){
+  stopStream();if(!SYNC||typeof EventSource==="undefined")return;
+  const h=async()=>{try{const d=await fbGet();if(d&&d.json)applyRemote({exists:true,data:()=>d})}catch(e){}};
+  es=new EventSource(syncPath());es.addEventListener("put",h);es.addEventListener("patch",h);
+  es.onerror=()=>setStatus("Forbindelsen til den delte server er afbrudt. Prøver igen…");
+}
+/* Tydelig besked om, hvordan det gik med at forbinde (vises i Butikker-fanen og i statuslinjen) */
+let SYNCMSG=null;
+function syncMsg(t,ok){SYNCMSG={t,ok};setStatus(t);render()}
+async function enableSync(url,room){
+  url=(url||"").trim();room=(room||"").trim();
+  if(!FBHOST.test(url))return syncMsg("Adressen skal ligne https://dit-navn.firebasedatabase.app",false);
+  if(!ROOMOK.test(room))return syncMsg("Delekoden skal være mindst 20 tegn (bogstaver, tal, - og _).",false);
+  SYNC={url:url.replace(/\/+$/,""),room};
+  SYNCMSG={t:"Forbinder…",ok:null};render();
+  try{
+    const d=await fbGet();
+    if(d&&d.json){lastSeen=0;dirty=false;applyRemote({exists:true,data:()=>({...d,by:"andre"})});SYNCMSG={t:"Forbundet. Madplanen er hentet fra den delte server.",ok:true}}
+    else{await fbPut({json:JSON.stringify(S),at:Date.now(),by:CLIENT});SYNCMSG={t:"Forbundet. Din madplan er lagt på den delte server.",ok:true}}
+    try{localStorage.setItem("madplan-sync",JSON.stringify(SYNC))}catch(e){}
+    startStream();
+  }catch(e){SYNC=null;SYNCMSG={t:"Kunne ikke nå serveren. Tjek koden og din forbindelse.",ok:false}}
+  setStatus(SYNCMSG.t);
+  render();
+}
+function disableSync(){stopStream();SYNC=null;try{localStorage.removeItem("madplan-sync")}catch(e){}SYNCMSG={t:"Deling er slået fra. Madplanen gemmes kun i denne browser.",ok:false};setStatus(SYNCMSG.t);render()}
+let INV=null;
+function makeInvite(to){
+  const code=inviteCode();
+  const body=["Hej,","","Jeg har lavet en fælles madplan med indkøbsseddel, som vi kan arbejde i samtidig.","",(S.dlink?(/\.github\.io\//i.test(S.dlink)?"1. Åbn madplanen her i din browser (gem gerne siden som bogmærke eller på hjemmeskærmen):\n":"1. Hent madplanen her, og åbn filen i din browser (dobbeltklik på den, når den er hentet):\n")+S.dlink:"1. Åbn madplanen (filen madplan-standalone.html, som du får fra mig, eller siden i Claude, hvis du har fået adgang dertil)."),"2. Gå til fanen Butikker, og find afsnittet «Live deling uden Claude».","3. Indsæt denne invitationskode i feltet «Har du fået en invitationskode?» i madplanen (ikke i browserens adresselinje), og tryk på «Brug invitationskode»:","",code,"","4. Du får beskeden «Forbundet», og så ser du den samme madplan som mig.","","Koden er som en adgangskode, så del den ikke med andre. Alle med koden kan ændre planen.","","Mvh"].join("\n");
+  const subject="Invitation til vores fælles madplan";
+  const q=encodeURIComponent;
+  INV={to,subject,body,
+    gmail:"https://mail.google.com/mail/?view=cm&fs=1&to="+q(to)+"&su="+q(subject)+"&body="+q(body),
+    outlook:"https://outlook.office.com/mail/deeplink/compose?to="+q(to)+"&subject="+q(subject)+"&body="+q(body),
+    href:"mailto:"+encodeURIComponent(to).replace(/%40/g,"@")+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body.replace(/\n/g,"\r\n"))};
+}
+const inviteCode=()=>btoa(unescape(encodeURIComponent(JSON.stringify({u:SYNC.url,r:SYNC.room}))));
+const newRoom=()=>{const a=new Uint8Array(20);if(typeof crypto!=="undefined"&&crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<20;i++)a[i]=Math.floor(Math.random()*256);return Array.from(a,b=>b.toString(36).padStart(2,"0")).join("").slice(0,36)};
+/* ---------- Deling: ændringer fra andre vises live ---------- */
+const CLIENT=Math.random().toString(36).slice(2);
+let dirty=false,lastSeen=0,pendingRender=false;
+const typing=()=>{const a=document.activeElement;return !!a&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&!["checkbox","radio","button"].includes(a.type))||a.tagName==="SELECT")};
+function applyRemote(snap){
+  if(!snap||!snap.exists)return;const d=snap.data();
+  if(!d||d.by===CLIENT||!d.json||(d.at||0)<=lastSeen)return;
+  if(dirty)return;   /* egne ændringer er på vej ud og vinder */
+  try{S=Object.assign({weeks:{},custom:[],ov:{}},JSON.parse(d.json))}catch(e){return}
+  lastSeen=d.at||Date.now();remoteJson=d.json;RC=null;fixLegacy();
+  try{localStorage.setItem("madplan-state",JSON.stringify(S))}catch(e){}
+  setStatus("Opdateret fra en anden");
+  if(typing()||pk.open||kc.open)pendingRender=true;else render();
+}
+document.addEventListener("focusout",()=>{setTimeout(()=>{if(pendingRender&&!typing()&&!pk.open&&!kc.open){pendingRender=false;render()}},50)});
+function setStatus(t){saveState=t;const el=$("#status");if(el)el.textContent=t}
+async function load(){
+  try{const raw=localStorage.getItem("madplan-state");if(raw)S=Object.assign({weeks:{},custom:[],ov:{}},JSON.parse(raw))}catch(e){}
+  try{mode=localStorage.getItem("madplan-mode")||"plan"}catch(e){}
+  loadSync();if(SYNC)startStream();
+  render();
+  Promise.all([loadMambeno(),loadPrices(),loadOffers()]).then(()=>loadExtra()).then(render);
+  try{
+    const db=await Promise.race([cuse("db"),new Promise(r=>setTimeout(()=>r(null),10000))]);
+    if(db){dbDoc=db.doc("madplan/state");
+      const snap=await dbDoc.get();
+      try{const u=await cuse("user");if(u&&(await u.can("data.write"))===false)readOnly=true}catch(e){}
+      if(snap.exists){const d=snap.data();lastSeen=d.at||0;remoteJson=d.json;try{S=Object.assign({weeks:{},custom:[],ov:{}},JSON.parse(d.json))}catch(e){}}
+      else if(Object.keys(S.weeks).length||S.custom.length){persist()}
+      RC=null;fixLegacy();setStatus("Delt live med alle, der har adgang");render();
+      try{dbDoc.onSnapshot(applyRemote)}catch(e){}
+    }
+  }catch(e){dbDoc=null}
+}
+
+/* ---------- Visning ---------- */
+function render(){
+  const k=wkey(cur),m=monday(cur);
+  const end=new Date(m);end.setDate(end.getDate()+6);
+  $("#wtitle").innerHTML="Uge "+cur.w+"<small>"+fmt(m)+" – "+fmt(end)+" "+end.getFullYear()+"</small>";
+  const {items}=shopping(k);
+  const open=items.filter(i=>!i.have&&!i.done).length;
+  const hCount=Object.keys(S.weeks).filter(x=>x!==k&&usedIn(x).size).length;
+  $("#tabs").innerHTML=[["plan","Ugeplan"],["indkob","Indkøbsseddel",open],["opskrifter","Opskrifter",recipes().length],["historik","Historik",hCount],["butikker","Butikker"]]
+    .map(([id,l,n])=>`<button class="tab" role="tab" data-tab="${id}" aria-selected="${tab===id}">${l}${n!=null?`<span class="n">${n}</span>`:""}</button>`).join("")
+    +(SYNC?`<button class="chip ok sharechip" data-tab="butikker" title="Du er forbundet til den fælles madplan">🟢 Delt med andre</button>`:`<button class="chip sharechip" data-tab="butikker" title="Gå til Butikker for at forbinde">⚪ Ikke delt</button>`);
+  $("#main").innerHTML=(readOnly?`<p class="notice">Du kan se madplanen, men ikke ændre i den. Bed ejeren give dig redigeringsadgang.</p>`:"")+({plan:vPlan,indkob:vShop,opskrifter:vRecipes,historik:vHist,butikker:vStores}[tab])(k)+`<p class="status" id="status">${esc(saveState)}</p>`;
+}
+let noMatch={};
+function vStores(){
+  const l=prefStores(),off=knownStores().filter(s=>!l.includes(s));
+  const data=`Tilbudsaviser sidst hentet ${OFFER_FETCHED}. De opdateres automatisk hver nat kl. 01.00 dansk tid, når computeren er tændt og Claude-appen er åben.`;
+  const stat=s=>hasPaper(s)?`<span class="chip ok">Tilbudsavis hentet</span>`:`<span class="chip warn">Tilbudsavis mangler. Hentes ved næste opdatering kl. 01.00</span>`;
+  return`<div class="panel"><h2>Butikker, der søges tilbud i</h2>
+   <p class="hint">Vælg, hvilke butikkers tilbudsaviser der bruges, og sæt dem i prioriteret rækkefølge. Indkøbssedlen bruger højst to af dem ad gangen. Står flere lige godt, vinder den øverste. Varer uden pris købes i den øverste af de valgte butikker. Mindst én butik skal være valgt. ${data}</p>
+   <form class="addrow" data-form="addstore"><input type="text" name="n" required maxlength="40" placeholder="Skriv et butiksnavn, fx Lidl eller Føtex" aria-label="Butiksnavn"><button class="btn primary" type="submit">Tilføj butik</button></form>
+   ${l.map((s,x)=>`<div class="pk"><div class="tt"><b>${x+1}. ${esc(s)}</b><span class="meta">${stat(s)}</span></div>
+     <div class="row"><button class="btn small" data-act="stup" data-s="${esc(s)}" ${x===0?"disabled":""} aria-label="Flyt ${esc(s)} op">▲</button>
+     <button class="btn small" data-act="stdown" data-s="${esc(s)}" ${x===l.length-1?"disabled":""} aria-label="Flyt ${esc(s)} ned">▼</button>
+     <button class="btn small ghost" data-act="stoff" data-s="${esc(s)}" ${l.length===1?"disabled":""}>Fjern</button></div></div>`).join("")}
+   ${off.length?`<h3 style="margin-top:16px">Ikke med</h3>`+off.map(s=>`<div class="pk"><div class="tt"><b>${esc(s)}</b><span class="meta">${stat(s)}</span></div><div class="row"><button class="btn small primary" data-act="ston" data-s="${esc(s)}">Tilføj nederst</button>${ALLSTORES.includes(s)?"":`<button class="btn small ghost" data-act="stdel" data-s="${esc(s)}">Slet</button>`}</div></div>`).join(""):""}
+   </div><div class="panel"><h2>Automatiske tilbud uden Claude</h2>
+   <p class="hint">Tilbud sidst hentet ${esc(OFFER_FETCHED)}${OFFSRC==="feed"?". Kilde: din GitHub-adresse.":FEED?". Din adresse kunne ikke læses. Bruger tilbuddene i filen.":". Kilde: tilbuddene i denne fil."} Et gratis natligt GitHub-job kan opdatere dem hver nat kl. 01.00 uden Claude. Vejledningen ligger i mappen «github-tilbud», som følger med.</p>
+   <form class="form" data-form="feedon"><label>Adresse til offers.json på GitHub (raw.githubusercontent.com eller github.io)<input type="url" name="url" required placeholder="https://raw.githubusercontent.com/…/offers.json" value="${esc(FEED||"")}"></label>
+    <div class="addrow"><button class="btn primary" type="submit">Brug adressen</button>${FEED!==DEFAULT_FEED?`<button class="btn ghost" type="button" data-act="feedoff">Brug den indbyggede adresse</button>`:""}</div></form>
+   </div><div class="panel"><h2>Opdater tilbud og opskrifter nu</h2>
+   ${SYNC?`<p class="hint">Har du lige tilføjet en butik eller en opskriftsside, kan du bede om en ekstra opdatering. Den sker typisk inden for 15 til 30 minutter og højst én gang i timen. Ellers sker det automatisk hver nat.</p>
+     <div class="addrow"><button class="btn primary" data-act="refreshnow">Opdater nu</button><button class="btn" data-act="refreshcheck">Tjek status</button></div>
+     ${REFMSG?`<p class="hint">${esc(REFMSG)}</p>`:""}`:`<p class="hint">Slå live deling til nedenfor for at kunne bede om en ekstra opdatering.</p>`}
+   </div><div class="panel"><h2>Live deling uden Claude</h2>
+   ${SYNC?`<div class="notice ok sharebox"><b>✅ Du er forbundet til den fælles madplan.</b> Rum: …${esc(SYNC.room.slice(-4))}</div>`:`<div class="notice sharebox"><b>⚪ Du er ikke forbundet endnu.</b> Indsæt en invitationskode eller en adresse og en delekode nedenfor.</div>`}
+   ${SYNCMSG?`<div class="notice ${SYNCMSG.ok===true?"ok":SYNCMSG.ok===null?"":"bad"}" role="status">${esc(SYNCMSG.t)}</div>`:""}
+   ${SYNC?`<p class="hint">Deling er slået til. Alle, der har samme adresse og delekode, ser de samme rettelser live. Giv de andre invitationskoden nedenfor. Den giver adgang til madplanen, så del den kun med dem, der skal have den.</p>
+     <form class="form" data-form="dlink"><label>Link til madplanen (fx din GitHub Pages-adresse, eller et downloadlink fra Google Drive delt med «alle med linket»)<input type="url" name="u" placeholder="https://" value="${esc(S.dlink||"")}"></label>
+      <div class="addrow"><button class="btn" type="submit">Gem linket</button></div></form>
+     <form class="form" data-form="invite"><label>Inviter en person med mail<input type="email" name="to" required placeholder="navn@eksempel.dk" autocomplete="off"></label>
+      <button class="btn primary" type="submit">Opret invitation</button></form>
+     ${INV?`<div class="panel" id="invpanel" style="margin:10px 0"><p class="hint">Invitationen til <b>${esc(INV.to)}</b> er klar. Madplanen kan ikke sende mails selv. Vælg, hvor mailen skal åbnes, og tryk på send dér. ${S.dlink?"Mailen indeholder dit downloadlink til madplanen.":"Der er intet downloadlink i mailen. Indsæt et ovenfor, eller vedhæft filen selv."}</p>
+       <div class="addrow"><a class="btn primary" href="${esc(INV.gmail)}" target="_blank" rel="noopener">Åbn i Gmail</a><a class="btn primary" href="${esc(INV.outlook)}" target="_blank" rel="noopener">Åbn i Outlook</a><a class="btn" href="${esc(INV.href)}" target="_blank" rel="noopener">Åbn i mailprogram</a><button class="btn" data-act="invcopy">Kopiér teksten</button></div>
+       <p class="hint">Åbner intet sig, så tryk på «Kopiér teksten», og indsæt den i en ny mail til ${esc(INV.to)}.</p></div>`:""}
+     <div class="addrow"><button class="btn" data-act="synccopy">Kopiér invitationskode</button><button class="btn ghost" data-act="syncoff">Slå deling fra</button></div>`
+   :`<p class="hint">Gratis delt server fra Google (Firebase). Madplanen gemmes dér under en lang hemmelig kode. Opret først en gratis Realtime Database, og indsæt adressen her.</p>
+     <form class="form" data-form="syncon"><label>Databaseadresse (fx https://madplan-123-default-rtdb.europe-west1.firebasedatabase.app)<input type="url" name="url" required placeholder="https://"></label>
+      <label>Delekode (hemmelig, lav en ny eller brug en, du har fået)<input type="text" name="room" required minlength="20" value="${esc(newRoom())}"></label>
+      <button class="btn primary" type="submit">Slå live deling til</button></form>
+     <form class="form" data-form="syncinvite"><label>Har du fået en invitationskode?<input type="text" name="code" required></label><button class="btn" type="submit">Brug invitationskode</button></form>
+     <details><summary>Sådan opretter du serveren (5 minutter)</summary><ol class="hint">
+      <li>Gå til console.firebase.google.com, og log ind med en Google-konto. Opret et projekt (Analytics kan slås fra).</li>
+      <li>Vælg Build, Realtime Database, Create database. Vælg en placering i Europa, og start i låst tilstand.</li>
+      <li>Åbn fanen Rules, og erstat indholdet med teksten herunder. Tryk Publish.</li>
+      <li>Kopiér databasens adresse øverst på fanen Data. Indsæt den ovenfor.</li></ol>
+      <pre class="hint" style="white-space:pre-wrap">{ "rules": { "madplan": { "$room": { ".read": "$room.length &gt;= 20", ".write": "$room.length &gt;= 20" } } } }</pre>
+      <p class="hint">Reglerne tillader kun adgang til en madplan, hvis man kender den lange kode. Ingen kan se listen over madplaner.</p></details>`}
+   </div><div class="panel"><h2>Deling og sikkerhedskopi</h2>
+   <p class="hint">${dbDoc?"Madplanen og indkøbssedlen er delt live: Alle, der har adgang til siden og er logget ind i Claude, ser de samme data og kan rette samtidig. Ændringer dukker op hos de andre efter et øjeblik.":"Du bruger siden uden at være logget ind i Claude. Så gemmes madplanen kun i denne browser og er ikke delt med andre. Du kan flytte den med en kode herunder."}</p>
+   <div class="addrow"><button class="btn" data-act="exportfile">Gem madplanen som fil</button><label class="btn ghost" style="cursor:pointer">Åbn gemt fil<input type="file" id="importfile" accept=".json,application/json" hidden></label><button class="btn ghost" data-act="exportcode">Kopiér som kode</button></div>
+   <form class="form" data-form="importcode"><label>Indsæt en kode fra en anden browser. Det erstatter alt i denne browser${dbDoc?" og i den delte madplan":""}.<textarea name="code" rows="3"></textarea></label><button class="btn" type="submit">Indlæs kode</button></form>
+   <p class="hint">Skriver du en butik, jeg ikke har en tilbudsavis fra, bliver den bestilt. Ved næste natlige opdatering henter Claude avisen. Kan den ikke findes, står den stadig som «mangler», og butikken får ingen tilbud.</p></div>`;
+}
+function vPlan(k){
+  const w=week(k),m=monday(cur);
+  const nr=w.days.filter(d=>d.t==="r").length, nb=w.days.filter(d=>d.t==="b").length, nx=w.days.filter(d=>d.t==="x").length;
+  const mins=w.days.filter(d=>d.t==="r"&&d.r).reduce((a,d)=>a+(byId(d.r)?.min||0),0);
+  const bl=blocked();
+  const cards=w.days.map((d,i)=>{
+    const dt=new Date(m);dt.setDate(dt.getDate()+i);
+    const r=d.t==="r"&&d.r?byId(d.r):null;
+    const dis=isPast(i)?" disabled":"";
+    let body="";
+    if(d.t==="b")body=`<div class="free"><b>Rugbrødsdag</b><br>Ingen opskrift nødvendig.</div>`;
+    else if(d.t==="x")body=`<div class="free"><b>Restedag</b><br>Brug hvad der er i køleskabet.</div>`;
+    else{
+      body=`<div class="dish">${r?`<div class="title">${r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>`:esc(r.t)}</div>
+        <div class="meta"><span class="chip ${r.min<=30?"ok":"warn"}">${r.min} min</span>${r.k?`<span class="chip ok">Børnevenlig</span>`:""}<span class="chip">${esc(r.src)}</span>${r.ing.trim()?"":`<span class="chip warn">ingredienser mangler</span>`}${bl.has(r.id)?`<span class="chip warn">brugt i nabouge</span>`:""}</div>
+        ${r.steps?`<details><summary>Fremgangsmåde</summary><div class="steps">${esc(r.steps)}</div></details>`:""}`
+        :`<div class="empty-dish">Ingen ret valgt endnu.</div>`}
+        <div class="pers"><span>Personer</span><div class="stepper"><button type="button" data-act="persdn" data-i="${i}"${dis} aria-label="Færre personer ${DAYS[i]}">−</button><input type="number" inputmode="numeric" min="1" max="30" value="${persOf(d)}" data-act="pers" data-i="${i}"${dis} aria-label="Antal personer ${DAYS[i]}"><button type="button" data-act="persup" data-i="${i}"${dis} aria-label="Flere personer ${DAYS[i]}">+</button></div></div>
+        ${r&&r.ing.trim()?`<details><summary>Ingredienser til ${persOf(d)} ${persOf(d)===1?"person":"personer"}</summary><ul class="ingl">${scaled(r,persOf(d)).map(x=>`<li><span>${esc(up(x.n))}</span><b>${x.q!=null?num(x.q)+(x.u?" "+x.u:""):""}</b></li>`).join("")}</ul>${persOf(d)!==r.pers?`<p class="hint" style="margin:6px 0 0">Omregnet fra ${r.pers} personer. Mængder i fremgangsmåden er ikke omregnet.</p>`:""}</details>`:""}
+        <div class="row"><button class="btn small primary" data-act="reroll" data-i="${i}"${dis}>${r?"Foreslå ny ret":"Foreslå en ret"}</button>
+        <button class="btn small" data-act="openpick" data-i="${i}"${dis}>Vælg selv…</button></div>
+        ${r?`<div class="row"><button class="btn small" data-act="kidrecipe" data-i="${i}">🧒 Børnevenlig opskrift</button></div>`:""}${dis?`<p class="hint">Dagen er passeret. Retten kan ikke ændres.</p>`:""}
+        <label class="long">Skal indeholde <select data-act="main" data-i="${i}"${dis} aria-label="Hovedingrediens ${DAYS[i]}"><option value="">Det er lige meget</option>${MAIN.map(m=>`<option value="${m[0]}" ${d.main===m[0]?"selected":""}>${m[1]}</option>`).join("")}</select></label>
+        ${noMatch[i]?`<p class="hint" style="color:var(--warn,#b45309)">Ingen børnevenlig ret med ${esc(MAIN.find(m=>m[0]===d.main)?.[1].toLowerCase()||"")} passer den dag (tid, nabouger eller allerede valgt). Prøv at tillade over 30 min, eller vælg selv.</p>`:""}
+        <label class="long"><input type="checkbox" data-act="long" data-i="${i}"${dis} ${d.long?"checked":""}>Må tage over 30 min</label></div>`;
+    }
+    return`<section class="day ${d.t==="b"?"rye":d.t==="x"?"left":""}${dis?" past":""}${dayIso(i)===todayIso()?" today":""}"><div class="day-h"><h3>${DAYS[i]}</h3><span>${fmt(dt)}</span></div>
+      <div class="seg" role="group" aria-label="Type for ${DAYS[i]}"><button data-act="type" data-t="r" data-i="${i}"${dis} aria-pressed="${d.t==="r"}">Opskrift</button><button data-act="type" data-t="b" data-i="${i}"${dis} aria-pressed="${d.t==="b"}">Rugbrød</button><button data-act="type" data-t="x" data-i="${i}"${dis} aria-pressed="${d.t==="x"}">Rester</button></div>${body}</section>`;
+  });
+  return`<div class="summary"><span><b>${nr}</b> aftensmadsdage</span><span><b>${nb}</b> rugbrødsdage</span><span><b>${nx}</b> restedage</span><span>samlet tid ca. <b>${mins}</b> min</span></div>
+  ${nr&&w.days.every(d=>d.t!=="r"||!d.r)?`<p class="notice">Ugen er tom. Tryk «Foreslå ugens aftensmad», eller foreslå og vælg dag for dag. Dage uden «Må tage over 30 min» får kun retter på højst 30 min. Retter fra ugen før og efter bliver ikke valgt.</p>`:""}
+  ${(()=>{const fut=cards.filter((c,i)=>!isPast(i)),past=cards.filter((c,i)=>isPast(i));
+    return`<div class="days">${fut.join("")}</div>`+(past.length?`<h2 class="pasth">Passerede dage</h2><div class="days">${past.join("")}</div>`:"")})()}`;
+}
+/* ---------- Pris nu og kommende tilbud pr. butik (priser.json) ---------- */
+let PR=null,infoOpen=false;
+document.addEventListener("toggle",ev=>{if(ev.target&&ev.target.id==="priceinfo")infoOpen=ev.target.open},true);
+const KEYS=[["foraarslog",/forårsløg/],["hvidloeg",/hvidløg/],["cherrytomater",/cherrytomat/],["hakkede-tomater",/hakkede tomater/],["tomatpure",/tomatpuré/],["tomater",/^tomater?$/],["gulerodder",/gulerød/],["loeg",/^(gule |røde )?løg$|^rødløg/],["agurk",/^agurk$/],["citron",/citron/],["peberfrugt",/peberfrugt/],["icebergsalat",/iceberg|^salat$/],["pasta",/pasta|rigatoni|penne|fusilli/],["spaghetti",/spaghetti/],["aeg",/^æg$/],["majs",/majs$/],["avocado",/^avocado/],["kyllingebryst",/kyllingebryst|kyllingefilet/],["madlavningsflode",/madlavningsfløde/],["pisketflode",/piskefløde/],["ketchup",/ketchup/],["mayonnaise",/mayonnaise/],["creme-fraiche",/creme ?fraiche/],["revet-ost",/revet ost|cheddar/],["hakket-oksekod",/hakket oksekød/],["kokosmaelk",/kokosmælk/],["soya",/soya|soja/],["smor",/^smør$/],["ris",/^ris$|basmatiris|jasminris/],["pitabrod",/pitabrød/],["tortillas",/tortilla/],["bacon",/^bacon/],["champignon",/champignon/],["spidskal",/spidskål/],["aebler",/^æble/],["skyr",/skyr/],["maelk",/^mælk$/],["squash",/squash/],["nudler",/nudler/],["frosne-aerter",/ærter/],["rugbrod",/rugbrød/],["broccoli",/broccoli/],["kartofler",/kartofler/],["polser",/pølser/],["frikadeller",/frikadeller/],["fiskefilet-paneret",/fiskefilet|fiskepinde/],["floedeost",/flødeost/],["mozzarella",/mozzarella/],["parmesan",/parmesan/],["groentsagsbouillon",/bouillon/],["pesto",/pesto/],["feta",/feta|salatost/],["kikaerter",/kikærter/],["tun",/^tun/],["blomkal",/blomkål/],["mascarpone",/mascarpone/]];
+const keyOf=n=>{const s=n.toLowerCase();const k=KEYS.find(([,re])=>re.test(s));return k?k[0]:null};
+const addDays=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dkDate=iso=>{const [,m,d]=iso.split("-");return +d+". "+MON[+m-1]};
+async function loadPrices(){try{PR=await getJSON("priser.json");Object.keys(MAXTO).forEach(k=>delete MAXTO[k])}catch(e){}}
+function priceInfo(i){
+  if(i.extra!=null)return{};   /* egne varer: ingen pris */
+  const store=i.store,real=shopDate||todayIso(),date=eff(store,real),stale=date!==real;
+  if(!store)return{};
+  const key=keyOf(i.n),e=key&&PR&&PR.stores&&(PR.stores[store]&&PR.stores[store][key]||(COOP.includes(store)&&COOP.map(c=>PR.stores[c]&&PR.stores[c][key]).find(Boolean))),g=groupOf(i.n);
+  const offs=[];
+  if(e){if(e.c)offs.push(e.c);(e.up||[]).forEach(u=>offs.push(u))}
+  if(g)OFF.filter(o=>same(o.store,store)&&o.g===g.id).forEach(o=>offs.push({f:o.from,t:o.to,p:o.price,l:o.label}));
+  const valid=offs.filter(o=>o.f<=date&&date<=o.t).sort((a,b)=>a.p-b.p)[0];
+  const soon=offs.filter(o=>o.f>date&&o.f<=addDays(date,7)).sort((a,b)=>a.f.localeCompare(b.f)||a.p-b.p)[0];
+  let now=null;
+  if(i.deal)now={p:i.deal.o.price,offer:true,t:`${stale?"Seneste tilbudsavis":"Tilbud nu"}:${i.deal.o.label}${e&&e.p!=null?` (normalpris ${num(e.p)} kr)`:""} · spar ca. ${Math.round(i.deal.s)} kr`};
+  else if(valid)now={p:valid.p,offer:true,t:`${stale?"Seneste tilbudsavis":"Tilbud nu"}:${valid.l}${e&&e.p!=null?` (normalpris ${num(e.p)} kr)`:""}`};
+  else if(e&&e.p!=null){const nm=up(e.n.replace(/\s*\/.*$/,"").replace(/\s+(\d+\s*)?(gr|g|kg|ml|l)\.?$/i,"").toLowerCase());now={p:e.p,t:`Normalpris: ${nm}, ${e.k}`}}
+  return{now,soon};
+}
+function itemRow(i,which){
+  const checked=which==="plan"?i.have:i.done;
+  const cls=(i.have?" have":"")+(i.done&&mode==="go"?" done":"");
+  const p=priceInfo(i);
+  const lines=(p.now?`<span class="${p.now.offer?"dealtxt":"src"}">${esc(p.now.t)}</span>`:i.extra!=null?`<span class="src">Egen vare, ingen pris</span>`:i.store?`<span class="src">Pris ikke fundet hos ${esc(i.store)}</span>`:"")
+    +(p.soon?`<span class="dealtxt">Kommer på tilbud ${dkDate(p.soon.f)}: ${num(p.soon.p)} kr · ${esc(p.soon.l)}</span>`:"");
+  return`<label class="item${cls}"><input type="checkbox" data-act="${mode==="go"?"done":"have"}" data-key="${esc(i.key)}" ${checked?"checked":""}>
+    <span class="name"><b>${esc(up(i.n))}</b>${i.src.length?`<span class="src">${esc(i.src.join(", "))}</span>`:""}${lines}</span>
+    <span class="qty">${i.q!=null?num(i.q)+(i.u?" "+i.u:""):""}</span>
+    <span class="price">${p.now?num(p.now.p)+" kr":"–"}</span>
+    ${i.extra!=null?`<button class="btn small ghost" data-act="delextra" data-ix="${i.extra}" aria-label="Fjern">✕</button>`:""}</label>`;
+}
+function catBlock(list){
+  return ORDER.map(c=>{const l=list.filter(i=>i.cat===c).sort((a,b)=>(a.done-b.done)||a.n.localeCompare(b.n,"da"));
+    return l.length?`<div class="cat" data-c="${ORDER.indexOf(c)}"><h3><span>${c}</span><span class="cnt">${l.length} ${l.length===1?"vare":"varer"}</span></h3>${l.map(i=>itemRow(i,"go")).join("")}</div>`:""}).join("");
+}
+function vShop(k){
+  const {items,missing}=shopping(k),w=week(k);
+  if(!shopDate)shopDate=todayIso();
+  const active=items.filter(i=>!i.have),have=items.filter(i=>i.have);
+  const calc=active.filter(i=>i.extra==null);   /* egne varer indgår ikke i prisberegningen */
+  const opt=optimise(calc,shopDate,maxStores);
+  calc.forEach((i,ix)=>{i.deal=opt.assign[ix];i.store=i.deal?i.deal.store:opt.primary});
+  active.filter(i=>i.extra!=null).forEach(i=>{i.store=i.xs||opt.primary});
+  const byStore=new Map();
+  active.forEach(i=>{const s=i.store||"Køb ind";if(!byStore.has(s))byStore.set(s,[]);byStore.get(s).push(i)});
+  const stores=[...byStore.keys()].sort((a,b)=>(opt.combo.indexOf(a)<0?9:opt.combo.indexOf(a))-(opt.combo.indexOf(b)<0?9:opt.combo.indexOf(b)));
+  const outside=shopDate<OFFER_FROM||shopDate>OFFER_TO;
+  const dealBox=opt.combo.length
+    ?`<div class="dealbox"><b>Køb ind i ${opt.combo.join(" og ")}</b>. Tilbuddene giver en besparelse på ca. <b>${Math.round(opt.total)} kr</b> i forhold til skønnede normalpriser.${opt.combo.length>1?` Det meste, der ikke er på tilbud, står under ${esc(opt.primary)}.`:""}<small>Tilbud læst fra etilbudsavis.dk ${OFFER_FETCHED}. Normalpriser er skøn. Tjek pris og lager i butikken.</small></div>`
+    :`<div class="dealbox">${outside?`Jeg har ingen tilbudsdata for den dato. Data dækker 25. nov – 12. dec 2026. Bed Claude hente nye tilbud.`:`Ingen af tilbuddene fra de seks butikker passer til ugens varer den dag, så alt købes i ${esc(opt.primary)}, som har højeste prioritet.`}<small>Tilbud hentet ${OFFER_FETCHED} fra etilbudsavis.dk. Kun de butikker, du har valgt under Butikker (${esc(prefStores().join(", "))}).</small></div>`;
+  const sections=stores.map(s=>{const l=byStore.get(s);const sv=l.reduce((a,i)=>a+(i.deal?i.deal.s:0),0);const left=l.filter(i=>!i.done).length;
+    return`<section class="store"><div class="store-h"><h2>${esc(s)}</h2><span>${mode==="go"?`${left} af ${l.length} tilbage`:`${l.length} varer`}${sv>0?` · spar ca. ${Math.round(sv)} kr`:""}</span></div><form class="addrow" data-xstore="${esc(s)}"><input type="text" placeholder="Tilføj vare i ${esc(s)}" aria-label="Tilføj vare i ${esc(s)}"><button class="btn small" type="submit">Tilføj</button></form>${mode==="go"?catBlock(l.filter(i=>!i.done))+(l.some(i=>i.done)?`<div class="cat" data-c="kurv"><h3><span>I kurven</span><span class="cnt">${l.filter(i=>i.done).length} ${l.filter(i=>i.done).length===1?"vare":"varer"}</span></h3>${l.filter(i=>i.done).sort((a,b)=>a.n.localeCompare(b.n,"da")).map(i=>itemRow(i,"go")).join("")}</div>`:""):catBlock(l)}</section>`}).join("")
+    ||`<p class="empty">${items.length?"Alt er markeret som hjemme. Der er intet at købe.":"Indkøbssedlen er tom. Vælg opskrifter i ugeplanen, så samles ingredienserne her."}</p>`;
+  const bar=`<div class="shopbar panel">
+    <div class="seg two" role="group" aria-label="Visning" style="min-width:230px"><button data-act="mode" data-m="plan" aria-pressed="${mode==="plan"}">Planlæg</button><button data-act="mode" data-m="go" aria-pressed="${mode==="go"}">Handl</button></div>
+    <label>Indkøbsdag<input type="date" id="sdate" value="${shopDate}"></label>
+    <label>Antal butikker<select id="smax"><option value="1" ${maxStores===1?"selected":""}>1 butik</option><option value="2" ${maxStores===2?"selected":""}>Op til 2 butikker</option></select></label></div>`;
+  const miss=missing.length?`<p class="notice">Ingredienser mangler for: ${missing.map(r=>`<button data-act="edit" data-id="${r.id}">${esc(r.t)}</button>`).join(", ")}. Åbn opskriften, og tilføj dem, så kommer de med på sedlen.</p>`:"";
+  const extra=`<form class="addrow" id="extraform"><input type="text" id="extrain" placeholder="Egen vare, fx bleer" aria-label="Egen vare"><select id="extrastore" aria-label="Butik">${prefStores().map(s=>`<option ${s===(stores[0]||opt.primary)?"selected":""}>${s}</option>`).join("")}</select><button class="btn" type="submit">Tilføj</button></form><p class="hint">Egne varer får ikke hentet pris.</p>`;
+  const nDone=active.filter(i=>i.done).length,nGone=Object.keys(w.gone||{}).length;
+  const nChk=items.filter(i=>i.have||i.done).length;
+  const goBar=`<div class="addrow listbar">${mode==="go"?`<button class="btn primary" data-act="delmarked" ${nDone?"":"disabled"}>Slet markerede (${nDone})</button>`:`<button class="btn" data-act="delchecked" ${nChk?"":"disabled"}>Ryd liste · fjern ${nChk} afkrydsede</button>`}${nGone?`<button class="btn ghost" data-act="restoregone">Gendan slettede (${nGone})</button>`:""}</div>`;
+  const hint=mode==="plan"?`<p class="hint">Sæt hak ved det, du allerede har hjemme. Så fjernes det fra sedlen, og tilbudsberegningen opdateres. Skift til «Handl», når du står i butikken.</p>`:`<p class="hint">Sæt hak ved varer, når de ligger i kurven. De samles under «I kurven». Tryk på «Slet markerede» for at fjerne dem fra listen.</p>`;
+  const side=mode==="plan"?`<div class="panel"><h2>Har allerede (${have.length})</h2>${have.length?have.map(i=>itemRow(i,"plan")).join(""):`<p class="empty">Intet afkrydset endnu.</p>`}
+    <div class="addrow"><button class="btn" data-act="copy">Kopiér indkøbsliste</button><button class="btn ghost" data-act="resetdone">Nulstil kurv</button></div></div>`:"";
+  const priceNote=`<details class="info" id="priceinfo"${infoOpen?" open":""}><summary><span class="i" aria-hidden="true">i</span>Om priser og tilbud</summary><p class="hint">${shopDate>OFFER_TO?"Indkøbsdagen ligger efter de tilbudsaviser, jeg har læst, så priserne er hentet fra seneste avis. ":"Starter ugens avis først senere end i dag, bruges den, der gælder nu. "}Der søges kun i de butikker, du har valgt under fanen Butikker. Varer uden pris købes i rækkefølgen ${esc(prefStores().join(", "))}, i den af de valgte butikker, der står først i den rækkefølge. Priserne gælder én pakke, ikke den mængde opskriften bruger. Normalpris er kun hentet for Rema 1000 (deres webshop, 2. dec). For de andre butikker kan jeg kun se tilbud, så «Pris ikke fundet» betyder, at varen hverken er på tilbud nu eller i en tilbudsavis. «Kommer på tilbud» viser tilbud, der starter inden for 7 dage efter indkøbsdagen.</p></details>`;
+  return bar+dealBox+priceNote+`<div class="cols ${mode==="go"?"one":""}"><div class="panel">${hint}${goBar}${miss}${sections}${extra}${mode==="go"?`<div class="addrow"><button class="btn ghost" data-act="resetdone">Nulstil kurv</button></div>`:""}</div>${side}</div>`;
+}
+function recCard(r,k){
+  const lu=lastUsed(r.id,k),ing=parseIng(r.ing).length;
+  const edit=editId===r.id;
+  return`<article class="rc"><h3>${esc(r.t)}</h3>
+    <div class="meta"><span class="chip ${r.min<=30?"ok":"warn"}">${r.min} min</span>${r.k?`<span class="chip ok">Børnevenlig</span>`:""}<span class="chip">${esc(r.src)}</span>${ing?`<span class="chip">${ing} ingredienser</span>`:`<span class="chip warn">ingredienser mangler</span>`}${lu?`<span class="chip">sidst brugt ${lu.replace("-W"," uge ")}</span>`:""}${r.min>30?`<span class="chip warn">kræver en dag med mere tid</span>`:""}${r.dinner?"":`<span class="chip">ikke aftensmad</span>`}</div>
+    ${r.u?`<a class="ext" href="${esc(r.u)}" target="_blank" rel="noopener">Åbn opskrift ↗</a>`:`<span class="hint" style="margin:0">Intet link endnu</span>`}
+    ${r.steps?`<details><summary>Fremgangsmåde</summary><div class="steps">${esc(r.steps)}</div></details>`:""}
+    <div class="row"><button class="btn small" data-act="edit" data-id="${esc(r.id)}">${edit?"Luk":"Redigér"}</button>
+    <button class="btn small ghost" data-act="del" data-id="${esc(r.id)}">Skjul${r.custom?"/slet":""}</button></div>
+    ${edit?`<form class="form" data-form="edit" data-id="${esc(r.id)}">
+      <label>Link til opskrift<input type="url" name="u" value="${esc(r.u)}" placeholder="https://"></label>
+      <label>Tid i minutter<input type="number" name="min" min="1" max="240" value="${r.min}"></label>
+      <label>Opskriften er til antal personer<input type="number" name="pers" min="1" max="30" value="${r.pers||4}"></label>
+      <label>Ingredienser, én pr. linje (fx «300 g pasta»)<textarea name="ing">${esc(r.ing)}</textarea></label>
+      ${r.custom?`<label>Fremgangsmåde<textarea name="steps">${esc(r.steps||"")}</textarea></label>`:""}
+      <button class="btn primary" type="submit">Gem</button></form>`:""}</article>`;
+}
+let rq="",rf="alle",rk=false,rd=true,rt="alle",rlim=48;
+const srcNames=()=>[...new Set(EXR.map(r=>r.src))];
+const srcList=()=>Array.isArray(S.sources)?S.sources:[];
+function vSources(){
+  const l=srcList(),cnt=n=>EXR.filter(r=>r.src===n).length;
+  return`<div class="panel" style="margin-bottom:18px"><h2>Opskriftskilder</h2>
+   <p class="hint">Tilføj en opskriftsside (forsiden) eller en enkelt opskrift. Natjobbet læser siden og lægger opskrifterne i kartoteket. Det virker på sider, der har opskrifterne i standardformat (schema.org), hvilket de fleste danske opskriftssider har. Siden skal tillade, at robotter læser den. Der hentes op til 200 nye sider pr. nat pr. kilde, så store sider fyldes op over flere nætter. Nye kilder dukker op efter næste nattekørsel, eller når du trykker «Opdater nu» under fanen Butikker.</p>
+   ${l.length?`<ul class="srcs">${l.map(s=>`<li><b>${esc(s.name)}</b> <span class="meta">${esc(s.url)} · ${cnt(s.name)} opskrifter hentet</span> <button class="btn small ghost" data-act="srcdel" data-u="${esc(s.url)}">Fjern</button></li>`).join("")}</ul>`:`<p class="hint">Ingen egne kilder endnu.</p>`}
+   <form class="form" data-form="srcadd"><label>Adresse<input type="url" name="u" required placeholder="https://www.eksempel.dk"></label>
+    <label>Navn (valgfrit)<input type="text" name="n" placeholder="fx Arla"></label>
+    <button class="btn primary" type="submit">Tilføj kilde</button></form>
+   ${EXSTATE?"":`<p class="hint">Der er endnu ikke hentet opskrifter fra egne kilder. Det kræver, at du har sat det natlige GitHub-job op (se fanen Butikker).</p>`}</div>`;
+}
+function recFilter(){
+  const q=rq.trim().toLowerCase();
+  return recipes().filter(r=>(rf==="alle"||(rf==="egne"?(r.src!=="Mambeno"&&r.src!=="Valdemarsro"&&!srcNames().includes(r.src)):r.src===rf))
+    &&(!rd||r.dinner)&&(!rk||r.k)&&(rt==="alle"||(rt==="kort"?r.min<=30:rt==="lang"?r.min>30:!r.ing.trim()))&&(!q||q.split(/\s+/).every(w=>(r.t+" "+r.ing).toLowerCase().includes(w))))
+    .sort((a,b)=>(b.k-a.k)||a.t.localeCompare(b.t,"da"));
+}
+function recList(){
+  const l=recFilter(),k=wkey(cur);
+  return`<p class="hint">${l.length} opskrifter</p><div class="rgrid">${l.slice(0,rlim).map(r=>recCard(r,k)).join("")||`<p class="empty">Ingen opskrifter matcher.</p>`}</div>
+  ${l.length>rlim?`<div class="addrow"><button class="btn" data-act="rmore">Vis flere (${l.length-rlim} tilbage)</button></div>`:""}`;
+}
+function vRecipes(k){
+  const hid=Object.keys(S.ov).filter(id=>S.ov[id].hidden).length;
+  return vSources()+`<div class="panel" style="margin-bottom:18px"><h2>Tilføj egen opskrift</h2>
+   <form class="form" data-form="add">
+    <label>Navn<input type="text" name="t" required placeholder="fx Lasagne med fuldkornsplader"></label>
+    <label>Link (valgfrit)<input type="url" name="u" placeholder="https://"></label>
+    <label>Tid i minutter (over 30 kræver en dag med mere tid)<input type="number" name="min" min="1" max="240" value="30" required></label>
+    <label>Ingredienser, én pr. linje (valgfrit, bruges til indkøbssedlen)<textarea name="ing" placeholder="400 g hakket oksekød&#10;1 dåse hakkede tomater"></textarea></label>
+    <label>Fremgangsmåde (valgfrit)<textarea name="steps"></textarea></label>
+    <button class="btn primary" type="submit">Tilføj opskrift</button></form></div>
+   <div class="filters"><input type="text" id="rq" placeholder="Søg i opskrifter" value="${esc(rq)}" aria-label="Søg">
+    <select id="rf" aria-label="Kilde">${[["alle","Alle kilder"],["Mambeno","Mambeno"],["Valdemarsro","Valdemarsro"]].concat(srcNames().map(n=>[n,n]),[["egne","Egne og forslag"]]).map(([v,t])=>`<option value="${v}" ${rf===v?"selected":""}>${t}</option>`).join("")}</select>
+    <select id="rt" aria-label="Tid">${[["alle","Alle tider"],["kort","Højst 30 min"],["lang","Over 30 min"],["mangler","Mangler ingredienser"]].map(([v,t])=>`<option value="${v}" ${rt===v?"selected":""}>${t}</option>`).join("")}</select>
+    <label class="chk"><input type="checkbox" id="rd" ${rd?"checked":""}>Kun aftensmad</label>
+    <label class="chk"><input type="checkbox" id="rk" ${rk?"checked":""}>Kun børnevenlige</label>
+    ${hid?`<button class="btn small" data-act="unhide">Vis ${hid} skjulte</button>`:""}</div>
+   <p class="hint">${MBSTATE==="ok"?"Hele Mambenos opskriftsarkiv er med.":MBSTATE==="fejl"?"Mambenos opskrifter kunne ikke hentes lige nu.":"Henter Mambenos opskrifter…"} «Børnevenlig» betyder, at opskriftens titel eller beskrivelse nævner børn, børnevenlig, familie eller unger, eller at retten er en af mine og Valdemarsros børneretter. Det er ikke en vurdering af smagen. Tider er køkkentid plus ventetid fra siderne. Opskrifter mærket «Forslag» har ingen kilde og er mine egne udkast.</p>
+   <div id="reclist">${recList()}</div>`;
+}
+function vHist(k){
+  const keys=Object.keys(S.weeks).filter(x=>x!==k&&usedIn(x).size).sort().reverse();
+  if(!keys.length)return`<p class="empty">Ingen tidligere uger endnu. Når du har lagt en plan, gemmes den automatisk her, og de samme retter vælges ikke to uger i træk.</p>`;
+  return`<p class="hint">Planer logges automatisk. Retter fra ugen før og efter den viste uge bliver ikke foreslået.</p><div class="hist">`+keys.map(x=>{
+    const [y,wn]=x.split("-W");const w=S.weeks[x];
+    return`<section class="hw"><h3><span>Uge ${+wn}, ${y}</span><button class="btn small" data-act="goto" data-k="${x}">Åbn uge</button></h3><ol>${w.days.map((d,i)=>{
+      const r=d.t==="r"&&d.r?byId(d.r):null;
+      return`<li><i>${DAYS[i].slice(0,3)}</i><span>${d.t==="b"?"Rugbrød":d.t==="x"?"Rester":r?esc(r.t):"–"}</span></li>`}).join("")}</ol></section>`}).join("")+`</div>`;
+}
+
+/* ---------- Vælg selv: kartotek, link eller egen opskrift ---------- */
+let pk={open:false,i:0,tab:"find",q:"",kids:false,dinner:true,fit:true,limit:40};
+function pkList(){
+  const d=week(wkey(cur)).days[pk.i],q=pk.q.trim().toLowerCase(),bl=blocked();
+  /* søgeord skal alle findes i titel eller ingredienser; når der søges, vises alle opskrifter uanset aftensmad og tid */
+  const words=q.split(/\s+/).filter(Boolean);
+  return recipes().filter(r=>(!q?(!pk.dinner||r.dinner)&&(!pk.fit||d.long||r.min<=30):true)&&(!pk.kids||r.k)&&(!words.length||(()=>{const h=(r.t+" "+r.ing).toLowerCase();return words.every(w=>h.includes(w))})()))
+    .sort((a,b)=>(b.k-a.k)||(bl.has(a.id)-bl.has(b.id))||a.t.localeCompare(b.t,"da"));
+}
+function pkResults(){
+  const d=week(wkey(cur)).days[pk.i],bl=blocked(),l=pkList();
+  return`<p class="hint">${l.length} opskrifter${pk.q.trim()?" (søgning i titel og ingredienser, alle tider)":pk.fit&&!d.long?" med højst 30 min":""}. Vælger du en ret over 30 min, markeres dagen som en dag med mere tid.</p>`+
+   l.slice(0,pk.limit).map(r=>`<div class="pk"><div class="tt"><b>${esc(r.t)}</b><span class="meta"><span class="chip ${r.min<=30?"ok":"warn"}">${r.min} min</span>${r.k?`<span class="chip ok">Børnevenlig</span>`:""}<span class="chip">${esc(r.src)}</span>${bl.has(r.id)?`<span class="chip warn">brugt i nabouge</span>`:""}${r.ing.trim()?"":`<span class="chip warn">ingredienser mangler</span>`}</span></div><button class="btn small primary" data-act="pickrecipe" data-id="${esc(r.id)}">Vælg</button></div>`).join("")+
+   (l.length>pk.limit?`<button class="btn" data-act="pkmore">Vis flere</button>`:"");
+}
+/* ---------- Børnevenlig opskrift ---------- */
+let kc={open:false,id:null,loading:false,err:""};
+const EMO=[[/kylling/,"🍗"],[/oksekød|bøf|kød/,"🥩"],[/svine|flæsk|medister|mørbrad|skinke/,"🥓"],[/bacon/,"🥓"],[/pølse/,"🌭"],[/laks|torsk|fisk|rejer|sej\b/,"🐟"],[/pasta|spaghetti|penne|fusilli|rigatoni|tagliatelle|lasagne|makaroni/,"🍝"],[/nudler|nudel/,"🍜"],[/\bris\b|basmati|jasmin/,"🍚"],[/kartof/,"🥔"],[/gulerod|gulerød/,"🥕"],[/tomat/,"🍅"],[/løg|skalotte|porre|forårsløg/,"🧅"],[/hvidløg|fed\b/,"🧄"],[/broccoli/,"🥦"],[/majs/,"🌽"],[/agurk/,"🥒"],[/peber/,"🫑"],[/salat|spidskål|kål/,"🥬"],[/champignon|svamp/,"🍄"],[/avocado/,"🥑"],[/citron|lime/,"🍋"],[/æble/,"🍎"],[/æg\b/,"🥚"],[/mælk|fløde|creme fraiche|skyr|yoghurt/,"🥛"],[/ost|feta|mozzarella|parmesan/,"🧀"],[/smør/,"🧈"],[/brød|rugbrød|pita|tortilla|wrap|bolle|baguette|flute/,"🍞"],[/bønne|kikært|linse|ærter/,"🫘"],[/olie/,"🫒"],[/salt|peber|krydder|paprika|karry|oregano|timian|basilikum|persille/,"🧂"],[/ketchup|sauce|dressing|mayonnaise|pesto|soja|soya/,"🥫"],[/bouillon|fond/,"🍲"],[/mel\b|havregryn|rasp/,"🌾"],[/sukker|honning/,"🍯"]];
+const emoOf=t=>{const s=t.toLowerCase();const m=EMO.find(([re])=>re.test(s));return m?m[1]:"🥣"};
+let KIDP=DEFP;
+function ingTiles(r){return scaled(r,KIDP).map(i=>({e:emoOf(i.n),n:up(i.n),q:i.q!=null?num(i.q)+(i.u?" "+i.u:""):""}))}
+/* Originalens trin, ét for ét. Lange trin deles i hele sætninger, men intet udelades. */
+const origSteps=r=>(r.steps||"").split(/\n+/).map(x=>x.replace(/^\s*\d+[.)]\s*/,"").trim()).filter(Boolean);
+const ADULT=/ovn|grader|°|kniv|skær|hak|snit|kog|simr|steg|pande|gryde|varm|bag|grill|blender|komfur|rist|friter|afkøl|tøm|brænd/i;
+function kidEmoji(t){const s=t.toLowerCase();return /ovn|grader|°|bag|grill/.test(s)?"🔥":/kog|simr/.test(s)?"🍲":/steg|pande/.test(s)?"🍳":/skær|hak|kniv|snit/.test(s)?"🔪":/rør|bland|vend|pisk/.test(s)?"🥄":/server|anret|pynt/.test(s)?"🍽️":/hvile|køl|træk/.test(s)?"⏳":/riv/.test(s)?"🧀":(emoOf(s)==="🥣"?"👩‍🍳":emoOf(s))}
+function splitStep(t){
+  if(t.length<=220)return[t];
+  const parts=t.replace(/([.!?])\s+(?=[A-ZÆØÅ0-9])/g,"$1\u0001").split("\u0001"),o=[];let cur="";
+  for(const s of parts){if(cur&&(cur+" "+s).length>200){o.push(cur);cur=s}else cur=cur?cur+" "+s:s}
+  if(cur)o.push(cur);return o;
+}
+function localKid(r){
+  const st=origSteps(r).flatMap(splitStep);
+  return st.length?{intro:"Sådan laver I "+r.t+" sammen. Alle trin fra den originale opskrift er med.",steps:st.map(t=>({e:kidEmoji(t),t,w:ADULT.test(t)?"voksen":/server|dæk|pynt/i.test(t)?"barn":"sammen"})),tip:"Lad børnene aftale, hvem der må røre først.",v:2}:null;
+}
+/* Tjekker, at tider, temperaturer og ovn/hvile fra originalen findes i børneversionen */
+function kidMissing(r,steps){
+  const o=origSteps(r).join(" ").toLowerCase(),k=steps.map(s=>s.t).join(" ").toLowerCase(),miss=[];
+  for(const m of o.matchAll(/(\d+(?:[.,]\d+)?)\s?(°|grader|minutter|min\b|timer|time\b)/g)){const n=m[1];if(!(k.includes(n)||k.includes(n.replace(",","."))||k.includes(n.replace(".",","))))miss.push(m[0])}
+  for(const w of["ovn","grill","køleskab","fryser","hvile"])if(o.includes(w)&&!k.includes(w))miss.push(w);
+  return miss;
+}
+/* Standardforklaring uden Claude: bygget af ingredienserne, ikke af selve opskriften */
+function genericKid(r){
+  const s=(r.t+" "+r.ing).toLowerCase(),has=re=>re.test(s),st=[];
+  st.push({e:"🧼",t:"Vask hænder og find alle ingredienserne frem på bordet.",w:"barn"});
+  if(has(/gulerod|gulerød|løg|tomat|agurk|peber|broccoli|squash|salat|kål|champignon|porre|avocado/))st.push({e:"🥕",t:"Skyl grøntsagerne. En voksen skærer dem i stykker, og børnene må pille og lægge dem i en skål.",w:"sammen"});
+  if(has(/ost|mozzarella|parmesan|feta/))st.push({e:"🧀",t:"Børnene må rive eller smuldre osten.",w:"barn"});
+  if(has(/pasta|spaghetti|penne|fusilli|rigatoni|tagliatelle|\bris\b|basmati|kartof|nudler/))st.push({e:"🍝",t:"Kog pasta, ris, kartofler eller nudler i saltet vand efter anvisningen på pakken.",w:"voksen"});
+  if(has(/kylling|kød|oksekød|svine|flæsk|pølse|frikadelle|bacon|laks|torsk|fisk|rejer/))st.push({e:"🍳",t:"Steg eller varm kød, fisk eller pølser ved komfuret.",w:"voksen"});
+  st.push({e:"🥄",t:"Bland det hele sammen. Børnene må røre rundt og smage til med lidt salt og peber.",w:"sammen"});
+  st.push({e:"🍽️",t:"Dæk bord, og server maden. God appetit!",w:"barn"});
+  return{intro:"Sådan kan I lave "+r.t+" sammen.",steps:st,tip:"Lad børnene aftale, hvem der må røre først.",gen:true};
+}
+async function makeKid(id,force){
+  const r=byId(id);if(!r)return;S.kid=S.kid||{};kc={open:true,id,loading:false,err:""};
+  if(S.kid[id]&&!force&&(S.kid[id].v===2||!origSteps(r).length)){renderModal();return}
+  kc.loading=true;renderModal();
+  const ing=r.ing.trim()||"(ingen ingredienser noteret)";
+  const prompt=`Du skriver en børnevenlig version af en opskrift til en familie med børn på cirka 6 til 10 år, på dansk.
+Ret: ${r.t}
+Tid: ${r.min} minutter
+Ingredienser:
+${ing}
+${r.steps?"Originalens fremgangsmåde:\n"+r.steps:"Der er ingen kendt fremgangsmåde. Skriv et almindeligt, sikkert forløb ud fra retten og ingredienserne. Brug kun ingredienser fra listen plus vand, salt og peber."}
+Regler: korte, venlige sætninger. ${r.steps?"VIGTIGT: Alle trin fra originalens fremgangsmåde skal med, i samme rækkefølge. Spring intet over, og slå ikke trin sammen, så noget forsvinder. Er et trin langt, kan du dele det i flere børnetrin. Alle tider, temperaturer, ovn, grill, hviletid og køletid fra originalen skal stå med præcis de samme tal. Antal trin er ikke begrænset (højst 40).":"Højst 8 trin."} Hvert trin har ét emoji (e), en tekst (t) og hvem der gør det (w): "barn", "voksen" eller "sammen". Alt med kniv, kogende vand, komfur, ovn eller stegepande er "voksen" eller "sammen". Opfind ikke ingredienser. Skriv ingen tider eller temperaturer, der ikke står i originalen.
+Svar kun med JSON i denne form: {"intro":"to korte sætninger om retten","steps":[{"e":"🔪","t":"…","w":"voksen"}],"tip":"ét sjovt tip eller en lille opgave til børnene"}`;
+  try{
+    const sm=await cuse("sample");
+    if(!sm){const lk=localKid(r);S.kid[id]=lk||genericKid(r)}    else{const v=await sm.json(prompt);
+      if(v&&Array.isArray(v.steps)&&v.steps.length){
+        const ks=v.steps.slice(0,40).map(s=>({e:String(s.e||"👩‍🍳").slice(0,8),t:String(s.t||""),w:["barn","voksen","sammen"].includes(s.w)?s.w:"sammen"}));
+        const n=origSteps(r).length,bad=n&&(ks.length<Math.ceil(n*0.8)||kidMissing(r,ks).length);
+        const lk=bad?localKid(r):null;
+        /* Mangler Claudes version noget fra originalen, bruges i stedet originalens egne trin, så intet udelades */
+        S.kid[id]=lk?{...lk,intro:String(v.intro||lk.intro),tip:String(v.tip||lk.tip),v:2,fallback:true}:{intro:String(v.intro||""),tip:String(v.tip||""),steps:ks,ai:true,v:2};persist()}
+      else throw {code:"bad_answer",message:"Svaret kunne ikke bruges"}}
+  }catch(e){
+    const why=e&&e.code==="not_granted"?"Du har ikke givet siden lov til at spørge Claude.":e&&e.code==="rate_limited"?"For mange forsøg hos Claude.":"Claude kunne ikke svare lige nu"+(e&&(e.code||e.message)?" ("+String(e.code||e.message).slice(0,60)+")":"")+".";
+    /* Claude svarede ikke: vis originalens egne trin i børnevenlig opstilling, så man ikke står uden noget. v:1 gør, at næste åbning prøver Claude igen. */
+    const lk=localKid(r);
+    if(lk){S.kid[id]={...lk,v:1,fallback:true};kc.err=why+" Her er originalens trin i børnevenlig opstilling. Tryk på «Lav forklaringen igen» for at prøve Claude igen."}
+    else kc.err=why+" Prøv igen om lidt."}
+  kc.loading=false;renderModal();
+}
+function renderKid(){
+  const m=$("#modal"),r=byId(kc.id);m.hidden=false;if(!r){kc.open=false;m.hidden=true;return}
+  const c=(S.kid||{})[r.id],tiles=ingTiles(r),W={barn:"👧 Barnet gør det",voksen:"🧑 Voksen gør det",sammen:"🤝 I gør det sammen"};
+  m.innerHTML=`<div class="sheet kid" role="dialog" aria-modal="true" aria-label="Børnevenlig opskrift"><div class="sheet-h"><span class="chip">${r.min} min</span><span class="row no-print"><button class="btn small primary" data-act="printkid">🖨️ Print (A4)</button><button class="btn small" data-act="closekid">Luk</button></span></div>
+   <h2>${emoOf(r.t+" "+r.ing)} ${esc(r.t)}</h2><p class="hint" style="margin:0">Mængder til ${KIDP} ${KIDP===1?"person":"personer"}</p>
+   ${c&&c.intro?`<p class="intro">${esc(c.intro)}</p>`:""}
+   ${kc.loading?`<p class="hint">Claude skriver en børnevenlig version…</p>`:""}
+   ${kc.err?`<p class="notice">${esc(kc.err)}</p>`:""}
+   ${tiles.length?`<h3>Det skal du bruge</h3><div class="tiles">${tiles.map(t=>`<div class="tile"><span class="em">${t.e}</span><b>${esc(t.n)}</b><span class="src">${esc(t.q)}</span></div>`).join("")}</div>`:`<p class="hint">Der er ingen ingredienser noteret for retten.</p>`}
+   ${c&&c.steps.length?`<h3>Sådan gør I</h3>${c.steps.map((s,x)=>`<div class="step"><span class="num">${x+1}</span><div><span class="em">${esc(s.e)}</span><p>${esc(s.t)}</p><span class="who">${W[s.w]||W.sammen}</span></div></div>`).join("")}`:""}
+   ${c&&c.tip?`<div class="tip">💡 ${esc(c.tip)}</div>`:""}
+   ${c&&c.ai?`<p class="hint">Fremgangsmåden er skrevet af Claude ud fra retten og ingredienserne. Følg den rigtige opskrift for tider og temperaturer${r.u?`: <a href="${esc(r.u)}" target="_blank" rel="noopener">åbn opskrift ↗</a>`:""}.</p>`:""}
+   ${c&&c.gen?`<p class="hint">Standardforklaring bygget ud fra ingredienserne, uden hjælp fra Claude. Følg den rigtige opskrift for mængder, tider og temperaturer${r.u?`: <a href="${esc(r.u)}" target="_blank" rel="noopener">åbn opskrift ↗</a>`:""}.</p>`:""}
+   <div class="row no-print">${kc.loading?"":`<button class="btn small" data-act="kidagain" data-id="${esc(r.id)}">${c?"Lav forklaringen igen":"Lav børneversion"}</button>`}</div></div>`;
+}
+function renderModal(){if(kc.open)return renderKid();renderPick()}
+function renderPick(){
+  const m=$("#modal");if(!pk.open){m.hidden=true;m.innerHTML="";return}
+  m.hidden=false;
+  const tabs=[["find","Find i kartoteket"],["link","Indsæt link"],["own","Skriv selv"]];
+  let body="";
+  if(pk.tab==="find")body=`<input type="text" id="pkq" placeholder="Søg i ${recipes().length} opskrifter" value="${esc(pk.q)}" aria-label="Søg opskrift">
+    <div class="filters" style="margin:0"><label class="chk"><input type="checkbox" data-act="pkf" data-f="dinner" ${pk.dinner?"checked":""}>Kun aftensmad</label>
+    <label class="chk"><input type="checkbox" data-act="pkf" data-f="kids" ${pk.kids?"checked":""}>Kun børnevenlige</label>
+    <label class="chk"><input type="checkbox" data-act="pkf" data-f="fit" ${pk.fit?"checked":""}>Kun inden for dagens tid</label></div>
+    <div class="pkres" id="pkres">${pkResults()}</div>`;
+  else if(pk.tab==="link")body=`<form class="form" data-form="pklink"><p class="hint">Indsæt linket til en opskrift fra en hvilken som helst side. Siden kan ikke læse opskriften for dig, så skriv navnet og gerne ingredienserne. Opskriften gemmes i kartoteket.</p>
+    <label>Link<input type="url" name="u" required placeholder="https://"></label>
+    <label>Navn på retten<input type="text" name="t" required></label>
+    <label>Tid i minutter<input type="number" name="min" min="1" max="240" value="30" required></label>
+    <label>Opskriften er til antal personer<input type="number" name="pers" min="1" max="30" value="4"></label>
+    <label>Ingredienser, én pr. linje (valgfrit)<textarea name="ing" placeholder="400 g hakket oksekød&#10;1 dåse hakkede tomater"></textarea></label>
+    <button class="btn primary" type="submit">Gem i kartoteket og brug på ${DAYS[pk.i].toLowerCase()}</button></form>`;
+  else body=`<form class="form" data-form="pkown"><p class="hint">Skriv en opskrift selv. Den gemmes i kartoteket og kan bruges igen.</p>
+    <label>Navn på retten<input type="text" name="t" required></label>
+    <label>Tid i minutter<input type="number" name="min" min="1" max="240" value="30" required></label>
+    <label>Opskriften er til antal personer<input type="number" name="pers" min="1" max="30" value="4"></label>
+    <label>Ingredienser, én pr. linje (fx «300 g pasta»)<textarea name="ing"></textarea></label>
+    <label>Fremgangsmåde<textarea name="steps"></textarea></label>
+    <button class="btn primary" type="submit">Gem i kartoteket og brug på ${DAYS[pk.i].toLowerCase()}</button></form>`;
+  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Vælg ret til ${DAYS[pk.i]}"><div class="sheet-h"><h2>Vælg ret · ${DAYS[pk.i]}</h2><button class="btn small" data-act="closepick">Luk</button></div>
+    <div class="seg" style="grid-template-columns:repeat(3,1fr)">${tabs.map(([id,l])=>`<button data-act="pkTab" data-t="${id}" aria-pressed="${pk.tab===id}">${l}</button>`).join("")}</div>${body}</div>`;
+}
+function addCustom(o){
+  const id="c"+Date.now();
+  S.custom.push({id,t:o.t,u:o.u||"",min:o.min||30,pers:o.pers||4,src:"Egen",ing:o.ing||"",steps:o.steps||"",k:true});
+  return id;
+}
+function useOn(i,id){const w=week(wkey(cur)),d=w.days[i];d.t="r";d.r=id;RC=null;const r=byId(id);if(r&&r.min>30)d.long=true}
+
+/* ---------- Handlinger ---------- */
+function setWeek(o){cur=o;editId=null;render();location.hash=tab}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b)return;
+  const k=wkey(cur),w=week(k),a=b.dataset.act,i=+b.dataset.i;
+  if(b.id==="prev")return setWeek(shift(cur,-1));
+  if(b.id==="next")return setWeek(shift(cur,1));
+  if(b.id==="today")return setWeek(isoWeek(new Date()));
+  if(b.id==="suggest"){
+    const used=new Set(w.days.filter(d=>d.t==="r"&&d.r).map(d=>d.r));
+    const order=w.days.map((d,j)=>j).sort((x,y)=>(w.days[y].long?1:0)-(w.days[x].long?1:0));  // dage med mere tid først
+    order.forEach(j=>{const d=w.days[j];if(d.t==="r"&&!d.r&&!isPast(j)){const id=pick(k,used,d.long,d.main);if(id){d.r=id;used.add(id)}}});
+    persist();render();return}
+  if(b.id==="clear"){clearWeek(k);persist();render();setStatus("Ugen er ryddet. Varer uden hak er blevet på indkøbssedlen.");return}
+  if(b.dataset.tab){tab=b.dataset.tab;location.hash=tab;render();return}
+  if(a==="delmarked"){const n=deleteMarked(k);persist();render();setStatus(n===1?"1 vare er slettet fra listen.":n+" varer er slettet fra listen.");return}
+  if(a==="delchecked"){clearList(k);persist();render();setStatus("Afkrydsede varer er fjernet. Resten står stadig på listen.");return}
+  if(a==="restoregone"){w.gone={};persist();render();return}
+  if(a==="feedoff"){FEED=DEFAULT_FEED;try{localStorage.removeItem("madplan-feed")}catch(e){}loadOffers().then(()=>loadExtra()).then(()=>{RC=null;setStatus("Bruger den indbyggede adresse");render()});return}
+  if(a==="syncoff"){disableSync();return}
+  if(a==="refreshnow"&&SYNC){refreshAsk();return}
+  if(a==="refreshcheck"&&SYNC){refreshCheck();return}
+  if(a==="invcopy"&&INV){const t="Emne: "+INV.subject+"\n\n"+INV.body;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>setStatus("Teksten er kopieret"),()=>{window.prompt("Kopiér teksten:",t)});return}
+  if(a==="synccopy"&&SYNC){const t=inviteCode();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>setStatus("Invitationskoden er kopieret"),()=>{window.prompt("Kopiér invitationskoden:",t)});return}
+  if(a==="exportfile"){
+    if(window.claude&&typeof window.claude.use==="function"){(async()=>{try{const dl=await cuse("downloads");if(dl){await dl.save({filename:"madplan-"+todayIso()+".json",data:JSON.stringify(S)});setStatus("Filen er gemt")}else setStatus("Download er ikke muligt her. Brug «Kopiér som kode».")}catch(e){setStatus("Filen blev ikke gemt")}})();return}
+    const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"})),l=document.createElement("a");
+    l.href=u;l.download="madplan-"+todayIso()+".json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);setStatus("Filen er gemt");return}
+  if(a==="exportcode"){const t=JSON.stringify(S);
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>setStatus("Koden er kopieret"),()=>{window.prompt("Kopiér koden:",t)});return}
+  if(a==="persdn"||a==="persup"){if(isPast(i))return;const d=w.days[i];d.pers=Math.min(30,Math.max(1,persOf(d)+(a==="persup"?1:-1)));persist();render();return}
+  if(a==="kidrecipe"){const d=w.days[i];KIDP=persOf(d);if(d&&d.r)makeKid(d.r,false);return}
+  if(a==="kidagain"){makeKid(b.dataset.id,true);return}
+  if(a==="printkid"){try{window.print()}catch(e){setStatus("Print kunne ikke åbnes her. Brug browserens menu: Udskriv.")}return}
+  if(a==="closekid"){kc.open=false;renderModal();return}
+  if(a==="srcdel"){const u=b.dataset.u;S.sources=srcList().filter(x=>x.url!==u);persist();render();return}
+  if(a==="stdel"){const s=b.dataset.s;S.prefs={stores:prefStores().filter(x=>x!==s),custom:((S.prefs&&S.prefs.custom)||[]).filter(x=>x!==s)};persist();render();return}
+  if(a==="stup"||a==="stdown"||a==="stoff"||a==="ston"){
+    const l=prefStores(),s=b.dataset.s,x=l.indexOf(s);
+    if(a==="stup"&&x>0){[l[x-1],l[x]]=[l[x],l[x-1]]}
+    else if(a==="stdown"&&x>=0&&x<l.length-1){[l[x+1],l[x]]=[l[x],l[x+1]]}
+    else if(a==="stoff"&&x>=0&&l.length>1){l.splice(x,1)}
+    else if(a==="ston"&&x<0){l.push(s)}
+    S.prefs={stores:l,custom:(S.prefs&&S.prefs.custom)||[]};persist();render();return}
+  if((a==="type"||a==="reroll"||a==="openpick")&&isPast(i))return;
+  if(a==="type"){w.days[i].t=b.dataset.t;persist();render()}
+  else if(a==="reroll"){const d=w.days[i];const used=new Set(w.days.filter((x,j)=>j!==i&&x.t==="r"&&x.r).map(x=>x.r));if(d.r)used.add(d.r);const id=pick(k,used,d.long,d.main);noMatch={};if(id){d.r=id;persist();render()}else if(d.main){noMatch[i]=true;render()}}
+  else if(a==="mode"){mode=b.dataset.m;try{localStorage.setItem("madplan-mode",mode)}catch(e){}render()}
+  else if(a==="openpick"){pk={...pk,open:true,i,tab:"find",q:"",limit:40,fit:true};renderModal();setTimeout(()=>$("#pkq")?.focus(),30)}
+  else if(a==="closepick"){pk.open=false;renderModal()}
+  else if(a==="pkTab"){pk.tab=b.dataset.t;renderModal()}
+  else if(a==="pickrecipe"){useOn(pk.i,b.dataset.id);pk.open=false;persist();renderModal();render()}
+  else if(a==="pkmore"){pk.limit+=40;$("#pkres").innerHTML=pkResults()}
+  else if(a==="rmore"){rlim+=48;$("#reclist").innerHTML=recList()}
+  else if(a==="resetdone"){w.done={};persist();render()}
+  else if(a==="delextra"){const ix=+b.dataset.ix,mv=o=>{const n={};Object.keys(o||{}).forEach(key=>{const m=/^x\|(\d+)$/.exec(key);if(!m)n[key]=o[key];else if(+m[1]<ix)n[key]=o[key];else if(+m[1]>ix)n["x|"+(+m[1]-1)]=o[key]});return n};
+    w.extra.splice(ix,1);w.have=mv(w.have);w.done=mv(w.done);persist();render()}
+  else if(a==="edit"){editId=editId===b.dataset.id?null:b.dataset.id;tab="opskrifter";location.hash=tab;render()}
+  else if(a==="del"){const id=b.dataset.id;
+    if(S.custom.some(c=>c.id===id))S.custom=S.custom.filter(c=>c.id!==id);else(S.ov[id]=S.ov[id]||{}).hidden=true;
+    Object.values(S.weeks).forEach(x=>x.days.forEach(d=>{if(d.r===id)d.r=null}));persist();render()}
+  else if(a==="unhide"){Object.values(S.ov).forEach(o=>delete o.hidden);persist();render()}
+  else if(a==="goto"){cur={y:+b.dataset.k.split("-W")[0],w:+b.dataset.k.split("-W")[1]};tab="plan";location.hash=tab;render();scrollTo(0,0)}
+  else if(a==="copy"){const {items}=shopping(k);const t=items.filter(x=>!x.have).map(x=>"- "+up(x.n)+(x.q!=null?" "+num(x.q)+(x.u?" "+x.u:""):"")).join("\n");
+    const done=()=>{b.textContent="Kopieret";setTimeout(()=>b.textContent="Kopiér indkøbsliste",1500)};
+    (navigator.clipboard?.writeText(t)||Promise.reject()).then(done).catch(()=>{const ta=document.createElement("textarea");ta.value=t;document.body.append(ta);ta.select();try{document.execCommand("copy");done()}catch(e){}ta.remove()})}
+});
+document.addEventListener("change",ev=>{
+  const t=ev.target,k=wkey(cur),w=week(k);
+  if(["choose","long","main","pers"].includes(t.dataset.act)&&isPast(+t.dataset.i)){render();return}
+  if(t.dataset.act==="pers"){const d=w.days[+t.dataset.i];d.pers=Math.min(30,Math.max(1,Math.round(+t.value)||DEFP));persist();render();return}
+  if(t.dataset.act==="choose"){w.days[+t.dataset.i].r=t.value||null;persist();render()}
+  else if(t.dataset.act==="main"){const i=+t.dataset.i,d=w.days[i];d.main=t.value||"";noMatch={};
+    if(d.main){const r=d.r?byId(d.r):null;
+      if(!r||!matchMain(r,d.main)){const used=new Set(w.days.filter((x,j)=>j!==i&&x.t==="r"&&x.r).map(x=>x.r));const id=pick(k,used,d.long,d.main);if(id)d.r=id;else noMatch[i]=true}}
+    persist();render()}
+  else if(t.dataset.act==="long"){const d=w.days[+t.dataset.i];d.long=t.checked;
+    if(!d.long&&d.r&&(byId(d.r)?.min||0)>30)d.r=null;   // retten kræver mere tid end dagen tillader
+    persist();render()}
+  else if(t.dataset.act==="have"){if(t.checked)w.have[t.dataset.key]=true;else delete w.have[t.dataset.key];persist();render()}
+  else if(t.dataset.act==="done"){if(t.checked)w.done[t.dataset.key]=true;else delete w.done[t.dataset.key];persist();render()}
+  else if(t.dataset.act==="pkf"){pk[t.dataset.f]=t.checked;pk.limit=40;renderModal()}
+  else if(["rf","rt","rd","rk"].includes(t.id)){if(t.id==="rf")rf=t.value;if(t.id==="rt")rt=t.value;if(t.id==="rd")rd=t.checked;if(t.id==="rk")rk=t.checked;rlim=48;$("#reclist").innerHTML=recList()}
+  else if(t.id==="importfile"&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(!j||typeof j.weeks!=="object")throw 0;
+      S=Object.assign({weeks:{},custom:[],ov:{}},j);RC=null;fixLegacy();persist();render()}catch(e){setStatus("Filen kunne ikke læses")}};fr.readAsText(t.files[0])}
+  else if(t.id==="sdate"){shopDate=t.value||todayIso();render()}
+  else if(t.id==="smax"){maxStores=+t.value;render()}
+});
+document.addEventListener("input",ev=>{
+  if(ev.target.id==="rq"){rq=ev.target.value;rlim=48;$("#reclist").innerHTML=recList()}
+  else if(ev.target.id==="pkq"){pk.q=ev.target.value;pk.limit=40;$("#pkres").innerHTML=pkResults()}
+});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&(pk.open||kc.open)){pk.open=false;kc.open=false;renderModal()}});
+$("#modal").addEventListener("click",ev=>{if(ev.target.id==="modal"){pk.open=false;kc.open=false;renderModal()}});
+document.addEventListener("submit",ev=>{
+  ev.preventDefault();const f=ev.target,fd=new FormData(f),k=wkey(cur);
+  if(f.id==="extraform"){const v=$("#extrain").value.trim();if(v){week(k).extra.push({n:v,s:$("#extrastore").value});persist();render()}return}
+  if(f.dataset.form==="feedon"){
+    const u=(fd.get("url")||"").trim();
+    if(!FEEDOK.test(u)){setStatus("Adressen skal være en .json-fil på raw.githubusercontent.com eller github.io");return}
+    FEED=u;try{localStorage.setItem("madplan-feed",u)}catch(e){}
+    loadOffers().then(()=>loadExtra()).then(()=>{RC=null;setStatus(OFFSRC==="feed"?"Tilbud hentet fra din adresse":"Adressen kunne ikke læses. Bruger tilbuddene i filen.");render()});return}
+  if(f.dataset.form==="srcadd"){
+    let u=(fd.get("u")||"").trim();if(!/^https?:\/\//i.test(u))u="https://"+u;
+    let h;try{h=new URL(u)}catch(e){setStatus("Adressen kunne ikke læses");return}
+    const l=srcList();if(l.some(x=>x.url===u)){setStatus("Kilden er allerede på listen");return}
+    const n=(fd.get("n")||"").trim()||h.hostname.replace(/^www\./,"");
+    l.push({url:u,name:n});S.sources=l;persist();render();return}
+  if(f.dataset.form==="syncon"){enableSync(fd.get("url"),fd.get("room"));return}
+  if(f.dataset.form==="dlink"){
+    const u=(fd.get("u")||"").trim();
+    if(u&&!/^https:\/\/[^\s]+$/.test(u)){setStatus("Linket skal starte med https://");return}
+    S.dlink=u;INV=null;persist();setStatus(u?"Linket er gemt":"Linket er fjernet");render();return}
+  if(f.dataset.form==="invite"){
+    const to=(fd.get("to")||"").trim();
+    if(!SYNC){setStatus("Slå live deling til først");return}
+    if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(to)){setStatus("Skriv én gyldig mailadresse");return}
+    makeInvite(to);render();setStatus("Invitationen er klar. Vælg nedenfor, hvor mailen skal åbnes.");
+    setTimeout(()=>{const p=document.getElementById&&document.getElementById("invpanel");if(p&&p.scrollIntoView)p.scrollIntoView({block:"center",behavior:"smooth"})},50);return}
+  if(f.dataset.form==="syncinvite"){
+    try{const j=JSON.parse(decodeURIComponent(escape(atob((fd.get("code")||"").trim()))));enableSync(j.u,j.r)}
+    catch(e){syncMsg("Invitationskoden kunne ikke læses. Tjek, at hele koden er indsat, uden mellemrum.",false)}
+    return}
+  if(f.dataset.form==="importcode"){
+    try{const j=JSON.parse((fd.get("code")||"").trim());if(!j||typeof j.weeks!=="object")throw 0;
+      S=Object.assign({weeks:{},custom:[],ov:{}},j);RC=null;fixLegacy();persist();render()}
+    catch(e){setStatus("Koden kunne ikke læses")}
+    return}
+  if(f.dataset.form==="addstore"){
+    let n=(fd.get("n")||"").trim().replace(/\s+/g," ");if(!n)return;
+    const kn=knownStores(),hit=kn.find(s=>s.toLowerCase()===n.toLowerCase());if(hit)n=hit;
+    const l=prefStores();if(!l.includes(n))l.push(n);
+    const cu=(S.prefs&&S.prefs.custom)||[];if(!kn.includes(n))cu.push(n);
+    S.prefs={stores:l,custom:cu};persist();render();return}
+  if(f.dataset.xstore!==undefined){const v=f.querySelector("input").value.trim();if(v){week(k).extra.push({n:v,s:f.dataset.xstore});persist();render()}return}
+  if(f.dataset.form==="add"){addCustom({t:fd.get("t").trim(),u:(fd.get("u")||"").trim(),min:+fd.get("min")||30,pers:Math.min(30,Math.max(1,+fd.get("pers")||4)),ing:fd.get("ing")||"",steps:fd.get("steps")||""});persist();render();return}
+  if(f.dataset.form==="pklink"||f.dataset.form==="pkown"){
+    const id=addCustom({t:fd.get("t").trim(),u:(fd.get("u")||"").trim(),min:+fd.get("min")||30,pers:Math.min(30,Math.max(1,+fd.get("pers")||4)),ing:fd.get("ing")||"",steps:fd.get("steps")||""});
+    RC=null;useOn(pk.i,id);pk.open=false;persist();renderModal();render();return}
+  if(f.dataset.form==="edit"){const id=f.dataset.id,patch={u:(fd.get("u")||"").trim(),min:+fd.get("min")||30,ing:fd.get("ing")||"",pers:Math.min(30,Math.max(1,+fd.get("pers")||4))};
+    if(fd.get("steps")!=null)patch.steps=fd.get("steps");
+    const c=S.custom.find(x=>x.id===id);if(c)Object.assign(c,patch);else S.ov[id]=Object.assign(S.ov[id]||{},patch);
+    editId=null;persist();render()}
+});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["plan","indkob","opskrifter","historik","butikker"].includes(h)&&h!==tab){tab=h;render()}});
+{const h=location.hash.slice(1);if(["plan","indkob","opskrifter","historik","butikker"].includes(h))tab=h}
+cur=isoWeek(new Date());
+load();
+</script>
+
+</body></html>
