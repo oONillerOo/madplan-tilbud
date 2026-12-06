@@ -816,9 +816,19 @@ async function enableSync(url,room){
 }
 function disableSync(){stopStream();SYNC=null;try{localStorage.removeItem("madplan-sync")}catch(e){}SYNCMSG={t:"Deling er slået fra. Madplanen gemmes kun i denne browser.",ok:false};setStatus(SYNCMSG.t);render()}
 let INV=null;
+/* Madplanens adresse på GitHub Pages. Bruges i invitationen, hvis der ikke er gemt et andet link. */
+const PAGES_URL="https://oonilleroo.github.io/madplan-tilbud/";
+const appLink=()=>S.dlink||(/\.github\.io$/i.test(location.hostname)?location.origin+location.pathname:PAGES_URL);
 function makeInvite(to){
   const code=inviteCode();
-  const body=["Hej,","","Jeg har lavet en fælles madplan med indkøbsseddel, som vi kan arbejde i samtidig.","",(S.dlink?(/\.github\.io\//i.test(S.dlink)?"1. Åbn madplanen her i din browser (gem gerne siden som bogmærke eller på hjemmeskærmen):\n":"1. Hent madplanen her, og åbn filen i din browser (dobbeltklik på den, når den er hentet):\n")+S.dlink:"1. Åbn madplanen (filen madplan-standalone.html, som du får fra mig, eller siden i Claude, hvis du har fået adgang dertil)."),"2. Gå til fanen Butikker, og find afsnittet «Live deling uden Claude».","3. Indsæt denne invitationskode i feltet «Har du fået en invitationskode?» i madplanen (ikke i browserens adresselinje), og tryk på «Brug invitationskode»:","",code,"","4. Du får beskeden «Forbundet», og så ser du den samme madplan som mig.","","Koden er som en adgangskode, så del den ikke med andre. Alle med koden kan ændre planen.","","Mvh"].join("\n");
+  const link=appLink(),web=/\.github\.io\//i.test(link);
+  const body=["Hej,","","Jeg har lavet en fælles madplan med indkøbsseddel, som vi kan bruge sammen. Du skal ikke have Claude eller oprette en konto.","",
+    (web?"1. Åbn madplanen her i din browser (gem gerne siden som bogmærke eller på hjemmeskærmen):":"1. Hent madplanen her, og åbn filen i din browser (dobbeltklik på den, når den er hentet):"),link,"",
+    "2. Gå til fanen «Butikker», og find afsnittet «Live deling uden Claude».",
+    "3. Kopiér invitationskoden herunder. Indsæt den i feltet «Har du fået en invitationskode?» i madplanen (ikke i browserens adresselinje), og tryk på «Brug invitationskode»:","",
+    "Invitationskode:",code,"",
+    "4. Når der står «Forbundet», ser du den samme madplan og indkøbsseddel som mig, og vores ændringer dukker op hos hinanden.","",
+    "Koden er som en adgangskode, så del den ikke med andre. Alle med koden kan ændre planen.","","Mvh"].join("\n");
   const subject="Invitation til vores fælles madplan";
   const q=encodeURIComponent;
   INV={to,subject,body,
@@ -901,11 +911,11 @@ function vStores(){
    ${SYNC?`<div class="notice ok sharebox"><b>✅ Du er forbundet til den fælles madplan.</b> Rum: …${esc(SYNC.room.slice(-4))}</div>`:`<div class="notice sharebox"><b>⚪ Du er ikke forbundet endnu.</b> Indsæt en invitationskode eller en adresse og en delekode nedenfor.</div>`}
    ${SYNCMSG?`<div class="notice ${SYNCMSG.ok===true?"ok":SYNCMSG.ok===null?"":"bad"}" role="status">${esc(SYNCMSG.t)}</div>`:""}
    ${SYNC?`<p class="hint">Deling er slået til. Alle, der har samme adresse og delekode, ser de samme rettelser live. Giv de andre invitationskoden nedenfor. Den giver adgang til madplanen, så del den kun med dem, der skal have den.</p>
-     <form class="form" data-form="dlink"><label>Link til madplanen (fx din GitHub Pages-adresse, eller et downloadlink fra Google Drive delt med «alle med linket»)<input type="url" name="u" placeholder="https://" value="${esc(S.dlink||"")}"></label>
+     <form class="form" data-form="dlink"><label>Link til madplanen (fx din GitHub Pages-adresse, eller et downloadlink fra Google Drive delt med «alle med linket»)<input type="url" name="u" placeholder="${esc(PAGES_URL)}" value="${esc(S.dlink||"")}"></label>
       <div class="addrow"><button class="btn" type="submit">Gem linket</button></div></form>
      <form class="form" data-form="invite"><label>Inviter en person med mail<input type="email" name="to" required placeholder="navn@eksempel.dk" autocomplete="off"></label>
       <button class="btn primary" type="submit">Opret invitation</button></form>
-     ${INV?`<div class="panel" id="invpanel" style="margin:10px 0"><p class="hint">Invitationen til <b>${esc(INV.to)}</b> er klar. Madplanen kan ikke sende mails selv. Vælg, hvor mailen skal åbnes, og tryk på send dér. ${S.dlink?"Mailen indeholder dit downloadlink til madplanen.":"Der er intet downloadlink i mailen. Indsæt et ovenfor, eller vedhæft filen selv."}</p>
+     ${INV?`<div class="panel" id="invpanel" style="margin:10px 0"><p class="hint">Invitationen til <b>${esc(INV.to)}</b> er klar. Madplanen kan ikke sende mails selv. Vælg, hvor mailen skal åbnes, og tryk på send dér. Mailen indeholder linket til madplanen (${esc(appLink())}) og invitationskoden.</p>
        <div class="addrow"><a class="btn primary" href="${esc(INV.gmail)}" target="_blank" rel="noopener">Åbn i Gmail</a><a class="btn primary" href="${esc(INV.outlook)}" target="_blank" rel="noopener">Åbn i Outlook</a><a class="btn" href="${esc(INV.href)}" target="_blank" rel="noopener">Åbn i mailprogram</a><button class="btn" data-act="invcopy">Kopiér teksten</button></div>
        <p class="hint">Åbner intet sig, så tryk på «Kopiér teksten», og indsæt den i en ny mail til ${esc(INV.to)}.</p></div>`:""}
      <div class="addrow"><button class="btn" data-act="synccopy">Kopiér invitationskode</button><button class="btn ghost" data-act="syncoff">Slå deling fra</button></div>`
