@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Ugens Madplan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,6 +130,27 @@ select,input[type=text],input[type=url],input[type=number],input[type=date],text
 .item .qty{font-variant-numeric:tabular-nums;white-space:nowrap}
 .item .price{min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--deal)}
 .item .qty{min-width:3.2em;text-align:right;color:var(--muted)}
+/* Indkøbsliste: kun navn og pris; tryk på varen for at se resten */
+.item{flex-wrap:wrap;align-items:center;cursor:default}
+.item .chk{display:flex;align-items:center;cursor:pointer;padding:2px 0}
+.item .itemhead{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;box-shadow:none;border-radius:0;min-height:0}
+.item .itemhead .chev{color:var(--muted);font-size:.8rem;transition:transform .15s;flex:none}
+.item.open .itemhead .chev{transform:rotate(180deg)}
+.item .qtybox{display:flex;align-items:center;gap:3px;flex:none}
+.item{gap:8px}
+.item .itemhead{gap:6px}
+.item .itemhead .name b{overflow-wrap:break-word;word-break:normal;hyphens:auto;-webkit-hyphens:auto}
+.item .itemhead .price{min-width:2.8em;white-space:nowrap}
+.item .itemhead .chev{font-size:.7rem}
+.item .qtyin{width:3.1em;padding:4px 5px;font:inherit;font-size:.95rem;text-align:right;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font-variant-numeric:tabular-nums}
+.item .qtybox.edited .qtyin{border-color:var(--accent);font-weight:600}
+.item .qtybox .unit{color:var(--muted);font-size:.8rem;min-width:1.9em}
+.item .carrytag{display:inline-block;font-size:.7rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.item .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+.item .itemmore{display:none;flex-basis:100%;padding:2px 0 4px 34px}
+.item.open .itemmore{display:block}
+.item .itemmore .qtyline{display:block;font-size:.85rem}
+.item .itemmore .btn{margin-top:6px}
 .steps{white-space:pre-wrap;font-size:.85rem;color:var(--muted);margin-top:6px}
 details summary{cursor:pointer;font-size:.85rem;color:var(--accent)}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(10,20,15,.55);display:flex;align-items:flex-start;justify-content:center;
@@ -534,7 +555,7 @@ function scaleQ(q,u,f){
   return Math.max(.5,Math.round(v*2)/2);
 }
 const scaled=(r,pers)=>{const f=pers/(r.pers||DEFP);return parseIng(r.ing).map(i=>({...i,q:scaleQ(i.q,i.u,f)}))};
-function shopping(k){
+function ownShopping(k){
   const w=week(k),map=new Map(),missing=[];
   w.days.forEach(d=>{
     if(d.t!=="r"||!d.r)return;const r=byId(d.r);if(!r)return;
@@ -548,26 +569,108 @@ function shopping(k){
     else{if(x.q!=null)e.q=(e.q||0)+x.q;(x.src||[]).forEach(t=>{if(!e.src.includes(t))e.src.push(t)})}});
   w.extra.forEach((x,ix)=>{const o=typeof x==="string"?{n:x,s:null}:x;map.set("x|"+ix,{key:"x|"+ix,n:o.n,u:"",q:null,src:[],extra:ix,xs:o.s})});
   w.gone=w.gone||{};
-  const items=[...map.values()].filter(e=>!w.gone[e.key]).map(e=>({...e,cat:catOf(e.n),have:!!w.have[e.key],done:!!w.done[e.key]}));
+  const qo=w.qty||{};
+  const items=[...map.values()].map(e=>goneLeft(w.gone[e.key],e)).filter(Boolean).map(e=>e.extra==null&&qo[e.key]!=null?{...e,q0:e.q,q:qo[e.key],qEdited:true}:e).map(e=>({...e,cat:catOf(e.n),have:!!w.have[e.key],done:!!w.done[e.key]}));
   return{items,missing};
 }
 
+/* Slettede varer huskes med de retter og den mængde, der blev slettet.
+   Kommer der en ny ret til med samme vare (eller flere personer), vises den nye mængde igen. */
+function goneLeft(g,e){
+  if(!g)return e;
+  if(g===true)return e.src.length?e:null;   // ældre sletning uden detaljer: vis igen, hvis en ret i planen bruger varen
+  const s=g.s||[],q=g.q;
+  const nyRet=e.src.some(t=>!s.includes(t));
+  if(!nyRet&&(e.q==null||q==null||e.q<=q+1e-9))return null;
+  if(e.q!=null&&q!=null&&e.src.some(t=>s.includes(t))){const rest=Math.round((e.q-q)*1000)/1000;if(rest<=0)return null;return{...e,q:rest}}
+  return e;
+}
+function markGone(w,i){
+  if(i.carry){if(w.qty)delete w.qty[i.key];const sw=week(i.carry.wk),si=i.carry.item;
+    if(si.extra!=null){if(PEND)(PEND[i.carry.wk]=PEND[i.carry.wk]||[]).push(si.extra);else removeExtras(sw,[si.extra])}
+    else{sw.gone=sw.gone||{};markGone(sw,si)}
+    return}
+  const o=w.gone[i.key],old=o&&o!==true?o:{s:[],q:0};
+  const s=[...new Set([...(old.s||[]),...(i.src||[])])];
+  const base=i.qEdited?i.q0:i.q;
+  const q=base==null?(old.q||null):(old.q||0)+base;
+  w.gone[i.key]={s,q};
+  if(w.qty)delete w.qty[i.key];
+}
+/* Fortryd: husk kun hvad den seneste sletning fjernede, så «Gendan slettede» kun henter det tilbage */
+function withUndo(k,fn){
+  const wks=[k,...carrySources(k)],snap={};
+  wks.forEach(x=>{const w=week(x);w.gone=w.gone||{};w.keep=w.keep||[];snap[x]={q:{...(w.qty||{})},g:{...w.gone},x:w.extra.slice(),k:w.keep.slice(),h:{...w.have},d:{...w.done}}});
+  const n0=shopping(k).items.length;
+  const r=batch(fn);
+  const n=n0-shopping(k).items.length;
+  if(n>0){const per={};
+    wks.forEach(x=>{const w=week(x),b=snap[x];
+      const gone={};new Set([...Object.keys(b.g),...Object.keys(w.gone)]).forEach(key=>{if(JSON.stringify(b.g[key])!==JSON.stringify(w.gone[key]))gone[key]=b.g[key]===undefined?null:b.g[key]});
+      const left=w.extra.slice(),extra=[];b.x.forEach(v=>{const j=left.indexOf(v);if(j>=0)left.splice(j,1);else extra.push(v)});
+      const keep=b.k.filter(v=>!w.keep.includes(v));
+      const marks={};new Set([...Object.keys(b.h),...Object.keys(b.d),...Object.keys(b.q)]).forEach(key=>{if(/^x\|/.test(key))return;
+        const m={h:!!b.h[key]&&!w.have[key],d:!!b.d[key]&&!w.done[key],q:b.q[key]!=null&&(w.qty||{})[key]==null?b.q[key]:null};if(m.h||m.d||m.q!=null)marks[key]=m});
+      if(Object.keys(gone).length||extra.length||keep.length||Object.keys(marks).length)per[x]={gone,extra,keep,marks}});
+    week(k).undo={v:2,n,per};
+  }
+  return r;
+}
+function undoLast(k){
+  const u=week(k).undo;if(!u)return 0;
+  if(u.v===2){Object.entries(u.per||{}).forEach(([x,p])=>{const w=week(x);w.gone=w.gone||{};
+    Object.entries(p.gone||{}).forEach(([key,v])=>{if(v===null)delete w.gone[key];else w.gone[key]=v});
+    (p.extra||[]).forEach(v=>w.extra.push(v));w.keep=(w.keep||[]).concat(p.keep||[]);
+    Object.entries(p.marks||{}).forEach(([key,m])=>{if(m.h)w.have[key]=true;if(m.d)w.done[key]=true;if(m.q!=null)(w.qty=w.qty||{})[key]=m.q})});
+    delete week(k).undo;return u.n}
+  const w=week(k);w.gone=w.gone||{};
+  Object.entries(u.gone||{}).forEach(([key,v])=>{if(v===null)delete w.gone[key];else w.gone[key]=v});
+  (u.extra||[]).forEach(x=>w.extra.push(x));
+  w.keep=(w.keep||[]).concat(u.keep||[]);
+  Object.entries(u.marks||{}).forEach(([key,m])=>{if(m.h)w.have[key]=true;if(m.d)w.done[key]=true;if(m.q!=null)(w.qty=w.qty||{})[key]=m.q});
+  delete w.undo;return u.n;
+}
+/* Overførsel: varer, der ikke er slettet (eller markeret som købt/hjemme) i tidligere uger og indeværende uge,
+   kommer med på sedlen for indeværende uge og de næste 2 uger. Sletter man dem, slettes de i den uge, de kom fra. */
+const CARRY_BACK=8;
+function carryWeeks(){const t=isoWeek(new Date()),a=[];for(let n=-CARRY_BACK;n<=2;n++)a.push(wkey(shift(t,n)));return a}
+function carrySources(k){const a=carryWeeks(),ix=a.indexOf(k);if(ix<CARRY_BACK)return[];return a.slice(0,Math.min(ix,CARRY_BACK+1)).filter(x=>S.weeks[x])}   // kun uger til og med indeværende uge sender varer videre
+function shopping(k){
+  const own=ownShopping(k),src=carrySources(k);if(!src.length)return own;
+  const w=week(k),qo=w.qty||{},items=own.items.slice();
+  src.forEach(x=>{const sw=S.weeks[x],no=+x.split("-W")[1];
+    ownShopping(x).items.forEach(i=>{if(i.have||i.done)return;if((sw.gone||{})[i.key]===true)return;
+      const key="c|"+x+"|"+i.key;
+      const e={...i,key,carry:{wk:x,item:i},from:no,extra:null};delete e.qEdited;delete e.q0;
+      if(qo[key]!=null){e.q0=i.q;e.q=qo[key];e.qEdited=true}
+      e.have=!!w.have[key];e.done=!!w.done[key];items.push(e)})});
+  return{items,missing:own.missing};
+}
+let PEND=null;   // egne varer fra tidligere uger, der skal fjernes samlet (indeks forskydes ellers)
+function removeExtras(w,ixs){[...new Set(ixs)].sort((a,b)=>b-a).forEach(ix=>{
+  const mv=o=>{const n={};Object.keys(o||{}).forEach(key=>{const m=/^x\|(\d+)$/.exec(key);if(!m)n[key]=o[key];else if(+m[1]<ix)n[key]=o[key];else if(+m[1]>ix)n["x|"+(+m[1]-1)]=o[key]});return n};
+  w.extra.splice(ix,1);w.have=mv(w.have);w.done=mv(w.done)})}
+function batch(fn){PEND={};try{return fn()}finally{const p=PEND;PEND=null;Object.entries(p).forEach(([x,ixs])=>removeExtras(week(x),ixs))}}
 /* Ryd liste: afkrydsede varer fjernes, varer uden hak bliver stående */
 function dropChecked(w,items){
   const drop=new Set(items.filter(i=>(i.have||i.done)&&i.extra!=null).map(i=>i.extra));
   w.extra=w.extra.filter((x,ix)=>!drop.has(ix));
   w.gone=w.gone||{};
-  items.filter(i=>(i.have||i.done)&&i.extra==null).forEach(i=>{w.gone[i.key]=true});
+  items.filter(i=>(i.have||i.done)&&i.extra==null).forEach(i=>markGone(w,i));
   w.keep=(w.keep||[]).filter(x=>!w.gone[x.key]);
   w.have={};w.done={};
 }
 function clearList(k){const w=week(k);dropChecked(w,shopping(k).items)}
+/* Nulstil kurv: hele indkøbslisten slettes, uanset om varerne er markeret eller ej */
+function resetAll(k){const w=week(k);w.gone=w.gone||{};
+  shopping(k).items.filter(i=>i.extra==null).forEach(i=>markGone(w,i));
+  w.extra=[];w.keep=[];w.have={};w.done={}}
 /* Slet markerede (Handl): kun varer med flueben i kurven slettes. Andre hak bevares. */
 function deleteMarked(k){
   const w=week(k),del=shopping(k).items.filter(i=>i.done&&!i.have);
   const xs=new Set(del.filter(i=>i.extra!=null).map(i=>i.extra));
   w.gone=w.gone||{};
-  del.filter(i=>i.extra==null).forEach(i=>{w.gone[i.key]=true;delete w.done[i.key]});
+  del.filter(i=>i.extra==null).forEach(i=>{markGone(w,i);delete w.done[i.key]});
   w.keep=(w.keep||[]).filter(x=>!w.gone[x.key]);
   const mv=o=>{const n={};Object.keys(o||{}).forEach(key=>{const m=/^x\|(\d+)$/.exec(key);
     if(!m){n[key]=o[key];return}const ix=+m[1];if(xs.has(ix))return;
@@ -578,7 +681,7 @@ function deleteMarked(k){
 }
 /* Ryd ugen: retterne fjernes, men varer uden hak bliver på indkøbssedlen */
 function clearWeek(k){
-  const w=week(k),before=shopping(k).items;
+  const w=week(k),before=ownShopping(k).items;
   const keep=before.filter(i=>!i.have&&!i.done&&i.extra==null).map(i=>({key:i.key,n:i.n,u:i.u,q:i.q,src:i.src.slice()}));
   w.days.forEach((d,j)=>{if(!isPast(j))d.r=null});
   w.keep=[];
@@ -627,7 +730,7 @@ function eligible(k,exclude,long){const bl=blocked();
   const titles=new Set([...bl,...exclude].map(id=>byId(id)).filter(Boolean).map(r=>normT(r.t)));
   return recipes().filter(r=>r.dinner&&r.k&&r.ing.trim()&&(long||r.min<=30)&&!bl.has(r.id)&&!exclude.has(r.id)&&!titles.has(normT(r.t)))}
 /* Hovedingrediens pr. dag: opskriftens ingredienser eller titel skal matche */
-const MAIN=[["kylling","Kylling",/kylling/],["oksekoed","Hakket oksekød",/oksekød|hakket (okse|kalv)/],["svin","Svinekød og flæsk",/svine|flæsk|medister|mørbrad|skinke|nakkefilet/],["fisk","Fisk og skaldyr",/laks|torsk|\bfisk|rejer|\bsej\b|rødspætte|fiskefilet|fiskefrikadelle/],["pasta","Pasta",/pasta|spaghetti|penne|fusilli|rigatoni|tagliatelle|lasagne|makaroni|fettuccine/],["kartofler","Kartofler",/kartof|kartoffel/],["ris","Ris",/\bris\b|basmati|jasmin/],["nudler","Nudler",/nudler|nudel/],["polser","Pølser",/pølse/],["frikadeller","Frikadeller",{test:t=>/frikadelle|karbonade|kødboller/.test(t.replace(/(fiske?|lakse?|torske?|kyllinge?|grøntsags|vegetar|bønne)frikadelle/g,""))}],["aeg","Æg",/\bæg\b|omelet|æggekage/],["wraps","Tortilla og wraps",/tortilla|wrap|taco|fajita/],["bacon","Bacon",/bacon/],["vegetar","Vegetarisk (ingen kød eller fisk)",null]];
+const MAIN=[["kylling","Kylling",/kylling/],["oksekoed","Hakket oksekød",/oksekød|hakket okse/],["svin","Svinekød og flæsk",/svine|flæsk|medister|mørbrad|skinke|nakkefilet/],["fisk","Fisk og skaldyr",/laks|torsk|\bfisk|rejer|\bsej\b|rødspætte|fiskefilet|fiskefrikadelle/],["pasta","Pasta",/pasta|spaghetti|penne|fusilli|rigatoni|tagliatelle|lasagne|makaroni|fettuccine/],["kartofler","Kartofler",/kartof|kartoffel/],["ris","Ris",/\bris\b|basmati|jasmin/],["nudler","Nudler",/nudler|nudel/],["polser","Pølser",/pølse/],["frikadeller","Frikadeller",{test:t=>/frikadelle|karbonade|kødboller/.test(t.replace(/(fiske?|lakse?|torske?|kyllinge?|grøntsags|vegetar|bønne)frikadelle/g,""))}],["aeg","Æg",/\bæg\b|omelet|æggekage/],["wraps","Tortilla og wraps",/tortilla|wrap|taco|fajita/],["bacon","Bacon",/bacon/],["vegetar","Vegetarisk (ingen kød eller fisk)",null]];
 const MEAT=/kylling|oksekød|hakket|svine|flæsk|medister|mørbrad|skinke|nakkefilet|laks|torsk|fisk|rejer|sej|rødspætte|pølse|frikadelle|bacon|kød|tun\b|kalv|lam\b|and\b|bøf/;
 function matchMain(r,key){
   if(!key)return true;const m=MAIN.find(x=>x[0]===key);if(!m)return true;
@@ -882,17 +985,18 @@ function priceInfo(i){
   else if(e&&e.p!=null){const nm=up(e.n.replace(/\s*\/.*$/,"").replace(/\s+(\d+\s*)?(gr|g|kg|ml|l)\.?$/i,"").toLowerCase());now={p:e.p,t:`Normalpris: ${nm}, ${e.k}`}}
   return{now,soon};
 }
+const openItems=new Set();
 function itemRow(i,which){
   const checked=which==="plan"?i.have:i.done;
   const cls=(i.have?" have":"")+(i.done&&mode==="go"?" done":"");
   const p=priceInfo(i);
   const lines=(p.now?`<span class="${p.now.offer?"dealtxt":"src"}">${esc(p.now.t)}</span>`:i.extra!=null?`<span class="src">Egen vare, ingen pris</span>`:i.store?`<span class="src">Pris ikke fundet hos ${esc(i.store)}</span>`:"")
     +(p.soon?`<span class="dealtxt">Kommer på tilbud ${dkDate(p.soon.f)}: ${num(p.soon.p)} kr · ${esc(p.soon.l)}</span>`:"");
-  return`<label class="item${cls}"><input type="checkbox" data-act="${mode==="go"?"done":"have"}" data-key="${esc(i.key)}" ${checked?"checked":""}>
-    <span class="name"><b>${esc(up(i.n))}</b>${i.src.length?`<span class="src">${esc(i.src.join(", "))}</span>`:""}${lines}</span>
-    <span class="qty">${i.q!=null?num(i.q)+(i.u?" "+i.u:""):""}</span>
-    <span class="price">${p.now?num(p.now.p)+" kr":"–"}</span>
-    ${i.extra!=null?`<button class="btn small ghost" data-act="delextra" data-ix="${i.extra}" aria-label="Fjern">✕</button>`:""}</label>`;
+  const open=openItems.has(i.key);
+  return`<div class="item${cls}${open?" open":""}"><label class="chk"><input type="checkbox" data-act="${mode==="go"?"done":"have"}" data-key="${esc(i.key)}" ${checked?"checked":""} aria-label="${esc(up(i.n))}"></label>
+    <div class="itemhead" role="button" tabindex="0" data-act="toggleitem" data-key="${esc(i.key)}" aria-expanded="${open}"><span class="name"><b>${esc(up(i.n))}</b>${i.carry?` <span class="carrytag">uge ${i.from}</span>`:""}</span>${i.extra==null?`<span class="qtybox${i.qEdited?" edited":""}"><input type="text" inputmode="decimal" class="qtyin" data-act="qty" data-key="${esc(i.key)}" value="${i.q!=null?num(i.q):""}" placeholder="–" aria-label="Mængde ${esc(up(i.n))}${i.u?" i "+esc(i.u):""}">${i.u?`<span class="unit">${esc(i.u)}</span>`:""}</span>`:""}<span class="price">${p.now?num(p.now.p)+" kr":"–"}</span><span class="chev" aria-hidden="true">▾</span></div>
+    <div class="itemmore">${i.carry?`<span class="qtyline">Ikke handlet i uge ${i.from}. Sletter du den her, forsvinder den også fra uge ${i.from}.</span>`:""}${i.qEdited?`<span class="qtyline">Du har rettet mængden. Opskriften siger ${i.q0!=null?num(i.q0)+(i.u?" "+i.u:""):"ingen mængde"}. <button type="button" class="linkbtn" data-act="qtyreset" data-key="${esc(i.key)}">Brug opskriftens mængde</button></span>`:""}${i.src.length?`<span class="src">${esc(i.src.join(", "))}</span>`:""}${lines}
+    ${i.extra!=null?`<button class="btn small ghost" data-act="delextra" data-ix="${i.extra}">✕ Fjern varen</button>`:""}</div></div>`;
 }
 function catBlock(list){
   return ORDER.map(c=>{const l=list.filter(i=>i.cat===c).sort((a,b)=>(a.done-b.done)||a.n.localeCompare(b.n,"da"));
@@ -922,14 +1026,14 @@ function vShop(k){
     <label>Antal butikker<select id="smax"><option value="1" ${maxStores===1?"selected":""}>1 butik</option><option value="2" ${maxStores===2?"selected":""}>Op til 2 butikker</option></select></label></div>`;
   const miss=missing.length?`<p class="notice">Ingredienser mangler for: ${missing.map(r=>`<button data-act="edit" data-id="${r.id}">${esc(r.t)}</button>`).join(", ")}. Åbn opskriften, og tilføj dem, så kommer de med på sedlen.</p>`:"";
   const extra=`<form class="addrow" id="extraform"><input type="text" id="extrain" placeholder="Egen vare, fx bleer" aria-label="Egen vare"><select id="extrastore" aria-label="Butik">${prefStores().map(s=>`<option ${s===(stores[0]||opt.primary)?"selected":""}>${s}</option>`).join("")}</select><button class="btn" type="submit">Tilføj</button></form><p class="hint">Egne varer får ikke hentet pris.</p>`;
-  const nDone=active.filter(i=>i.done).length,nGone=Object.keys(w.gone||{}).length;
+  const nDone=active.filter(i=>i.done).length,nGone=w.undo?w.undo.n:0;
   const nChk=items.filter(i=>i.have||i.done).length;
-  const goBar=`<div class="addrow listbar">${mode==="go"?`<button class="btn primary" data-act="delmarked" ${nDone?"":"disabled"}>Slet markerede (${nDone})</button>`:`<button class="btn" data-act="delchecked" ${nChk?"":"disabled"}>Ryd liste · fjern ${nChk} afkrydsede</button>`}${nGone?`<button class="btn ghost" data-act="restoregone">Gendan slettede (${nGone})</button>`:""}</div>`;
+  const goBar=`<div class="addrow listbar">${mode==="go"?`<button class="btn primary" data-act="delmarked" ${nDone?"":"disabled"}>Slet markerede (${nDone})</button>`:`<button class="btn" data-act="delchecked" ${nChk?"":"disabled"}>Ryd liste · fjern ${nChk} afkrydsede</button>`}<button class="btn ghost" data-act="resetdone" ${items.length?"":"disabled"}>Nulstil kurv</button>${nGone?`<button class="btn ghost" data-act="restoregone">Gendan slettede (${nGone})</button>`:""}</div>`;
   const hint=mode==="plan"?`<p class="hint">Sæt hak ved det, du allerede har hjemme. Så fjernes det fra sedlen, og tilbudsberegningen opdateres. Skift til «Handl», når du står i butikken.</p>`:`<p class="hint">Sæt hak ved varer, når de ligger i kurven. De samles under «I kurven». Tryk på «Slet markerede» for at fjerne dem fra listen.</p>`;
   const side=mode==="plan"?`<div class="panel"><h2>Har allerede (${have.length})</h2>${have.length?have.map(i=>itemRow(i,"plan")).join(""):`<p class="empty">Intet afkrydset endnu.</p>`}
-    <div class="addrow"><button class="btn" data-act="copy">Kopiér indkøbsliste</button><button class="btn ghost" data-act="resetdone">Nulstil kurv</button></div></div>`:"";
+    <div class="addrow"><button class="btn" data-act="copy">Kopiér indkøbsliste</button></div></div>`:"";
   const priceNote=`<details class="info" id="priceinfo"${infoOpen?" open":""}><summary><span class="i" aria-hidden="true">i</span>Om priser og tilbud</summary><p class="hint">${shopDate>OFFER_TO?"Indkøbsdagen ligger efter de tilbudsaviser, jeg har læst, så priserne er hentet fra seneste avis. ":"Starter ugens avis først senere end i dag, bruges den, der gælder nu. "}Der søges kun i de butikker, du har valgt under fanen Butikker. Varer uden pris købes i rækkefølgen ${esc(prefStores().join(", "))}, i den af de valgte butikker, der står først i den rækkefølge. Priserne gælder én pakke, ikke den mængde opskriften bruger. Normalpris er kun hentet for Rema 1000 (deres webshop, 2. dec). For de andre butikker kan jeg kun se tilbud, så «Pris ikke fundet» betyder, at varen hverken er på tilbud nu eller i en tilbudsavis. «Kommer på tilbud» viser tilbud, der starter inden for 7 dage efter indkøbsdagen.</p></details>`;
-  return bar+dealBox+priceNote+`<div class="cols ${mode==="go"?"one":""}"><div class="panel">${hint}${goBar}${miss}${sections}${extra}${mode==="go"?`<div class="addrow"><button class="btn ghost" data-act="resetdone">Nulstil kurv</button></div>`:""}</div>${side}</div>`;
+  return bar+dealBox+priceNote+`<div class="cols ${mode==="go"?"one":""}"><div class="panel">${hint}${goBar}${miss}${sections}${extra}</div>${side}</div>`;
 }
 function recCard(r,k){
   const lu=lastUsed(r.id,k),ing=parseIng(r.ing).length;
@@ -1138,9 +1242,14 @@ function useOn(i,id){const w=week(wkey(cur)),d=w.days[i];d.t="r";d.r=id;RC=null;
 
 /* ---------- Handlinger ---------- */
 function setWeek(o){cur=o;editId=null;render();location.hash=tab}
+function toggleItem(h){const key=h.dataset.key,row=h.closest(".item");if(openItems.has(key))openItems.delete(key);else openItems.add(key);
+  if(row){row.classList.toggle("open",openItems.has(key));h.setAttribute("aria-expanded",openItems.has(key))}}
+document.addEventListener("keydown",ev=>{const h=ev.target.closest&&ev.target.closest('.itemhead');if(h&&ev.target===h&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();toggleItem(h)}});
 document.addEventListener("click",ev=>{
+  const ih=ev.target.closest('.itemhead');if(ih&&!ev.target.closest("input,button,label")){toggleItem(ih);return}
   const b=ev.target.closest("button");if(!b)return;
   const k=wkey(cur),w=week(k),a=b.dataset.act,i=+b.dataset.i;
+  if(a==="qtyreset"){if(w.qty)delete w.qty[b.dataset.key];persist();render();return}
   if(b.id==="prev")return setWeek(shift(cur,-1));
   if(b.id==="next")return setWeek(shift(cur,1));
   if(b.id==="today")return setWeek(isoWeek(new Date()));
@@ -1149,11 +1258,11 @@ document.addEventListener("click",ev=>{
     const order=w.days.map((d,j)=>j).sort((x,y)=>(w.days[y].long?1:0)-(w.days[x].long?1:0));  // dage med mere tid først
     order.forEach(j=>{const d=w.days[j];if(d.t==="r"&&!d.r&&!isPast(j)){const id=pick(k,used,d.long,d.main);if(id){d.r=id;used.add(id)}}});
     persist();render();return}
-  if(b.id==="clear"){clearWeek(k);persist();render();setStatus("Ugen er ryddet. Varer uden hak er blevet på indkøbssedlen.");return}
+  if(b.id==="clear"){clearWeek(k);delete week(k).undo;persist();render();setStatus("Ugen er ryddet. Varer uden hak er blevet på indkøbssedlen.");return}
   if(b.dataset.tab){tab=b.dataset.tab;location.hash=tab;render();return}
-  if(a==="delmarked"){const n=deleteMarked(k);persist();render();setStatus(n===1?"1 vare er slettet fra listen.":n+" varer er slettet fra listen.");return}
-  if(a==="delchecked"){clearList(k);persist();render();setStatus("Afkrydsede varer er fjernet. Resten står stadig på listen.");return}
-  if(a==="restoregone"){w.gone={};persist();render();return}
+  if(a==="delmarked"){const n=withUndo(k,()=>deleteMarked(k));persist();render();setStatus(n===1?"1 vare er slettet fra listen.":n+" varer er slettet fra listen.");return}
+  if(a==="delchecked"){withUndo(k,()=>clearList(k));persist();render();setStatus("Afkrydsede varer er fjernet. Resten står stadig på listen.");return}
+  if(a==="restoregone"){const n=undoLast(k);persist();render();setStatus(n===1?"1 vare er hentet tilbage.":n+" varer er hentet tilbage.");return}
   if(a==="feedoff"){FEED=DEFAULT_FEED;try{localStorage.removeItem("madplan-feed")}catch(e){}loadOffers().then(()=>loadExtra()).then(()=>{RC=null;setStatus("Bruger den indbyggede adresse");render()});return}
   if(a==="syncoff"){disableSync();return}
   if(a==="refreshnow"&&SYNC){refreshAsk();return}
@@ -1190,7 +1299,7 @@ document.addEventListener("click",ev=>{
   else if(a==="pickrecipe"){useOn(pk.i,b.dataset.id);pk.open=false;persist();renderModal();render()}
   else if(a==="pkmore"){pk.limit+=40;$("#pkres").innerHTML=pkResults()}
   else if(a==="rmore"){rlim+=48;$("#reclist").innerHTML=recList()}
-  else if(a==="resetdone"){w.done={};persist();render()}
+  else if(a==="resetdone"){withUndo(k,()=>resetAll(k));persist();render()}
   else if(a==="delextra"){const ix=+b.dataset.ix,mv=o=>{const n={};Object.keys(o||{}).forEach(key=>{const m=/^x\|(\d+)$/.exec(key);if(!m)n[key]=o[key];else if(+m[1]<ix)n[key]=o[key];else if(+m[1]>ix)n["x|"+(+m[1]-1)]=o[key]});return n};
     w.extra.splice(ix,1);w.have=mv(w.have);w.done=mv(w.done);persist();render()}
   else if(a==="edit"){editId=editId===b.dataset.id?null:b.dataset.id;tab="opskrifter";location.hash=tab;render()}
@@ -1214,6 +1323,12 @@ document.addEventListener("change",ev=>{
     persist();render()}
   else if(t.dataset.act==="long"){const d=w.days[+t.dataset.i];d.long=t.checked;
     if(!d.long&&d.r&&(byId(d.r)?.min||0)>30)d.r=null;   // retten kræver mere tid end dagen tillader
+    persist();render()}
+  else if(t.dataset.act==="qty"){const key=t.dataset.key,raw=t.value.trim().replace(",","."),v=parseFloat(raw);
+    w.qty=w.qty||{};
+    if(raw===""){delete w.qty[key]}
+    else if(isFinite(v)&&v>=0){const base=shopping(k).items.find(x=>x.key===key);const orig=base?(base.qEdited?base.q0:base.q):null;
+      if(orig!=null&&Math.abs(orig-v)<1e-9)delete w.qty[key];else w.qty[key]=Math.round(v*1000)/1000}
     persist();render()}
   else if(t.dataset.act==="have"){if(t.checked)w.have[t.dataset.key]=true;else delete w.have[t.dataset.key];persist();render()}
   else if(t.dataset.act==="done"){if(t.checked)w.done[t.dataset.key]=true;else delete w.done[t.dataset.key];persist();render()}
