@@ -98,7 +98,11 @@ function sizeText(underline) {
     }
     if (!x) { next[key] = e; report.push(`${key}: ikke fundet, beholdt gammel pris ${e.p} kr`); continue; }
     const { normal, camp } = pricesOf(x);
-    const n = { n: full(x), k: e.k, p: normal != null ? normal : e.p };
+    // Pakkestørrelsen følger webshoppen, hvis den gamle ikke passer (fx «pr. kg» mod «0.12 kg»).
+    const sz = sizeText(x.underline);
+    const k = sz && !e.k.replace(",", ".").startsWith(sz) && !/^\d/.test(e.k) ? sz : e.k;
+    if (k !== e.k) report.push(`${key}: pakning «${e.k}» → «${k}»`);
+    const n = { n: full(x), k, p: normal != null ? normal : e.p };
     if (camp && camp.ending_at && cph(camp.ending_at) >= today)
       n.c = { f: camp.starting_at ? cph(camp.starting_at) : today, t: cph(camp.ending_at), p: camp.price, l: x.name };
     if (normal == null) report.push(`${key}: kun tilbudspris i webshoppen, beholdt normalpris ${e.p} kr`);
