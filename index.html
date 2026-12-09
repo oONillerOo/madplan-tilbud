@@ -106,6 +106,8 @@ main{padding-top:20px}
 .free{flex:1;font-size:.92rem;color:var(--muted)}
 .long{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
 .long input{width:18px;height:18px;accent-color:var(--accent)}
+.weekopts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.weekopts .hint{margin:0;flex-basis:100%}.weekopts i{font-style:normal;opacity:.8}
 .pickl{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
 .day select{width:100%;font-size:.88rem}
 select,input[type=text],input[type=url],input[type=number],input[type=date],textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;max-width:100%}
@@ -728,9 +730,14 @@ const normT=t=>t.toLowerCase().replace(/[^a-zæøå0-9]+/g," ").trim();
 function dayIso(i){const d=new Date(monday(cur));d.setDate(d.getDate()+i);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 const isPast=i=>dayIso(i)<todayIso();
 /* udelukker valgte retter i ugen, retter fra ugen før og efter, og retter med samme titel som en af dem */
-function eligible(k,exclude,long){const bl=blocked();
+const kidOf=d=>d.kid!==false;
+/* passer dagens ret ikke længere til tid eller børnevenlig, foreslås en ny (eller dagen tømmes) */
+function refit(k,w,i){const d=w.days[i];if(d.t!=="r"||!d.r||isPast(i))return;const r=byId(d.r);
+  if(r&&(d.long||r.min<=30)&&(!kidOf(d)||r.k))return;
+  const used=new Set(w.days.filter((x,j)=>j!==i&&x.t==="r"&&x.r).map(x=>x.r));d.r=pick(k,used,d.long,d.main,kidOf(d))}   /* standard: kun børnevenlige retter */
+function eligible(k,exclude,long,kid=true){const bl=blocked();
   const titles=new Set([...bl,...exclude].map(id=>byId(id)).filter(Boolean).map(r=>normT(r.t)));
-  return recipes().filter(r=>!r.nosug&&r.dinner&&r.k&&r.ing.trim()&&(long||r.min<=30)&&!bl.has(r.id)&&!exclude.has(r.id)&&!titles.has(normT(r.t)))}
+  return recipes().filter(r=>!r.nosug&&r.dinner&&(!kid||r.k)&&r.ing.trim()&&(long||r.min<=30)&&!bl.has(r.id)&&!exclude.has(r.id)&&!titles.has(normT(r.t)))}
 /* Hovedingrediens pr. dag: opskriftens ingredienser eller titel skal matche */
 const MAIN=[["kylling","Kylling",/kylling/],["oksekoed","Hakket oksekød",/oksekød|hakket okse/],["svin","Svinekød og flæsk",/svine|flæsk|medister|mørbrad|skinke|nakkefilet/],["fisk","Fisk og skaldyr",/laks|torsk|\bfisk|rejer|\bsej\b|rødspætte|fiskefilet|fiskefrikadelle/],["pasta","Pasta",/pasta|spaghetti|penne|fusilli|rigatoni|tagliatelle|lasagne|makaroni|fettuccine/],["kartofler","Kartofler",/kartof|kartoffel/],["ris","Ris",/\bris\b|basmati|jasmin/],["nudler","Nudler",/nudler|nudel/],["polser","Pølser",/pølse/],["frikadeller","Frikadeller",{test:t=>/frikadelle|karbonade|kødboller/.test(t.replace(/(fiske?|lakse?|torske?|kyllinge?|grøntsags|vegetar|bønne)frikadelle/g,""))}],["aeg","Æg",/\bæg\b|omelet|æggekage/],["wraps","Tortilla og wraps",/tortilla|wrap|taco|fajita/],["bacon","Bacon",/bacon/],["vegetar","Vegetarisk (ingen kød eller fisk)",null]];
 const MEAT=/kylling|oksekød|hakket|svine|flæsk|medister|mørbrad|skinke|nakkefilet|laks|torsk|fisk|rejer|sej|rødspætte|pølse|frikadelle|bacon|kød|tun\b|kalv|lam\b|and\b|bøf/;
@@ -739,8 +746,8 @@ function matchMain(r,key){
   const txt=(r.t+"\n"+r.ing).toLowerCase();
   return m[2]?m[2].test(txt):!MEAT.test(txt);
 }
-function pick(k,exclude,long,main){
-  let pool=eligible(k,exclude,long).filter(r=>matchMain(r,main));if(!pool.length)return null;
+function pick(k,exclude,long,main,kid=true){
+  let pool=eligible(k,exclude,long,kid).filter(r=>matchMain(r,main));if(!pool.length)return null;
   if(long){const over=pool.filter(r=>r.min>30);if(over.length)pool=over}   // dage med ekstra tid får de længere retter først
   const lu=r=>lastUsed(r.id,k)||"";
   pool.sort((a,b)=>lu(a)<lu(b)?-1:lu(a)>lu(b)?1:0);
@@ -962,14 +969,18 @@ function vPlan(k){
         <button class="btn small" data-act="openpick" data-i="${i}"${dis}>Vælg selv…</button></div>
         ${r?`<div class="row"><button class="btn small" data-act="kidrecipe" data-i="${i}">🧒 Børnevenlig opskrift</button>${r.nosug?`<button class="btn small ghost" data-act="nosugoff" data-id="${esc(r.id)}">Tag med i forslag igen</button>`:`<button class="btn small ghost" data-act="nosugday" data-i="${i}" title="Retten bliver ikke foreslået igen. Du kan tage den med igen under fanen Opskrifter.">✕ Foreslå ikke igen</button>`}</div>`:""}${dis?`<p class="hint">Dagen er passeret. Retten kan ikke ændres.</p>`:""}
         <label class="long">Skal indeholde <select data-act="main" data-i="${i}"${dis} aria-label="Hovedingrediens ${DAYS[i]}"><option value="">Det er lige meget</option>${MAIN.map(m=>`<option value="${m[0]}" ${d.main===m[0]?"selected":""}>${m[1]}</option>`).join("")}</select></label>
-        ${noMatch[i]?`<p class="hint" style="color:var(--warn,#b45309)">Ingen børnevenlig ret med ${esc(MAIN.find(m=>m[0]===d.main)?.[1].toLowerCase()||"")} passer den dag (tid, nabouger eller allerede valgt). Prøv at tillade over 30 min, eller vælg selv.</p>`:""}
-        <label class="long"><input type="checkbox" data-act="long" data-i="${i}"${dis} ${d.long?"checked":""}>Må tage over 30 min</label></div>`;
+        ${noMatch[i]?`<p class="hint" style="color:var(--warn,#b45309)">Ingen ${kidOf(d)?"børnevenlig ":""}ret med ${esc(MAIN.find(m=>m[0]===d.main)?.[1].toLowerCase()||"")} passer den dag (tid, nabouger eller allerede valgt). Prøv at tillade over 30 min, eller vælg selv.</p>`:""}
+        <label class="long"><input type="checkbox" data-act="long" data-i="${i}"${dis} ${d.long?"checked":""}>Må tage over 30 min</label>
+        <label class="long"><input type="checkbox" data-act="kid" data-i="${i}"${dis} ${kidOf(d)?"checked":""}>Kun børnevenlige retter</label></div>`;
     }
     return`<section class="day ${d.t==="b"?"rye":d.t==="x"?"left":""}${dis?" past":""}${dayIso(i)===todayIso()?" today":""}"><div class="day-h"><h3>${DAYS[i]}</h3><span>${fmt(dt)}</span></div>
       <div class="seg" role="group" aria-label="Type for ${DAYS[i]}"><button data-act="type" data-t="r" data-i="${i}"${dis} aria-pressed="${d.t==="r"}">Opskrift</button><button data-act="type" data-t="b" data-i="${i}"${dis} aria-pressed="${d.t==="b"}">Rugbrød</button><button data-act="type" data-t="x" data-i="${i}"${dis} aria-pressed="${d.t==="x"}">Rester</button></div>${body}</section>`;
   });
   return`<div class="summary"><span><b>${nr}</b> aftensmadsdage</span><span><b>${nb}</b> rugbrødsdage</span><span><b>${nx}</b> restedage</span><span>samlet tid ca. <b>${mins}</b> min</span></div>
-  ${nr&&w.days.every(d=>d.t!=="r"||!d.r)?`<p class="notice">Ugen er tom. Tryk «Foreslå ugens aftensmad», eller foreslå og vælg dag for dag. Dage uden «Må tage over 30 min» får kun retter på højst 30 min. Retter fra ugen før og efter bliver ikke valgt.</p>`:""}
+  ${(()=>{const fd=w.days.filter((d,i)=>!isPast(i));if(!fd.length)return"";
+    const allL=fd.every(d=>d.long),allK=fd.every(kidOf),mixL=!allL&&fd.some(d=>d.long),mixK=!allK&&fd.some(kidOf);
+    return`<div class="weekopts"><b>Forslag for hele ugen</b><label class="long"><input type="checkbox" data-act="wlong" ${allL?"checked":""}>Må tage over 30 min${mixL?" <i>(nogle dage)</i>":""}</label><label class="long"><input type="checkbox" data-act="wkid" ${allK?"checked":""}>Kun børnevenlige retter${mixK?" <i>(nogle dage)</i>":""}</label><span class="hint">Gælder ugens resterende dage. Du kan også ændre det på den enkelte dag.</span></div>`})()}
+  ${nr&&w.days.every(d=>d.t!=="r"||!d.r)?`<p class="notice">Ugen er tom. Tryk «Foreslå ugens aftensmad», eller foreslå og vælg dag for dag. Som standard foreslås kun børnevenlige retter på højst 30 min. Det kan ændres for hele ugen ovenfor eller på den enkelte dag. Retter fra ugen før og efter bliver ikke valgt.</p>`:""}
   ${(()=>{const fut=cards.filter((c,i)=>!isPast(i)),past=cards.filter((c,i)=>isPast(i));
     return`<div class="days">${fut.join("")}</div>`+(past.length?`<h2 class="pasth">Passerede dage</h2><div class="days">${past.join("")}</div>`:"")})()}`;
 }
@@ -1289,7 +1300,7 @@ document.addEventListener("click",ev=>{
   if(b.id==="suggest"){
     const used=new Set(w.days.filter(d=>d.t==="r"&&d.r).map(d=>d.r));
     const order=w.days.map((d,j)=>j).sort((x,y)=>(w.days[y].long?1:0)-(w.days[x].long?1:0));  // dage med mere tid først
-    order.forEach(j=>{const d=w.days[j];if(d.t==="r"&&!d.r&&!isPast(j)){const id=pick(k,used,d.long,d.main);if(id){d.r=id;used.add(id)}}});
+    order.forEach(j=>{const d=w.days[j];if(d.t==="r"&&!d.r&&!isPast(j)){const id=pick(k,used,d.long,d.main,kidOf(d));if(id){d.r=id;used.add(id)}}});
     persist();render();return}
   if(b.id==="clear"){clearWeek(k);delete week(k).undo;persist();render();setStatus("Ugen er ryddet. Varer uden hak er blevet på indkøbssedlen.");return}
   if(b.dataset.tab){tab=b.dataset.tab;location.hash=tab;render();return}
@@ -1325,10 +1336,10 @@ document.addEventListener("click",ev=>{
   if((a==="type"||a==="reroll"||a==="openpick")&&isPast(i))return;
   if(a==="type"){w.days[i].t=b.dataset.t;persist();render()}
   else if(a==="nosugday"){const d=w.days[i];if(!d.r)return;setNosug(d.r,true);
-    if(!isPast(i)){const used=new Set(w.days.filter((x,j)=>j!==i&&x.t==="r"&&x.r).map(x=>x.r));RC=null;const id=pick(k,used,d.long,d.main);if(id)d.r=id}
+    if(!isPast(i)){const used=new Set(w.days.filter((x,j)=>j!==i&&x.t==="r"&&x.r).map(x=>x.r));RC=null;const id=pick(k,used,d.long,d.main,kidOf(d));if(id)d.r=id}
     persist();render()}
   else if(a==="nosugoff"){setNosug(b.dataset.id,false);persist();render()}
-  else if(a==="reroll"){const d=w.days[i];const used=new Set(w.days.filter((x,j)=>j!==i&&x.t==="r"&&x.r).map(x=>x.r));if(d.r)used.add(d.r);const id=pick(k,used,d.long,d.main);noMatch={};if(id){d.r=id;persist();render()}else if(d.main){noMatch[i]=true;render()}}
+  else if(a==="reroll"){const d=w.days[i];const used=new Set(w.days.filter((x,j)=>j!==i&&x.t==="r"&&x.r).map(x=>x.r));if(d.r)used.add(d.r);const id=pick(k,used,d.long,d.main,kidOf(d));noMatch={};if(id){d.r=id;persist();render()}else if(d.main){noMatch[i]=true;render()}}
   else if(a==="mode"){mode=b.dataset.m;try{localStorage.setItem("madplan-mode",mode)}catch(e){}render()}
   else if(a==="openpick"){pk={...pk,open:true,i,tab:"find",q:"",limit:40,fit:true};renderModal();setTimeout(()=>$("#pkq")?.focus(),30)}
   else if(a==="closepick"){pk.open=false;renderModal()}
@@ -1351,16 +1362,17 @@ document.addEventListener("click",ev=>{
 });
 document.addEventListener("change",ev=>{
   const t=ev.target,k=wkey(cur),w=week(k);
-  if(["choose","long","main","pers"].includes(t.dataset.act)&&isPast(+t.dataset.i)){render();return}
+  if(["choose","long","kid","main","pers"].includes(t.dataset.act)&&isPast(+t.dataset.i)){render();return}
   if(t.dataset.act==="pers"){const d=w.days[+t.dataset.i];d.pers=Math.min(30,Math.max(1,Math.round(+t.value)||DEFP));persist();render();return}
   if(t.dataset.act==="choose"){w.days[+t.dataset.i].r=t.value||null;persist();render()}
   else if(t.dataset.act==="main"){const i=+t.dataset.i,d=w.days[i];d.main=t.value||"";noMatch={};
     if(d.main){const r=d.r?byId(d.r):null;
-      if(!r||!matchMain(r,d.main)){const used=new Set(w.days.filter((x,j)=>j!==i&&x.t==="r"&&x.r).map(x=>x.r));const id=pick(k,used,d.long,d.main);if(id)d.r=id;else noMatch[i]=true}}
+      if(!r||!matchMain(r,d.main)){const used=new Set(w.days.filter((x,j)=>j!==i&&x.t==="r"&&x.r).map(x=>x.r));const id=pick(k,used,d.long,d.main,kidOf(d));if(id)d.r=id;else noMatch[i]=true}}
     persist();render()}
-  else if(t.dataset.act==="long"){const d=w.days[+t.dataset.i];d.long=t.checked;
-    if(!d.long&&d.r&&(byId(d.r)?.min||0)>30)d.r=null;   // retten kræver mere tid end dagen tillader
-    persist();render()}
+  else if(t.dataset.act==="long"){const i=+t.dataset.i;w.days[i].long=t.checked;refit(k,w,i);persist();render()}
+  else if(t.dataset.act==="kid"){const i=+t.dataset.i;w.days[i].kid=t.checked;refit(k,w,i);persist();render()}
+  else if(t.dataset.act==="wlong"||t.dataset.act==="wkid"){
+    w.days.forEach((d,i)=>{if(isPast(i))return;if(t.dataset.act==="wlong")d.long=t.checked;else d.kid=t.checked;refit(k,w,i)});persist();render()}
   else if(t.dataset.act==="qty"){const key=t.dataset.key,raw=t.value.trim().replace(",","."),v=parseFloat(raw);
     w.qty=w.qty||{};
     if(raw===""){delete w.qty[key]}
