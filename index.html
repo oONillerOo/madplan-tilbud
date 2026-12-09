@@ -979,6 +979,14 @@ const keyOf=n=>{const s=n.toLowerCase();const k=KEYS.find(([,re])=>re.test(s));r
 const addDays=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dkDate=iso=>{const [,m,d]=iso.split("-");return +d+". "+MON[+m-1]};
 async function loadPrices(){try{PR=await getJSON("priser.json");Object.keys(MAXTO).forEach(k=>delete MAXTO[k])}catch(e){}}
+/* Samlet skøn: antal pakker ud fra pakkens størrelse og opskriftens mængde */
+const BASE={g:["m",1],kg:["m",1000],ml:["v",1],dl:["v",100],l:["v",1000],stk:["n",1],"":["n",1]};
+function sizeOf(t){const m=/(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|cl|dl|ltr|l|stk)\b\.?/i.exec(t||"");if(!m)return null;
+  const q=parseFloat(m[1].replace(",",".")),u={gr:"g",ltr:"l"}[m[2].toLowerCase()]||m[2].toLowerCase();
+  if(u==="cl")return{d:"v",q:q*10};const b=BASE[u];return b?{d:b[0],q:q*b[1]}:null}
+function packs(i,t){if(i.q==null)return 1;const b=BASE[i.u||""],z=sizeOf(t);
+  if(!b||!z||b[0]!==z.d||!(z.q>0))return 1;return Math.min(20,Math.max(1,Math.ceil(i.q*b[1]/z.q-0.05)))}
+const REMA="Rema 1000";
 function priceInfo(i){
   if(i.extra!=null)return{};   /* egne varer: ingen pris */
   const store=i.store,real=shopDate||todayIso(),date=eff(store,real),stale=date!==real;
@@ -990,9 +998,13 @@ function priceInfo(i){
   const valid=offs.filter(o=>o.f<=date&&date<=o.t).sort((a,b)=>a.p-b.p)[0];
   const soon=offs.filter(o=>o.f>date&&o.f<=addDays(date,7)).sort((a,b)=>a.f.localeCompare(b.f)||a.p-b.p)[0];
   let now=null;
-  if(i.deal)now={p:i.deal.o.price,offer:true,t:`${stale?"Seneste tilbudsavis":"Tilbud nu"}:${i.deal.o.label}${e&&e.p!=null?` (normalpris ${num(e.p)} kr)`:""} · spar ca. ${Math.round(i.deal.s)} kr`};
-  else if(valid)now={p:valid.p,offer:true,t:`${stale?"Seneste tilbudsavis":"Tilbud nu"}:${valid.l}${e&&e.p!=null?` (normalpris ${num(e.p)} kr)`:""}`};
-  else if(e&&e.p!=null){const nm=up(e.n.replace(/\s*\/.*$/,"").replace(/\s+(\d+\s*)?(gr|g|kg|ml|l)\.?$/i,"").toLowerCase());now={p:e.p,t:`Normalpris: ${nm}, ${e.k}`}}
+  const gN=g&&need(i,g);
+  if(i.deal)now={p:i.deal.o.price,n:gN&&i.deal.o.amt?Math.min(20,Math.max(1,Math.ceil(gN/i.deal.o.amt-0.05))):1,offer:true,t:`${stale?"Seneste tilbudsavis":"Tilbud nu"}:${i.deal.o.label}${e&&e.p!=null?` (normalpris ${num(e.p)} kr)`:""} · spar ca. ${Math.round(i.deal.s)} kr`};
+  else if(valid)now={p:valid.p,n:packs(i,valid.l+" "+(e&&e.k||"")),offer:true,t:`${stale?"Seneste tilbudsavis":"Tilbud nu"}:${valid.l}${e&&e.p!=null?` (normalpris ${num(e.p)} kr)`:""}`};
+  else if(e&&e.p!=null){const nm=up(e.n.replace(/\s*\/.*$/,"").replace(/\s+(\d+\s*)?(gr|g|kg|ml|l)\.?$/i,"").toLowerCase());now={p:e.p,n:packs(i,e.k),t:`Normalpris: ${nm}, ${e.k}`}}
+  else{const r=key&&PR&&PR.stores&&PR.stores[REMA]&&PR.stores[REMA][key];
+    if(r&&r.p!=null)now={p:r.p,n:packs(i,r.k),est:true,t:`Skøn: normalpris i ${REMA} ${num(r.p)} kr for ${r.k}. ${store} har ikke en hentet normalpris`};
+    else if(g&&gN)now={p:Math.round(g.ref*gN*100)/100,n:1,est:true,t:`Skøn: ca. ${num(g.ref)} kr pr. ${g.u} for ${g.t}`}}
   return{now,soon};
 }
 const openItems=new Set();
@@ -1004,7 +1016,7 @@ function itemRow(i,which){
     +(p.soon?`<span class="dealtxt">Kommer på tilbud ${dkDate(p.soon.f)}: ${num(p.soon.p)} kr · ${esc(p.soon.l)}</span>`:"");
   const open=openItems.has(i.key);
   return`<div class="item${cls}${open?" open":""}"><label class="chk"><input type="checkbox" data-act="${mode==="go"?"done":"have"}" data-key="${esc(i.key)}" ${checked?"checked":""} aria-label="${esc(up(i.n))}"></label>
-    <div class="itemhead" role="button" tabindex="0" data-act="toggleitem" data-key="${esc(i.key)}" aria-expanded="${open}"><span class="name"><b>${esc(up(i.n))}</b>${i.carry?` <span class="carrytag">uge ${i.from}</span>`:""}</span>${i.extra==null?`<span class="qtybox${i.qEdited?" edited":""}"><input type="text" inputmode="decimal" class="qtyin" data-act="qty" data-key="${esc(i.key)}" value="${i.q!=null?num(i.q):""}" placeholder="–" aria-label="Mængde ${esc(up(i.n))}${i.u?" i "+esc(i.u):""}">${i.u?`<span class="unit">${esc(i.u)}</span>`:""}</span>`:""}<span class="price">${p.now?num(p.now.p)+" kr":"–"}</span><span class="chev" aria-hidden="true">▾</span></div>
+    <div class="itemhead" role="button" tabindex="0" data-act="toggleitem" data-key="${esc(i.key)}" aria-expanded="${open}"><span class="name"><b>${esc(up(i.n))}</b>${i.carry?` <span class="carrytag">uge ${i.from}</span>`:""}</span>${i.extra==null?`<span class="qtybox${i.qEdited?" edited":""}"><input type="text" inputmode="decimal" class="qtyin" data-act="qty" data-key="${esc(i.key)}" value="${i.q!=null?num(i.q):""}" placeholder="–" aria-label="Mængde ${esc(up(i.n))}${i.u?" i "+esc(i.u):""}">${i.u?`<span class="unit">${esc(i.u)}</span>`:""}</span>`:""}<span class="price">${p.now?(p.now.n>1?p.now.n+" × ":"")+(p.now.est?"ca. ":"")+num(p.now.p)+" kr":"–"}</span><span class="chev" aria-hidden="true">▾</span></div>
     <div class="itemmore">${i.carry?`<span class="qtyline">Ikke handlet i uge ${i.from}. Sletter du den her, forsvinder den også fra uge ${i.from}.</span>`:""}${i.qEdited?`<span class="qtyline">Du har rettet mængden. Opskriften siger ${i.q0!=null?num(i.q0)+(i.u?" "+i.u:""):"ingen mængde"}. <button type="button" class="linkbtn" data-act="qtyreset" data-key="${esc(i.key)}">Brug opskriftens mængde</button></span>`:""}${i.src.length?`<span class="src">${esc(i.src.join(", "))}</span>`:""}${lines}
     ${i.extra!=null?`<button class="btn small ghost" data-act="delextra" data-ix="${i.extra}">✕ Fjern varen</button>`:""}</div></div>`;
 }
@@ -1024,11 +1036,16 @@ function vShop(k){
   active.forEach(i=>{const s=i.store||"Køb ind";if(!byStore.has(s))byStore.set(s,[]);byStore.get(s).push(i)});
   const stores=[...byStore.keys()].sort((a,b)=>(opt.combo.indexOf(a)<0?9:opt.combo.indexOf(a))-(opt.combo.indexOf(b)<0?9:opt.combo.indexOf(b)));
   const outside=shopDate<OFFER_FROM||shopDate>OFFER_TO;
+  /* samlet skøn: pris pr. pakke gange antal pakker */
+  const cost=i=>{const p=priceInfo(i);return p.now?{kr:p.now.p*(p.now.n||1),est:!!p.now.est}:null};
+  const sumOf=l=>l.reduce((a,i)=>{if(i.extra!=null)return a;const c=cost(i);if(c){a.kr+=c.kr;a.n++;if(c.est)a.est++}else a.miss++;return a},{kr:0,n:0,est:0,miss:0});
+  const tot=sumOf(active.filter(i=>!i.done||mode!=="go")),all=sumOf(active);
+  const totBox=all.n?`<div class="dealbox"><b>Samlet skøn: ca. ${Math.round(all.kr)} kr</b> for ${all.n} ${all.n===1?"vare":"varer"}${mode==="go"&&tot.kr<all.kr-.5?` · ca. ${Math.round(tot.kr)} kr tilbage`:""}.${all.est?` ${all.est} ${all.est===1?"pris er et skøn":"priser er skøn"} (Rema 1000s normalpris eller en gennemsnitspris).`:""}${all.miss?` ${all.miss} ${all.miss===1?"vare har":"varer har"} ingen pris og er ikke med.`:""}${active.some(i=>i.extra!=null)?" Egne varer er ikke med.":""}<small>Antal pakker er regnet ud fra opskriftens mængde og pakkens størrelse. Varer, du har hjemme, er ikke med.</small></div>`:"";
   const dealBox=opt.combo.length
     ?`<div class="dealbox"><b>Køb ind i ${opt.combo.join(" og ")}</b>. Tilbuddene giver en besparelse på ca. <b>${Math.round(opt.total)} kr</b> i forhold til skønnede normalpriser.${opt.combo.length>1?` Det meste, der ikke er på tilbud, står under ${esc(opt.primary)}.`:""}<small>Tilbud læst fra etilbudsavis.dk ${OFFER_FETCHED}. Normalpriser er skøn. Tjek pris og lager i butikken.</small></div>`
     :`<div class="dealbox">${outside?`Jeg har ingen tilbudsdata for den dato. Data dækker 25. nov – 12. dec 2026. Bed Claude hente nye tilbud.`:`Ingen af tilbuddene fra de seks butikker passer til ugens varer den dag, så alt købes i ${esc(opt.primary)}, som har højeste prioritet.`}<small>Tilbud hentet ${OFFER_FETCHED} fra etilbudsavis.dk. Kun de butikker, du har valgt under Butikker (${esc(prefStores().join(", "))}).</small></div>`;
-  const sections=stores.map(s=>{const l=byStore.get(s);const sv=l.reduce((a,i)=>a+(i.deal?i.deal.s:0),0);const left=l.filter(i=>!i.done).length;
-    return`<section class="store"><div class="store-h"><h2>${esc(s)}</h2><span>${mode==="go"?`${left} af ${l.length} tilbage`:`${l.length} varer`}${sv>0?` · spar ca. ${Math.round(sv)} kr`:""}</span></div><form class="addrow" data-xstore="${esc(s)}"><input type="text" placeholder="Tilføj vare i ${esc(s)}" aria-label="Tilføj vare i ${esc(s)}"><button class="btn small" type="submit">Tilføj</button></form>${mode==="go"?catBlock(l.filter(i=>!i.done))+(l.some(i=>i.done)?`<div class="cat" data-c="kurv"><h3><span>I kurven</span><span class="cnt">${l.filter(i=>i.done).length} ${l.filter(i=>i.done).length===1?"vare":"varer"}</span></h3>${l.filter(i=>i.done).sort((a,b)=>a.n.localeCompare(b.n,"da")).map(i=>itemRow(i,"go")).join("")}</div>`:""):catBlock(l)}</section>`}).join("")
+  const sections=stores.map(s=>{const l=byStore.get(s);const sv=l.reduce((a,i)=>a+(i.deal?i.deal.s:0),0);const left=l.filter(i=>!i.done).length;const st=sumOf(l);
+    return`<section class="store"><div class="store-h"><h2>${esc(s)}</h2><span>${mode==="go"?`${left} af ${l.length} tilbage`:`${l.length} varer`}${st.n?` · ca. ${Math.round(st.kr)} kr`:""}${sv>0?` · spar ca. ${Math.round(sv)} kr`:""}</span></div><form class="addrow" data-xstore="${esc(s)}"><input type="text" placeholder="Tilføj vare i ${esc(s)}" aria-label="Tilføj vare i ${esc(s)}"><button class="btn small" type="submit">Tilføj</button></form>${mode==="go"?catBlock(l.filter(i=>!i.done))+(l.some(i=>i.done)?`<div class="cat" data-c="kurv"><h3><span>I kurven</span><span class="cnt">${l.filter(i=>i.done).length} ${l.filter(i=>i.done).length===1?"vare":"varer"}</span></h3>${l.filter(i=>i.done).sort((a,b)=>a.n.localeCompare(b.n,"da")).map(i=>itemRow(i,"go")).join("")}</div>`:""):catBlock(l)}</section>`}).join("")
     ||`<p class="empty">${items.length?"Alt er markeret som hjemme. Der er intet at købe.":"Indkøbssedlen er tom. Vælg opskrifter i ugeplanen, så samles ingredienserne her."}</p>`;
   const bar=`<div class="shopbar panel">
     <div class="seg two" role="group" aria-label="Visning" style="min-width:230px"><button data-act="mode" data-m="plan" aria-pressed="${mode==="plan"}">Planlæg</button><button data-act="mode" data-m="go" aria-pressed="${mode==="go"}">Handl</button></div>
@@ -1042,8 +1059,8 @@ function vShop(k){
   const hint=mode==="plan"?`<p class="hint">Sæt hak ved det, du allerede har hjemme. Så fjernes det fra sedlen, og tilbudsberegningen opdateres. Skift til «Handl», når du står i butikken.</p>`:`<p class="hint">Sæt hak ved varer, når de ligger i kurven. De samles under «I kurven». Tryk på «Slet markerede» for at fjerne dem fra listen.</p>`;
   const side=mode==="plan"?`<div class="panel"><h2>Har allerede (${have.length})</h2>${have.length?have.map(i=>itemRow(i,"plan")).join(""):`<p class="empty">Intet afkrydset endnu.</p>`}
     <div class="addrow"><button class="btn" data-act="copy">Kopiér indkøbsliste</button></div></div>`:"";
-  const priceNote=`<details class="info" id="priceinfo"${infoOpen?" open":""}><summary><span class="i" aria-hidden="true">i</span>Om priser og tilbud</summary><p class="hint">${shopDate>OFFER_TO?"Indkøbsdagen ligger efter de tilbudsaviser, jeg har læst, så priserne er hentet fra seneste avis. ":"Starter ugens avis først senere end i dag, bruges den, der gælder nu. "}Der søges kun i de butikker, du har valgt under fanen Butikker. Varer uden pris købes i rækkefølgen ${esc(prefStores().join(", "))}, i den af de valgte butikker, der står først i den rækkefølge. Priserne gælder én pakke, ikke den mængde opskriften bruger. Normalpris er kun hentet for Rema 1000 (deres webshop, 2. dec). For de andre butikker kan jeg kun se tilbud, så «Pris ikke fundet» betyder, at varen hverken er på tilbud nu eller i en tilbudsavis. «Kommer på tilbud» viser tilbud, der starter inden for 7 dage efter indkøbsdagen.</p></details>`;
-  return bar+dealBox+priceNote+`<div class="cols ${mode==="go"?"one":""}"><div class="panel">${hint}${goBar}${miss}${sections}${extra}</div>${side}</div>`;
+  const priceNote=`<details class="info" id="priceinfo"${infoOpen?" open":""}><summary><span class="i" aria-hidden="true">i</span>Om priser og tilbud</summary><p class="hint">${shopDate>OFFER_TO?"Indkøbsdagen ligger efter de tilbudsaviser, jeg har læst, så priserne er hentet fra seneste avis. ":"Starter ugens avis først senere end i dag, bruges den, der gælder nu. "}Der søges kun i de butikker, du har valgt under fanen Butikker. Varer uden pris købes i rækkefølgen ${esc(prefStores().join(", "))}, i den af de valgte butikker, der står først i den rækkefølge. Prisen på hver vare er for det antal pakker, opskriftens mængde kræver (fx «2 × 12 kr»). Normalpris er kun hentet for Rema 1000 (deres webshop, 2. dec). I de andre butikker bruges Rema 1000s normalpris som skøn, når varen ikke er på tilbud, og ellers en gennemsnitspris. Skøn står med «ca.». «Pris ikke fundet» betyder, at jeg hverken har en pris eller et skøn for varen. «Kommer på tilbud» viser tilbud, der starter inden for 7 dage efter indkøbsdagen.</p></details>`;
+  return bar+dealBox+totBox+priceNote+`<div class="cols ${mode==="go"?"one":""}"><div class="panel">${hint}${goBar}${miss}${sections}${extra}</div>${side}</div>`;
 }
 function recCard(r,k){
   const lu=lastUsed(r.id,k),ing=parseIng(r.ing).length;
