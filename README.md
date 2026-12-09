@@ -15,6 +15,13 @@ og lægger dem i filen `offers.json`. Madplanen læser filen, så tilbuddene er 
 
 Herefter kører GitHub programmet af sig selv hver nat omkring kl. 01.00 dansk tid. GitHub kan forsinke planlagte kørsler med nogle minutter.
 
+## Rema 1000s normalpriser
+Natjobbet (`fetch-prices.js`) henter også Rema 1000s normalpriser fra deres webshop og opdaterer Rema 1000-delen af `priser.json`. Madplanen bruger dem til prisskønnet på indkøbssedlen.
+- Programmet opdaterer de varer, der allerede står under Rema 1000 i `priser.json`. Det finder dem på navn og pakkestørrelse.
+- Er en vare udgået, beholdes den gamle pris, og det står i loggen under Actions.
+- Går hentningen galt, eller findes under halvdelen af varerne, skrives filen ikke, og de gamle priser bliver stående.
+- Webshoppens vareliste er ikke officielt dokumenteret og kan ændre sig.
+
 ## Flere butikker
 Butikker, du taster ind i madplanens fane Butikker, bliver hentet automatisk, hvis du har oprettet hemmelighederne `FIREBASE_URL` og `FIREBASE_ROOM` (se afsnittet om opskrifter) og bruger Firebase-deling. Ellers: tilføj butikkens navn til `stores.json`, fx `"Lidl": null`. Så slår programmet butikken op via navn. Navnet skal være det samme som i madplanen.
 
