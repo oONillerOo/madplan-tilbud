@@ -1,23 +1,23 @@
 {
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "stores": {
   "Rema 1000": {
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-20"
   },
   "Netto": {
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-20"
   },
   "SuperBrugsen": {
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-20"
   },
   "Kvickly": {
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-20"
   },
   "Meny": {
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-20"
   },
   "365discount": {
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-20"
   }
  },
  "entries": [
@@ -41,15 +41,6 @@
   },
   {
    "store": "Rema 1000",
-   "g": "kylling",
-   "label": "REMA 1000 Dansk kyllingebrystfilet eller hakket oksekød 15-18%, Ved køb af flere end 6 stk. pr. variant pr. da",
-   "price": 29,
-   "amt": 0.425,
-   "from": "2026-12-13",
-   "to": "2026-12-19"
-  },
-  {
-   "store": "Rema 1000",
    "g": "kartof",
    "label": "Kartofler, Danske",
    "price": 7,
@@ -68,30 +59,12 @@
   },
   {
    "store": "Rema 1000",
-   "g": "kartof",
-   "label": "REMA 1000 Kartofler i glas, 425 g/drænet",
-   "price": 7,
-   "amt": 0.425,
-   "from": "2026-12-13",
-   "to": "2026-12-19"
-  },
-  {
-   "store": "Rema 1000",
    "g": "ost",
    "label": "Main'Or petit brie eller Kilmeaden lagret cheddar, 250-350 g",
    "price": 25,
    "amt": 0.3,
    "from": "2026-12-17",
    "to": "2026-12-23"
-  },
-  {
-   "store": "Rema 1000",
-   "g": "gulerod",
-   "label": "Gulerødder, Danske",
-   "price": 6,
-   "amt": 1,
-   "from": "2026-12-13",
-   "to": "2026-12-19"
   },
   {
    "store": "Rema 1000",
@@ -203,19 +176,19 @@
   },
   {
    "store": "SuperBrugsen",
-   "g": "kartof",
-   "label": "Coop kartofler på glas, 425 g. Kg-pris 23,53. 1 glas.",
-   "price": 10,
-   "amt": 0.425,
+   "g": "okse",
+   "label": "Coop hakket oksekød 8-12% eller røget bacon, 400-550 g. Kg-pris maks. 97,50. 1 stk.",
+   "price": 39,
+   "amt": 0.475,
    "from": "2026-12-18",
    "to": "2026-12-24"
   },
   {
    "store": "SuperBrugsen",
-   "g": "okse",
-   "label": "Coop hakket oksekød 8-12% eller røget bacon, 400-550 g. Kg-pris maks. 97,50. 1 stk.",
-   "price": 39,
-   "amt": 0.475,
+   "g": "kartof",
+   "label": "Coop kartofler på glas, 425 g. Kg-pris 23,53. 1 glas.",
+   "price": 10,
+   "amt": 0.425,
    "from": "2026-12-18",
    "to": "2026-12-24"
   },
@@ -284,10 +257,10 @@
   },
   {
    "store": "Kvickly",
-   "g": "okse",
-   "label": "Coop hakket oksekød 8-12% eller røget bacon, 400-550 g. Kg-pris maks. 97,50. 1 stk.",
-   "price": 39,
-   "amt": 0.475,
+   "g": "fisk",
+   "label": "Coop paneret fiskefilet, Dybfrost. 500 g. Kg-pris 58,00. 1 pose.",
+   "price": 29,
+   "amt": 0.5,
    "from": "2026-12-18",
    "to": "2026-12-24"
   },
@@ -302,19 +275,19 @@
   },
   {
    "store": "Kvickly",
-   "g": "fisk",
-   "label": "Coop paneret fiskefilet, Dybfrost. 500 g. Kg-pris 58,00. 1 pose.",
-   "price": 29,
-   "amt": 0.5,
+   "g": "kylling",
+   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke.",
+   "price": 75,
+   "amt": 1.5,
    "from": "2026-12-18",
    "to": "2026-12-24"
   },
   {
    "store": "Kvickly",
-   "g": "kylling",
-   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke.",
-   "price": 75,
-   "amt": 1.5,
+   "g": "okse",
+   "label": "Coop hakket oksekød 8-12% eller røget bacon, 400-550 g. Kg-pris maks. 97,50. 1 stk.",
+   "price": 39,
+   "amt": 0.475,
    "from": "2026-12-18",
    "to": "2026-12-24"
   },
@@ -347,19 +320,19 @@
   },
   {
    "store": "Meny",
-   "g": "fløde",
-   "label": "KAROLINES KØKKEN PISKEFLØDE 36%, 500 ml. Literpris 13,90. Max. 4 stk. pr. kunde pr. dag. Herefter er prisen 24",
-   "price": 6.95,
-   "amt": 0.5,
+   "g": "pølse",
+   "label": "GØL PØLSER, Flere varianter. 420-500 g. Max. kg pris 83,33. Max. kg pris 61,90 Max. 4 Stk. pr. kunde",
+   "price": 35,
+   "amt": 0.46,
    "from": "2026-12-18",
    "to": "2026-12-23"
   },
   {
    "store": "Meny",
-   "g": "pølse",
-   "label": "GØL PØLSER, Flere varianter. 420-500 g. Max. kg pris 83,33. Max. kg pris 61,90 Max. 4 Stk. pr. kunde",
-   "price": 35,
-   "amt": 0.46,
+   "g": "fløde",
+   "label": "KAROLINES KØKKEN PISKEFLØDE 36%, 500 ml. Literpris 13,90. Max. 4 stk. pr. kunde pr. dag. Herefter er prisen 24",
+   "price": 6.95,
+   "amt": 0.5,
    "from": "2026-12-18",
    "to": "2026-12-23"
   },
@@ -392,21 +365,21 @@
   },
   {
    "store": "Meny",
-   "g": "fisk",
-   "label": "OVNKLAR PANERET FISK, STOR KASSE",
-   "price": 69.95,
-   "amt": 1.5,
-   "from": "2026-12-01",
-   "to": "2026-12-31"
-  },
-  {
-   "store": "Meny",
    "g": "kylling",
    "label": "GESTUS DANSK KYLLINGEBRYSTFILET, STOR PAKKE",
    "price": 79.95,
    "amt": 1,
    "from": "2026-12-18",
    "to": "2026-12-23"
+  },
+  {
+   "store": "Meny",
+   "g": "fisk",
+   "label": "OVNKLAR PANERET FISK, STOR KASSE",
+   "price": 69.95,
+   "amt": 1.5,
+   "from": "2026-12-01",
+   "to": "2026-12-31"
   },
   {
    "store": "365discount",
@@ -437,19 +410,19 @@
   },
   {
    "store": "365discount",
-   "g": "pølse",
-   "label": "Coop pølser, 300 g. Kg-pris 83,33.",
-   "price": 25,
-   "amt": 0.3,
+   "g": "kylling",
+   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke",
+   "price": 75,
+   "amt": 1.5,
    "from": "2026-12-17",
    "to": "2026-12-24"
   },
   {
    "store": "365discount",
-   "g": "kylling",
-   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke",
-   "price": 75,
-   "amt": 1.5,
+   "g": "pølse",
+   "label": "Coop pølser, 300 g. Kg-pris 83,33.",
+   "price": 25,
+   "amt": 0.3,
    "from": "2026-12-17",
    "to": "2026-12-24"
   },
