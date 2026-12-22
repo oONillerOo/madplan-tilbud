@@ -1,23 +1,23 @@
 {
- "fetched": "2026-12-20",
+ "fetched": "2026-12-22",
  "stores": {
   "Rema 1000": {
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-22"
   },
   "Netto": {
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-22"
   },
   "SuperBrugsen": {
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-22"
   },
   "Kvickly": {
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-22"
   },
   "Meny": {
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-22"
   },
   "365discount": {
-   "fetched": "2026-12-20"
+   "fetched": "2026-12-22"
   }
  },
  "entries": [
@@ -59,15 +59,6 @@
   },
   {
    "store": "Rema 1000",
-   "g": "ost",
-   "label": "Main'Or petit brie eller Kilmeaden lagret cheddar, 250-350 g",
-   "price": 25,
-   "amt": 0.3,
-   "from": "2026-12-17",
-   "to": "2026-12-23"
-  },
-  {
-   "store": "Rema 1000",
    "g": "kylling",
    "label": "REMA 1000 Kyllingebrystfilet, 280 g",
    "price": 25,
@@ -76,12 +67,12 @@
    "to": "2026-12-23"
   },
   {
-   "store": "Netto",
-   "g": "fløde",
-   "label": "Arla Karolines Køkken piskefløde 36%, SPOT",
-   "price": 3.95,
-   "amt": 0.5,
-   "from": "2026-12-19",
+   "store": "Rema 1000",
+   "g": "ost",
+   "label": "Main'Or petit brie eller Kilmeaden lagret cheddar, 250-350 g",
+   "price": 25,
+   "amt": 0.3,
+   "from": "2026-12-17",
    "to": "2026-12-23"
   },
   {
@@ -90,6 +81,15 @@
    "label": "Dava økologiske æg, 8 stk. Str. M/L.",
    "price": 20,
    "amt": 8,
+   "from": "2026-12-19",
+   "to": "2026-12-23"
+  },
+  {
+   "store": "Netto",
+   "g": "fløde",
+   "label": "Arla Karolines Køkken piskefløde 36%, SPOT",
+   "price": 3.95,
+   "amt": 0.5,
    "from": "2026-12-19",
    "to": "2026-12-23"
   },
@@ -113,19 +113,19 @@
   },
   {
    "store": "Netto",
-   "g": "cf",
-   "label": "Løgismose økologisk fraiche 9% eller creme fraiche 18%, FYNSK MEJERIHÅNDVÆRK AF ØKOLOGISK MÆLK",
-   "price": 12,
-   "amt": 0.2,
+   "g": "okse",
+   "label": "Netto hakket oksekød 4-7%, TIL DIG DER STADIG ER I HAKKET-HUMØR",
+   "price": 39,
+   "amt": 0.35,
    "from": "2026-12-19",
    "to": "2026-12-23"
   },
   {
    "store": "Netto",
-   "g": "okse",
-   "label": "Netto hakket oksekød 4-7%, TIL DIG DER STADIG ER I HAKKET-HUMØR",
-   "price": 39,
-   "amt": 0.35,
+   "g": "cf",
+   "label": "Løgismose økologisk fraiche 9% eller creme fraiche 18%, FYNSK MEJERIHÅNDVÆRK AF ØKOLOGISK MÆLK",
+   "price": 12,
+   "amt": 0.2,
    "from": "2026-12-19",
    "to": "2026-12-23"
   },
@@ -140,17 +140,8 @@
   },
   {
    "store": "SuperBrugsen",
-   "g": "kartof",
-   "label": "Irma aspargeskartofler fra Lammefjorden, Danmark, kl. I. 1 kg. Kg-pris 15,00. 1 bakke",
-   "price": 15,
-   "amt": 1,
-   "from": "2026-12-18",
-   "to": "2026-12-24"
-  },
-  {
-   "store": "SuperBrugsen",
    "g": "kylling",
-   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke.",
+   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke",
    "price": 75,
    "amt": 1.5,
    "from": "2026-12-18",
@@ -158,19 +149,10 @@
   },
   {
    "store": "SuperBrugsen",
-   "g": "ost",
-   "label": "Kerrygold cheddar, Port Salut eller Saint Agur, Flere varianter. 115-200 g. Kg-pris maks. 217,39. 1 stk.",
-   "price": 25,
-   "amt": 0.158,
-   "from": "2026-11-27",
-   "to": "2026-12-24"
-  },
-  {
-   "store": "SuperBrugsen",
-   "g": "fisk",
-   "label": "Coop paneret fiskefilet, Dybfrost. 500 g. Kg-pris 58,00.",
-   "price": 29,
-   "amt": 0.5,
+   "g": "kartof",
+   "label": "Irma aspargeskartofler fra Lammefjorden, Danmark, kl. I. 1 kg. Kg-pris 15,00. 1 bakke",
+   "price": 15,
+   "amt": 1,
    "from": "2026-12-18",
    "to": "2026-12-24"
   },
@@ -185,6 +167,24 @@
   },
   {
    "store": "SuperBrugsen",
+   "g": "fisk",
+   "label": "Coop paneret fiskefilet, Dybfrost. 500 g. Kg-pris 58,00.",
+   "price": 29,
+   "amt": 0.5,
+   "from": "2026-12-18",
+   "to": "2026-12-24"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "ost",
+   "label": "Kerrygold cheddar, Port Salut eller Saint Agur, Flere varianter. 115-200 g. Kg-pris maks. 217,39. 1 stk.",
+   "price": 25,
+   "amt": 0.158,
+   "from": "2026-11-27",
+   "to": "2026-12-24"
+  },
+  {
+   "store": "SuperBrugsen",
    "g": "kartof",
    "label": "Coop kartofler på glas, 425 g. Kg-pris 23,53. 1 glas.",
    "price": 10,
@@ -195,10 +195,10 @@
   {
    "store": "SuperBrugsen",
    "g": "kylling",
-   "label": "Frijsenborg kyllingebrystfilet, 550 g. Kg-pris 136,36. 1 pakke",
+   "label": "Frijsenborg kyllingebrystfilet, 550 g. Kg-pris 136,36. 1 pakke.",
    "price": 75,
    "amt": 0.55,
-   "from": "2026-11-27",
+   "from": "2026-12-18",
    "to": "2026-12-24"
   },
   {
@@ -239,11 +239,11 @@
   },
   {
    "store": "Kvickly",
-   "g": "ost",
-   "label": "Kerrygold cheddar, Port Salut eller Saint Agur, Flere varianter. 115-200 g. Kg-pris maks. 217,39. 1 stk.",
-   "price": 25,
-   "amt": 0.158,
-   "from": "2026-11-27",
+   "g": "kylling",
+   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke.",
+   "price": 75,
+   "amt": 1.5,
+   "from": "2026-12-18",
    "to": "2026-12-24"
   },
   {
@@ -267,18 +267,18 @@
   {
    "store": "Kvickly",
    "g": "ost",
-   "label": "Port Salut, Saint Agur eller Kerry Gold Cheddar, 115-200 g. Kg-pris maks. 217,39. Pr. stk.",
+   "label": "Kerrygold cheddar, Port Salut eller Saint Agur, Flere varianter. 115-200 g. Kg-pris maks. 217,39. 1 stk.",
    "price": 25,
    "amt": 0.158,
-   "from": "2026-12-18",
+   "from": "2026-11-27",
    "to": "2026-12-24"
   },
   {
    "store": "Kvickly",
-   "g": "kylling",
-   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke.",
-   "price": 75,
-   "amt": 1.5,
+   "g": "ost",
+   "label": "Port Salut, Saint Agur eller Kerry Gold Cheddar, 115-200 g. Kg-pris maks. 217,39. Pr. stk.",
+   "price": 25,
+   "amt": 0.158,
    "from": "2026-12-18",
    "to": "2026-12-24"
   },
@@ -347,6 +347,15 @@
   },
   {
    "store": "Meny",
+   "g": "kylling",
+   "label": "GESTUS DANSK KYLLINGEBRYSTFILET, STOR PAKKE",
+   "price": 79.95,
+   "amt": 1,
+   "from": "2026-12-18",
+   "to": "2026-12-23"
+  },
+  {
+   "store": "Meny",
    "g": "frik",
    "label": "GESTUS MIDDAGSKØDBOLLER, MIDDAGSFRIKADELLER ELLER MINIFRIKADELLER, 480-500 g. Max. kg pris 62,50. Frost",
    "price": 30,
@@ -360,15 +369,6 @@
    "label": "GESTUS DANSKE LAMMEFJORDSKARTOFLER FRA STORØHAGE, PR. POSE",
    "price": 14,
    "amt": 2,
-   "from": "2026-12-18",
-   "to": "2026-12-23"
-  },
-  {
-   "store": "Meny",
-   "g": "kylling",
-   "label": "GESTUS DANSK KYLLINGEBRYSTFILET, STOR PAKKE",
-   "price": 79.95,
-   "amt": 1,
    "from": "2026-12-18",
    "to": "2026-12-23"
   },
@@ -401,19 +401,19 @@
   },
   {
    "store": "365discount",
-   "g": "cf",
-   "label": "Thise økologisk creme fraiche eller fraiche*, 400 g. Kg-pris 40,00.",
-   "price": 16,
-   "amt": 0.4,
+   "g": "kylling",
+   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke",
+   "price": 75,
+   "amt": 1.5,
    "from": "2026-12-17",
    "to": "2026-12-24"
   },
   {
    "store": "365discount",
-   "g": "kylling",
-   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke",
-   "price": 75,
-   "amt": 1.5,
+   "g": "cf",
+   "label": "Thise økologisk creme fraiche eller fraiche*, 400 g. Kg-pris 40,00.",
+   "price": 16,
+   "amt": 0.4,
    "from": "2026-12-17",
    "to": "2026-12-24"
   },
