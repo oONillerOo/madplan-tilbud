@@ -1,23 +1,23 @@
 {
- "fetched": "2026-12-25",
+ "fetched": "2026-12-26",
  "stores": {
   "Rema 1000": {
-   "fetched": "2026-12-25"
+   "fetched": "2026-12-26"
   },
   "Netto": {
-   "fetched": "2026-12-25"
+   "fetched": "2026-12-26"
   },
   "SuperBrugsen": {
-   "fetched": "2026-12-25"
+   "fetched": "2026-12-26"
   },
   "Kvickly": {
-   "fetched": "2026-12-25"
+   "fetched": "2026-12-26"
   },
   "Meny": {
-   "fetched": "2026-12-25"
+   "fetched": "2026-12-26"
   },
   "365discount": {
-   "fetched": "2026-12-25"
+   "fetched": "2026-12-26"
   }
  },
  "entries": [
@@ -50,19 +50,19 @@
   },
   {
    "store": "Netto",
-   "g": "cf",
-   "label": "Fraiche eller creme fraiche, 200-500 g. 9%, 13%, 18% eller 38%. Pr. kg max. 50,00",
-   "price": 10,
-   "amt": 0.35,
+   "g": "æg",
+   "label": "Dava danske frilandsæg, 8 stk. Str. M/L. Pr. stk. 2,75",
+   "price": 22,
+   "amt": 8,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
   {
    "store": "Netto",
-   "g": "æg",
-   "label": "Dava danske frilandsæg, 8 stk. Str. M/L. Pr. stk. 2,75",
-   "price": 22,
-   "amt": 8,
+   "g": "cf",
+   "label": "Fraiche eller creme fraiche, 200-500 g. 9%, 13%, 18% eller 38%. Pr. kg max. 50,00",
+   "price": 10,
+   "amt": 0.35,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
@@ -86,19 +86,19 @@
   },
   {
    "store": "Netto",
-   "g": "flødeost",
-   "label": "Buko flødeost, 200 g. Pr. kg 50,00",
-   "price": 10,
-   "amt": 0.2,
+   "g": "okse",
+   "label": "Netto hakket oksekød 8-12% eller Burger BOOST af dansk okse, 350-400 g. Pr. kg max. 114,14",
+   "price": 39,
+   "amt": 0.375,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
   {
    "store": "Netto",
-   "g": "okse",
-   "label": "Netto hakket oksekød 8-12% eller Burger BOOST af dansk okse, 350-400 g. Pr. kg max. 114,14",
-   "price": 39,
-   "amt": 0.375,
+   "g": "flødeost",
+   "label": "Buko flødeost, 200 g. Pr. kg 50,00",
+   "price": 10,
+   "amt": 0.2,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
@@ -113,19 +113,19 @@
   },
   {
    "store": "SuperBrugsen",
-   "g": "okse",
-   "label": "Coop hakket oksekød 14-18%, stegeflæsk eller koteletter, 400-500 g. Kg-pris maks. 87,50. 1 pakke",
-   "price": 35,
-   "amt": 0.45,
+   "g": "kylling",
+   "label": "Rose kyllingebrystfilet eller hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke",
+   "price": 75,
+   "amt": 1.5,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
   {
    "store": "SuperBrugsen",
-   "g": "kylling",
-   "label": "Rose kyllingebrystfilet eller hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke",
-   "price": 75,
-   "amt": 1.5,
+   "g": "okse",
+   "label": "Coop hakket oksekød 14-18%, stegeflæsk eller koteletter, 400-500 g. Kg-pris maks. 87,50. 1 pakke",
+   "price": 35,
+   "amt": 0.45,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
@@ -168,7 +168,7 @@
   {
    "store": "Kvickly",
    "g": "cf",
-   "label": "Coop creme fraiche, 500 g. Kg-pris 20,00. 1 bæger",
+   "label": "Coop creme fraiche, 500 g. Kg-pris 20,00. 1 bæger.",
    "price": 10,
    "amt": 0.5,
    "from": "2026-12-29",
@@ -185,19 +185,19 @@
   },
   {
    "store": "Kvickly",
-   "g": "avocado",
-   "label": "Irma spisemoden avocado\n, Udenlandske, kl. I. 3 stk. Stk-pris 6,33. Medlemspris",
-   "price": 25,
-   "amt": 3,
+   "g": "okse",
+   "label": "Coop hakket oksekød 14-18%, stegeflæsk eller koteletter, 400-500 g. Kg-pris maks. 87,50. 1 pakke.",
+   "price": 35,
+   "amt": 0.45,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
   {
    "store": "Kvickly",
-   "g": "okse",
-   "label": "Coop hakket oksekød 14-18%, stegeflæsk eller koteletter, 400-500 g. Kg-pris maks. 87,50. 1 pakke.",
-   "price": 35,
-   "amt": 0.45,
+   "g": "avocado",
+   "label": "Irma spisemoden avocado, Udenlandske, kl. I. 3 stk. Stk.-pris 6,33. Irma soft ripe avocado er modne. Spiseklar",
+   "price": 25,
+   "amt": 3,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
@@ -221,10 +221,10 @@
   },
   {
    "store": "Meny",
-   "g": "pølse",
-   "label": "STEFF HOULBERG PØLSER, Flere varianter. 300-450 g. Max. kg pris 83,17.",
-   "price": 24.95,
-   "amt": 0.375,
+   "g": "flødeost",
+   "label": "BUKO PISKET FLØDEOST, Paprika & Chili, Hvidløg eller Peber. 125 g. Kg pris 79,60. BEGRÆNSET PARTI",
+   "price": 9.95,
+   "amt": 0.125,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
@@ -239,19 +239,10 @@
   },
   {
    "store": "Meny",
-   "g": "flødeost",
-   "label": "BUKO PISKET FLØDEOST, Paprika & Chili, Hvidløg eller Peber. 125 g. Kg pris 79,60. BEGRÆNSET PARTI",
-   "price": 9.95,
-   "amt": 0.125,
-   "from": "2026-12-27",
-   "to": "2026-12-31"
-  },
-  {
-   "store": "365discount",
-   "g": "fløde",
-   "label": "Thise økologisk piskefløde, 250 ml.",
-   "price": 10,
-   "amt": 0.25,
+   "g": "pølse",
+   "label": "STEFF HOULBERG PØLSER, Flere varianter. 300-450 g. Max. kg pris 83,17.",
+   "price": 24.95,
+   "amt": 0.375,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
@@ -263,6 +254,24 @@
    "amt": 8,
    "from": "2026-12-25",
    "to": "2026-12-26"
+  },
+  {
+   "store": "365discount",
+   "g": "kylling",
+   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke",
+   "price": 75,
+   "amt": 1.5,
+   "from": "2026-12-25",
+   "to": "2026-12-26"
+  },
+  {
+   "store": "365discount",
+   "g": "fløde",
+   "label": "Thise økologisk piskefløde, 250 ml.",
+   "price": 10,
+   "amt": 0.25,
+   "from": "2026-12-27",
+   "to": "2026-12-31"
   },
   {
    "store": "365discount",
@@ -284,6 +293,42 @@
   },
   {
    "store": "365discount",
+   "g": "okse",
+   "label": "Coop hakket oksekød 14-18%, 400 g. Kg-pris 87,50. 1 pakke.",
+   "price": 35,
+   "amt": 0.4,
+   "from": "2026-12-25",
+   "to": "2026-12-26"
+  },
+  {
+   "store": "365discount",
+   "g": "kartof",
+   "label": "Danske Alexandra kartofler fra Storøhage, Danmark, kl. I 700 g. Kg-pris 17,14. 1 pose",
+   "price": 12,
+   "amt": 0.7,
+   "from": "2026-12-25",
+   "to": "2026-12-26"
+  },
+  {
+   "store": "365discount",
+   "g": "cf",
+   "label": "Thise økologisk creme fraiche eller fraiche, 400 g. Kg-pris 40,00.",
+   "price": 16,
+   "amt": 0.4,
+   "from": "2026-12-25",
+   "to": "2026-12-26"
+  },
+  {
+   "store": "365discount",
+   "g": "pølse",
+   "label": "Coop pølser, 300 g. Kg-pris 83,33. 1 stk.",
+   "price": 25,
+   "amt": 0.3,
+   "from": "2026-12-25",
+   "to": "2026-12-26"
+  },
+  {
+   "store": "365discount",
    "g": "kartof",
    "label": "Änglamark økologiske danske kartofler\n, Danmark, kl. I. 1 kg. Kg-pris 12,00.",
    "price": 12,
@@ -302,15 +347,6 @@
   },
   {
    "store": "365discount",
-   "g": "kartof",
-   "label": "Danske Alexandra kartofler fra Storøhage, Danmark, kl. I 700 g. Kg-pris 17,14. 1 pose",
-   "price": 12,
-   "amt": 0.7,
-   "from": "2026-12-25",
-   "to": "2026-12-26"
-  },
-  {
-   "store": "365discount",
    "g": "ost",
    "label": "Thise økologisk revet ost , 140 g. Kg-pris 107,14. 1 pose",
    "price": 15,
@@ -320,48 +356,12 @@
   },
   {
    "store": "365discount",
-   "g": "cf",
-   "label": "Thise økologisk creme fraiche eller fraiche*, 400 g. Kg-pris 40,00. 1 bæger.",
-   "price": 16,
-   "amt": 0.4,
-   "from": "2026-12-25",
-   "to": "2026-12-26"
-  },
-  {
-   "store": "365discount",
    "g": "pølse",
-   "label": "Coop pølser, 300 g. Kg-pris 83,33. 1 stk.",
-   "price": 25,
-   "amt": 0.3,
-   "from": "2026-12-25",
-   "to": "2026-12-26"
-  },
-  {
-   "store": "365discount",
-   "g": "pølse",
-   "label": "Coop pølser, Flere varianter. 300-450 g. Kg-pris maks. 83,33. 1 pakke.",
+   "label": "Coop pølser, Flere varianter. 300-450 g. Kg-pris maks. 83,33.",
    "price": 25,
    "amt": 0.375,
    "from": "2026-12-27",
    "to": "2026-12-31"
-  },
-  {
-   "store": "365discount",
-   "g": "okse",
-   "label": "Coop hakket oksekød 14-18%, 400 g. Kg-pris 87,50.",
-   "price": 35,
-   "amt": 0.4,
-   "from": "2026-12-25",
-   "to": "2026-12-26"
-  },
-  {
-   "store": "365discount",
-   "g": "kylling",
-   "label": "Rose kyllingebrystfilet eller -hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke",
-   "price": 75,
-   "amt": 1.5,
-   "from": "2026-12-25",
-   "to": "2026-12-26"
   }
  ]
 }
