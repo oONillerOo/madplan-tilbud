@@ -1,23 +1,23 @@
 {
- "fetched": "2026-12-27",
+ "fetched": "2026-12-28",
  "stores": {
   "Rema 1000": {
-   "fetched": "2026-12-27"
+   "fetched": "2026-12-28"
   },
   "Netto": {
-   "fetched": "2026-12-27"
+   "fetched": "2026-12-28"
   },
   "SuperBrugsen": {
-   "fetched": "2026-12-27"
+   "fetched": "2026-12-28"
   },
   "Kvickly": {
-   "fetched": "2026-12-27"
+   "fetched": "2026-12-28"
   },
   "Meny": {
-   "fetched": "2026-12-27"
+   "fetched": "2026-12-28"
   },
   "365discount": {
-   "fetched": "2026-12-27"
+   "fetched": "2026-12-28"
   }
  },
  "entries": [
@@ -167,24 +167,6 @@
   },
   {
    "store": "Kvickly",
-   "g": "cf",
-   "label": "Coop creme fraiche, 500 g. Kg-pris 20,00. 1 bæger.",
-   "price": 10,
-   "amt": 0.5,
-   "from": "2026-12-29",
-   "to": "2026-12-31"
-  },
-  {
-   "store": "Kvickly",
-   "g": "pølse",
-   "label": "Coop pølser, Flere varianter. 300-480 g. Kg-pris maks. 83,33. 1 pakke",
-   "price": 25,
-   "amt": 0.39,
-   "from": "2026-12-27",
-   "to": "2026-12-31"
-  },
-  {
-   "store": "Kvickly",
    "g": "okse",
    "label": "Coop hakket oksekød 14-18%, stegeflæsk eller koteletter, 400-500 g. Kg-pris maks. 87,50. 1 pakke.",
    "price": 35,
@@ -194,10 +176,37 @@
   },
   {
    "store": "Kvickly",
+   "g": "pølse",
+   "label": "Coop pølser, Flere varianter. 300-480 g. Kg-pris maks. 83,33. 1 pakke.",
+   "price": 25,
+   "amt": 0.39,
+   "from": "2026-12-27",
+   "to": "2026-12-31"
+  },
+  {
+   "store": "Kvickly",
+   "g": "cf",
+   "label": "Coop creme fraiche, 500 g. Kg-pris 20,00. 1 bæger.",
+   "price": 10,
+   "amt": 0.5,
+   "from": "2026-12-29",
+   "to": "2026-12-31"
+  },
+  {
+   "store": "Kvickly",
    "g": "avocado",
    "label": "Irma spisemoden avocado, Udenlandske, kl. I. 3 stk. Stk.-pris 6,33. Irma soft ripe avocado er modne. Spiseklar",
    "price": 25,
    "amt": 3,
+   "from": "2026-12-27",
+   "to": "2026-12-31"
+  },
+  {
+   "store": "Meny",
+   "g": "kartof",
+   "label": "OMHU KARTOFLER, PR. POSE",
+   "price": 15,
+   "amt": 0.725,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
@@ -212,10 +221,10 @@
   },
   {
    "store": "Meny",
-   "g": "kartof",
-   "label": "OMHU KARTOFLER, PR. POSE",
-   "price": 15,
-   "amt": 0.725,
+   "g": "pølse",
+   "label": "STEFF HOULBERG PØLSER, Flere varianter. 300-450 g. Max. kg pris 83,17.",
+   "price": 24.95,
+   "amt": 0.375,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
@@ -238,15 +247,6 @@
    "to": "2026-12-31"
   },
   {
-   "store": "Meny",
-   "g": "pølse",
-   "label": "STEFF HOULBERG PØLSER, Flere varianter. 300-450 g. Max. kg pris 83,17.",
-   "price": 24.95,
-   "amt": 0.375,
-   "from": "2026-12-27",
-   "to": "2026-12-31"
-  },
-  {
    "store": "365discount",
    "g": "fløde",
    "label": "Thise økologisk piskefløde, 250 ml.",
@@ -258,7 +258,7 @@
   {
    "store": "365discount",
    "g": "kylling",
-   "label": "Coop hakket oksekød 8-12%, Xtra! kyllingebryst eller -inderfilet, 400-600 g. Kg-pris maks. 97,50. 1 pakke.",
+   "label": "Coop hakket oksekød 8-12%, Xtra! kyllingebryst eller -inderfilet, 400-600 g. Kg-pris maks. 97,50. 1 pakke",
    "price": 39,
    "amt": 0.5,
    "from": "2026-12-27",
@@ -267,7 +267,7 @@
   {
    "store": "365discount",
    "g": "cf",
-   "label": "Coop creme fraiche eller fraiche, 500 g. Kg-pris 20,00. 1 bæger.",
+   "label": "Coop creme fraiche                     eller fraiche, 500 g. Kg-pris 20,00. 1 bæger",
    "price": 10,
    "amt": 0.5,
    "from": "2026-12-27",
@@ -285,18 +285,9 @@
   {
    "store": "365discount",
    "g": "ost",
-   "label": "Thise økologisk revet ost, 140 g. Kg-pris 107,14. 1 pose.",
+   "label": "Thise økologisk revet ost , 140 g. Kg-pris 107,14. 1 pose",
    "price": 15,
    "amt": 0.14,
-   "from": "2026-12-27",
-   "to": "2026-12-31"
-  },
-  {
-   "store": "365discount",
-   "g": "ost",
-   "label": "Coop mini mozzarella, 125 g. Kg-pris 80,00. 1 stk.",
-   "price": 10,
-   "amt": 0.125,
    "from": "2026-12-27",
    "to": "2026-12-31"
   },
@@ -306,6 +297,15 @@
    "label": "Coop pølser, Flere varianter. 300-450 g. Kg-pris maks. 83,33.",
    "price": 25,
    "amt": 0.375,
+   "from": "2026-12-27",
+   "to": "2026-12-31"
+  },
+  {
+   "store": "365discount",
+   "g": "ost",
+   "label": "Coop mini mozzarella, 125 g. Kg-pris 80,00. 1 stk.",
+   "price": 10,
+   "amt": 0.125,
    "from": "2026-12-27",
    "to": "2026-12-31"
   }
