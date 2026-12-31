@@ -1,23 +1,23 @@
 {
- "fetched": "2026-12-30",
+ "fetched": "2026-12-31",
  "stores": {
   "Rema 1000": {
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   "Netto": {
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   "SuperBrugsen": {
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   "Kvickly": {
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   "Meny": {
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   "365discount": {
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  },
  "entries": [
@@ -32,12 +32,102 @@
   },
   {
    "store": "Rema 1000",
+   "g": "æg",
+   "label": "Æg, Økologiske",
+   "price": 30,
+   "amt": 10,
+   "from": "2027-01-07",
+   "to": "2027-01-09"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "gulerod",
+   "label": "Gulerødder, Danske",
+   "price": 5,
+   "amt": 1,
+   "from": "2027-01-02",
+   "to": "2027-01-09"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "kylling",
+   "label": "REMA 1000 Dansk kyllingebrystfilet eller inderfilet, 600-650 g",
+   "price": 49,
+   "amt": 0.625,
+   "from": "2027-01-02",
+   "to": "2027-01-09"
+  },
+  {
+   "store": "Rema 1000",
    "g": "cf",
    "label": "REMA 1000 Fraiche 9% eller creme fraiche 18%, 500 g",
    "price": 10,
    "amt": 0.5,
    "from": "2026-12-27",
    "to": "2026-12-31"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "salsiccia",
+   "label": "Casa Modena Salsiccia, 200 g",
+   "price": 20,
+   "amt": 0.2,
+   "from": "2027-01-07",
+   "to": "2027-01-09"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "ost",
+   "label": "Ambrosi mozzarella eller Arla fraiche 13%, Laktosefri",
+   "price": 10,
+   "amt": 0.163,
+   "from": "2027-01-02",
+   "to": "2027-01-09"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "frik",
+   "label": "REMA 1000 Frilandsgris Frikadeller eller gyros, Ved køb af flere end 6 stk. pr. variant pr. dag er prisen op t",
+   "price": 25,
+   "amt": 0.33,
+   "from": "2027-01-02",
+   "to": "2027-01-09"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "gulerod",
+   "label": "Snackgulerødder, Økologiske",
+   "price": 5,
+   "amt": 0.2,
+   "from": "2027-01-07",
+   "to": "2027-01-09"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "fløde",
+   "label": "Arla Madlavningsfløde 13%, Laktosefri",
+   "price": 10,
+   "amt": 0.3,
+   "from": "2027-01-02",
+   "to": "2027-01-09"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "pølse",
+   "label": "REMA 1000 Frilandsgris Pølser, 375-400 g",
+   "price": 25,
+   "amt": 0.388,
+   "from": "2027-01-02",
+   "to": "2027-01-09"
+  },
+  {
+   "store": "Rema 1000",
+   "g": "kylling",
+   "label": "Rokkedahl Fritgående kylling Kyllingebrystfilet eller hele kyllingelår, 180-620 g",
+   "price": 35,
+   "amt": 0.4,
+   "from": "2027-01-02",
+   "to": "2027-01-09"
   },
   {
    "store": "Netto",
@@ -59,6 +149,15 @@
   },
   {
    "store": "Netto",
+   "g": "æg",
+   "label": "ØGO økologiske æg, 10 stk. Str. M/L.",
+   "price": 32,
+   "amt": 10,
+   "from": "2027-01-02",
+   "to": "2027-01-08"
+  },
+  {
+   "store": "Netto",
    "g": "cf",
    "label": "Fraiche eller creme fraiche, 200-500 g. 9%, 13%, 18% eller 38%. Pr. kg max. 50,00",
    "price": 10,
@@ -74,6 +173,15 @@
    "amt": 0.375,
    "from": "2026-12-27",
    "to": "2026-12-31"
+  },
+  {
+   "store": "Netto",
+   "g": "kylling",
+   "label": "Hakket dansk kyllingekød 3-7%, kyllingefilet eller -inderfilet, 600-1000 g.",
+   "price": 49,
+   "amt": 0.8,
+   "from": "2027-01-02",
+   "to": "2027-01-08"
   },
   {
    "store": "Netto",
@@ -112,6 +220,42 @@
    "to": "2026-12-31"
   },
   {
+   "store": "Netto",
+   "g": "frik",
+   "label": "Næmt frikadeller, 200-250 g. Pr. kg max. 75,00",
+   "price": 15,
+   "amt": 0.225,
+   "from": "2027-01-02",
+   "to": "2027-01-08"
+  },
+  {
+   "store": "Netto",
+   "g": "okse",
+   "label": "Netto hakket oksekød 8-12%, 400 g.",
+   "price": 39,
+   "amt": 0.4,
+   "from": "2027-01-02",
+   "to": "2027-01-08"
+  },
+  {
+   "store": "Netto",
+   "g": "pølse",
+   "label": "Pølsemesteren pølser, 400-500 g. Pr. kg max. 62,50",
+   "price": 25,
+   "amt": 0.45,
+   "from": "2027-01-02",
+   "to": "2027-01-08"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "æg",
+   "label": "Skrabeæg, Str. M/L. 10 stk. Stk-pris 2,00. 1 bakke",
+   "price": 20,
+   "amt": 10,
+   "from": "2027-01-03",
+   "to": "2027-01-04"
+  },
+  {
    "store": "SuperBrugsen",
    "g": "kylling",
    "label": "Rose kyllingebrystfilet eller hele lår, 1000-2000 g. Kg-pris maks. 75,00. 1 pakke",
@@ -140,51 +284,6 @@
   },
   {
    "store": "SuperBrugsen",
-   "g": "cf",
-   "label": "Coop creme fraiche, 500 g. Kg-pris 20,00. 1 bæger",
-   "price": 10,
-   "amt": 0.5,
-   "from": "2026-12-29",
-   "to": "2026-12-31"
-  },
-  {
-   "store": "SuperBrugsen",
-   "g": "avocado",
-   "label": "Irma spisemoden avocado\n, Udenlandske, kl. I. 3 stk. Stk-pris 6,33. Medlemspris",
-   "price": 25,
-   "amt": 3,
-   "from": "2026-12-27",
-   "to": "2026-12-31"
-  },
-  {
-   "store": "SuperBrugsen",
-   "g": "gulerod",
-   "label": "Coop gulerødder fra Lammefjordspakkeriet, Danmark, kl. I. 1,5 kg. Kg-pris 8,00. 1 pose",
-   "price": 12,
-   "amt": 1.5,
-   "from": "2027-01-04",
-   "to": "2027-01-14"
-  },
-  {
-   "store": "SuperBrugsen",
-   "g": "æg",
-   "label": "Skrabeæg, Str. M/L. 10 stk. Stk-pris 2,00. 1 bakke",
-   "price": 20,
-   "amt": 10,
-   "from": "2027-01-03",
-   "to": "2027-01-04"
-  },
-  {
-   "store": "SuperBrugsen",
-   "g": "æg",
-   "label": "Skrabeæg, Str. M/L. 10 stk. Stk.-pris 2,00. 1 bakke.",
-   "price": 20,
-   "amt": 10,
-   "from": "2027-01-03",
-   "to": "2027-01-11"
-  },
-  {
-   "store": "SuperBrugsen",
    "g": "fisk",
    "label": "Coop fiskefileter eller rødspættefileter\n, Dybfrost. 300-500 g. Kg-pris maks. 106,67. 1 pose",
    "price": 32,
@@ -194,38 +293,29 @@
   },
   {
    "store": "SuperBrugsen",
-   "g": "avocado",
-   "label": "Irma spisemoden avocado, Udenlandske, kl. I. Stk-pris 6,33. 1 bakke",
-   "price": 38,
-   "amt": 1,
-   "from": "2027-01-04",
-   "to": "2027-01-14"
-  },
-  {
-   "store": "SuperBrugsen",
-   "g": "salsiccia",
-   "label": "Fersk salsiccia fars, Vælg mellem klassisk, chili eller rosmarin. 400 g. Kg-pris 112,50. 1 stk.",
-   "price": 45,
-   "amt": 0.4,
-   "from": "2027-01-01",
-   "to": "2027-01-14"
-  },
-  {
-   "store": "SuperBrugsen",
-   "g": "kylling",
-   "label": "Coop hakket grisekød 8-12%, hakket gris & kalv 8-12% eller Xtra! kyllingebryst med lage, 800-1000 g. Kg-pris m",
-   "price": 55,
-   "amt": 0.9,
-   "from": "2027-01-01",
-   "to": "2027-01-31"
-  },
-  {
-   "store": "SuperBrugsen",
    "g": "kylling",
    "label": "Rose kyllingebrystfilet eller -inderfilet, 1000 g. Kg-pris 69,00. 1 pakke.",
    "price": 69,
    "amt": 1,
    "from": "2027-01-01",
+   "to": "2027-01-14"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "cf",
+   "label": "Coop creme fraiche, 500 g. Kg-pris 20,00. 1 bæger.",
+   "price": 10,
+   "amt": 0.5,
+   "from": "2026-12-29",
+   "to": "2026-12-31"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "gulerod",
+   "label": "Coop gulerødder fra Lammefjordspakkeriet, Danmark, kl. I. 1,5 kg. Kg-pris 8,00. 1 pose",
+   "price": 12,
+   "amt": 1.5,
+   "from": "2027-01-04",
    "to": "2027-01-14"
   },
   {
@@ -239,6 +329,24 @@
   },
   {
    "store": "SuperBrugsen",
+   "g": "avocado",
+   "label": "Irma spisemoden avocado\n, Udenlandske, kl. I. 3 stk. Stk-pris 6,33. Medlemspris",
+   "price": 25,
+   "amt": 3,
+   "from": "2026-12-27",
+   "to": "2026-12-31"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "kylling",
+   "label": "Coop hakket grisekød 8-12%, hakket gris & kalv 8-12% eller Xtra! kyllingebryst med lage, 800-1000 g. Kg-pris m",
+   "price": 55,
+   "amt": 0.9,
+   "from": "2027-01-01",
+   "to": "2027-01-31"
+  },
+  {
+   "store": "SuperBrugsen",
    "g": "okse",
    "label": "Coop entrecote, ribeye eller hakket oksekød 8-12%, 400-1000 g. Kg-pris maks. 247,50. 1 pakke",
    "price": 99,
@@ -247,12 +355,39 @@
    "to": "2027-01-14"
   },
   {
+   "store": "SuperBrugsen",
+   "g": "salsiccia",
+   "label": "Fersk salsiccia fars, Vælg mellem klassisk, chili eller rosmarin. 400 g. Kg-pris 112,50. 1 stk.",
+   "price": 45,
+   "amt": 0.4,
+   "from": "2027-01-01",
+   "to": "2027-01-14"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "avocado",
+   "label": "Irma spisemoden avocado, Udenlandske, kl. I. Stk.-pris 6,33. 1 bakke.",
+   "price": 38,
+   "amt": 6,
+   "from": "2027-01-01",
+   "to": "2027-01-14"
+  },
+  {
+   "store": "SuperBrugsen",
+   "g": "æg",
+   "label": "Skrabeæg, Str. M/L. 10 stk. Stk.-pris 2,00. 1 bakke.",
+   "price": 20,
+   "amt": 10,
+   "from": "2027-01-03",
+   "to": "2027-01-11"
+  },
+  {
    "store": "Kvickly",
-   "g": "gulerod",
-   "label": "Coop gulerødder fra Lammefjordspakkeriet, Danmark, kl. I. 1,5 kg. Kg-pris 8,00. 1 pose",
-   "price": 12,
-   "amt": 1.5,
-   "from": "2027-01-04",
+   "g": "æg",
+   "label": "Skrabeæg, Str. M/L. 10 stk. Stk-pris 2,00. 1 bakke",
+   "price": 20,
+   "amt": 10,
+   "from": "2027-01-03",
    "to": "2027-01-14"
   },
   {
@@ -266,8 +401,17 @@
   },
   {
    "store": "Kvickly",
+   "g": "kylling",
+   "label": "Rose kyllingebrystfilet eller -inderfilet, 1000 g. Kg-pris 69,00. 1 pakke",
+   "price": 69,
+   "amt": 1,
+   "from": "2027-01-01",
+   "to": "2027-01-14"
+  },
+  {
+   "store": "Kvickly",
    "g": "okse",
-   "label": "Coop hakket oksekød 14-18%, stegeflæsk eller koteletter, 400-500 g. Kg-pris maks. 87,50. 1 pakke.",
+   "label": "Coop hakket oksekød 14-18%, stegeflæsk eller koteletter, 400-500 g. Kg-pris maks. 87,50. 1 pakke",
    "price": 35,
    "amt": 0.45,
    "from": "2026-12-27",
@@ -285,7 +429,7 @@
   {
    "store": "Kvickly",
    "g": "cf",
-   "label": "Coop creme fraiche, 500 g. Kg-pris 20,00. 1 bæger.",
+   "label": "Coop creme fraiche, 500 g. Kg-pris 20,00. 1 bæger",
    "price": 10,
    "amt": 0.5,
    "from": "2026-12-29",
@@ -293,35 +437,17 @@
   },
   {
    "store": "Kvickly",
-   "g": "avocado",
-   "label": "Irma spisemoden avocado, Udenlandske, kl. I. 3 stk. Stk.-pris 6,33. Irma soft ripe avocado er modne. Spiseklar",
-   "price": 25,
-   "amt": 3,
-   "from": "2026-12-27",
-   "to": "2026-12-31"
-  },
-  {
-   "store": "Kvickly",
-   "g": "æg",
-   "label": "Skrabeæg, Str. M/L. 10 stk. Stk.-pris 2,00. 1 bakke.",
-   "price": 20,
-   "amt": 10,
-   "from": "2027-01-03",
-   "to": "2027-01-04"
-  },
-  {
-   "store": "Kvickly",
-   "g": "æg",
-   "label": "Skrabeæg, Str. M/L. 10 stk. Stk-pris 2,00. 1 bakke",
-   "price": 20,
-   "amt": 10,
-   "from": "2027-01-03",
+   "g": "gulerod",
+   "label": "Coop gulerødder fra Lammefjordspakkeriet, Danmark, kl. I. 1,5 kg. Kg-pris 8,00. 1 pose.",
+   "price": 12,
+   "amt": 1.5,
+   "from": "2027-01-01",
    "to": "2027-01-14"
   },
   {
    "store": "Kvickly",
    "g": "fisk",
-   "label": "Coop fiskefileter eller rødspættefileter, Dybfrost. 300-500 g. Kg-pris maks. 106,67. 1 pose.",
+   "label": "Coop fiskefileter eller rødspættefileter\n, Dybfrost. 300-500 g. Kg-pris maks. 106,67. 1 pose",
    "price": 32,
    "amt": 0.4,
    "from": "2027-01-01",
@@ -330,11 +456,11 @@
   {
    "store": "Kvickly",
    "g": "avocado",
-   "label": "Irma spisemoden avocado, Udenlandske, kl. I. Stk-pris 6,33. 1 bakke",
-   "price": 38,
-   "amt": 1,
-   "from": "2027-01-04",
-   "to": "2027-01-14"
+   "label": "Irma spisemoden avocado\n, Udenlandske, kl. I. 3 stk. Stk-pris 6,33. Medlemspris",
+   "price": 25,
+   "amt": 3,
+   "from": "2026-12-27",
+   "to": "2026-12-31"
   },
   {
    "store": "Kvickly",
@@ -356,18 +482,27 @@
   },
   {
    "store": "Kvickly",
-   "g": "kylling",
-   "label": "Coop hakket grisekød 8-12%, hakket gris & kalv 8-12% eller Xtra! kyllingebryst med lage, 800-1200 g. Kg-pris m",
-   "price": 55,
+   "g": "æg",
+   "label": "Skrabeæg, Str. M/L. 10 stk. Stk.-pris 2,00. 1 bakke.",
+   "price": 20,
+   "amt": 10,
+   "from": "2027-01-03",
+   "to": "2027-01-04"
+  },
+  {
+   "store": "Kvickly",
+   "g": "avocado",
+   "label": "Irma spisemoden avocado, Udenlandske, kl. I. Stk-pris 6,33. 1 bakke",
+   "price": 38,
    "amt": 1,
-   "from": "2027-01-01",
+   "from": "2027-01-04",
    "to": "2027-01-14"
   },
   {
    "store": "Kvickly",
    "g": "kylling",
-   "label": "Rose kyllingebrystfilet eller -inderfilet, 1000 g. Kg-pris 69,00. 1 pakke",
-   "price": 69,
+   "label": "Coop hakket grisekød 8-12%, hakket gris & kalv 8-12% eller Xtra! kyllingebryst med lage, 800-1200 g. Kg-pris m",
+   "price": 55,
    "amt": 1,
    "from": "2027-01-01",
    "to": "2027-01-14"
@@ -447,7 +582,7 @@
   {
    "store": "365discount",
    "g": "kylling",
-   "label": "Coop hakket oksekød 8-12%, Xtra! kyllingebryst eller -inderfilet, 400-600 g. Kg-pris maks. 97,50. 1 pakke",
+   "label": "Coop hakket oksekød 8-12%, Xtra! kyllingebryst eller -inderfilet, 400-600 g. Kg-pris maks. 97,50. 1 pakke.",
    "price": 39,
    "amt": 0.5,
    "from": "2026-12-27",
@@ -465,7 +600,7 @@
   {
    "store": "365discount",
    "g": "fløde",
-   "label": "Thise økologisk piskefløde, 250 ml. Literpris 40,00. 1 stk.",
+   "label": "Thise økologisk piskefløde, 250 ml.",
    "price": 10,
    "amt": 0.25,
    "from": "2026-12-27",
@@ -483,7 +618,7 @@
   {
    "store": "365discount",
    "g": "cf",
-   "label": "Coop creme fraiche                     eller fraiche, 500 g. Kg-pris 20,00. 1 bæger",
+   "label": "Coop creme fraiche eller fraiche, 500 g. Kg-pris 20,00. 1 bæger.",
    "price": 10,
    "amt": 0.5,
    "from": "2026-12-27",
@@ -500,21 +635,21 @@
   },
   {
    "store": "365discount",
-   "g": "pølse",
-   "label": "Coop pølser, Flere varianter. 300-450 g. Kg-pris maks. 83,33.",
-   "price": 25,
-   "amt": 0.375,
-   "from": "2026-12-27",
-   "to": "2026-12-31"
+   "g": "kartof",
+   "label": "Coop lammefjordskartofler fra Strandlyst, Danmark, kl. I. 1,5 kg. Kg-pris 8,00. 1 pose.",
+   "price": 12,
+   "amt": 1.5,
+   "from": "2027-01-01",
+   "to": "2027-01-06"
   },
   {
    "store": "365discount",
-   "g": "ost",
-   "label": "Thise økologisk revet ost , 140 g. Kg-pris 107,14. 1 pose",
-   "price": 15,
-   "amt": 0.14,
-   "from": "2026-12-27",
-   "to": "2026-12-31"
+   "g": "fløde",
+   "label": "Cremefine, 250 ml. Literpris 40,00. 1 stk.",
+   "price": 10,
+   "amt": 0.25,
+   "from": "2027-01-01",
+   "to": "2027-01-06"
   },
   {
    "store": "365discount",
@@ -527,21 +662,21 @@
   },
   {
    "store": "365discount",
-   "g": "flødeost",
-   "label": "Coop flødeost*, 200 g. Kg-pris 40,00. 1 stk.",
-   "price": 8,
-   "amt": 0.2,
-   "from": "2027-01-03",
+   "g": "kylling",
+   "label": "Rose kyllingebrystfilet eller -inderfilet, 1000 g. Kg-pris 75,00. 1 pakke",
+   "price": 75,
+   "amt": 1,
+   "from": "2027-01-01",
    "to": "2027-01-06"
   },
   {
    "store": "365discount",
-   "g": "fløde",
-   "label": "Cremefine*, 250 ml. Literpris 40,00. 1 stk.",
-   "price": 10,
-   "amt": 0.25,
-   "from": "2027-01-01",
-   "to": "2027-01-06"
+   "g": "pølse",
+   "label": "Coop pølser, Flere varianter. 300-450 g. Kg-pris maks. 83,33.",
+   "price": 25,
+   "amt": 0.375,
+   "from": "2026-12-27",
+   "to": "2026-12-31"
   },
   {
    "store": "365discount",
@@ -549,24 +684,6 @@
    "label": "Slimmy revet ost, 150 g. Kg-pris 80,00. 1 pose.",
    "price": 12,
    "amt": 0.15,
-   "from": "2027-01-01",
-   "to": "2027-01-06"
-  },
-  {
-   "store": "365discount",
-   "g": "kartof",
-   "label": "Coop lammefjordskartofler fra Strandlyst, Danmark, kl. I. 1,5 kg. Kg-pris 8,00. 1 pose.",
-   "price": 12,
-   "amt": 1.5,
-   "from": "2027-01-01",
-   "to": "2027-01-06"
-  },
-  {
-   "store": "365discount",
-   "g": "gulerod",
-   "label": "Coop Lammefjordsgulerødder, Danmark, kl. I. 1 kg. Kg-pris 15,00.",
-   "price": 15,
-   "amt": 1,
    "from": "2027-01-01",
    "to": "2027-01-06"
   },
@@ -581,11 +698,29 @@
   },
   {
    "store": "365discount",
-   "g": "kylling",
-   "label": "Rose kyllingebrystfilet eller -inderfilet, 1000 g. Kg-pris 75,00. 1 pakke",
-   "price": 75,
+   "g": "ost",
+   "label": "Thise økologisk revet ost , 140 g. Kg-pris 107,14. 1 pose",
+   "price": 15,
+   "amt": 0.14,
+   "from": "2026-12-27",
+   "to": "2026-12-31"
+  },
+  {
+   "store": "365discount",
+   "g": "gulerod",
+   "label": "Coop Lammefjordsgulerødder, Danmark, kl. I. 1 kg. Kg-pris 15,00.",
+   "price": 15,
    "amt": 1,
    "from": "2027-01-01",
+   "to": "2027-01-06"
+  },
+  {
+   "store": "365discount",
+   "g": "flødeost",
+   "label": "Coop flødeost, 200 g. Kg-pris 40,00. 1 stk.",
+   "price": 8,
+   "amt": 0.2,
+   "from": "2027-01-03",
    "to": "2027-01-06"
   }
  ]
